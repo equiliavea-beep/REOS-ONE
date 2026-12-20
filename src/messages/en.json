@@ -1,0 +1,450 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "export": "Export",
+    "import": "Import",
+    "print": "Print",
+    "share": "Share",
+    "download": "Download",
+    "upload": "Upload",
+    "close": "Close",
+    "open": "Open",
+    "view": "View",
+    "details": "Details",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "land": "Land & Parcels",
+    "finance": "Finance & Budget",
+    "planning": "Planning & Permits",
+    "construction": "Construction & Site",
+    "sales": "Sales & Marketing",
+    "management": "Property Management",
+    "documents": "Documents & Archives",
+    "analytics": "Analytics & BI",
+    "ai": "AI & Automation",
+    "admin": "Administration",
+    "settings": "Settings",
+    "profile": "Profile",
+    "notifications": "Notifications",
+    "help": "Help",
+    "logout": "Logout"
+  },
+  "landing": {
+    "features": {
+      "land": {
+        "title": "Land & Parcels",
+        "desc": "Complete land management: acquisition, parcels, cadastre, Google Maps mapping, feasibility studies."
+      },
+      "finance": {
+        "title": "Finance & Budget",
+        "desc": "Multi-currency budgeting, cost tracking, cash flow, invoicing, VAT, real-time financial reporting."
+      },
+      "planning": {
+        "title": "Planning & Permits",
+        "desc": "Permit management, authorizations, zoning, impact studies, regulatory calendar, urban compliance."
+      },
+      "construction": {
+        "title": "Construction & Site",
+        "desc": "Progress tracking, acceptance reports, lot management, subcontractors, scheduling, quality, HSE safety."
+      },
+      "sales": {
+        "title": "Sales & Marketing",
+        "desc": "Real estate CRM, price grids, reservations, notarial deeds, mandates, portal distribution, e-signature."
+      },
+      "management": {
+        "title": "Property Management",
+        "desc": "Leases, rents, charges, reminders, inspections, maintenance, portfolio valuation, investor reporting."
+      },
+      "documents": {
+        "title": "Documents & Archives",
+        "desc": "DMS with versioning, metadata, full-text search, e-signature, digital vault, GDPR compliance."
+      },
+      "analytics": {
+        "title": "Analytics & BI",
+        "desc": "Customizable dashboards, real estate KPIs, market watch, AI forecasting, automated exports."
+      },
+      "ai": {
+        "title": "AI & Automation",
+        "desc": "Auto valuation, anomaly detection, report generation, conversational assistant, smart workflows."
+      }
+    },
+    "benefits": {
+      "multi_tenant": "Native Multi-tenant",
+      "multi_tenant_desc": "Multi-organization architecture with strict data isolation, flexible hierarchy (group, subsidiary, project).",
+      "i18n": "9 Languages Supported",
+      "i18n_desc": "FR/EN/ES/DE/IT/PT/NL/PL/AR with RTL for Arabic. Complete translations for UI + business content.",
+      "api_first": "API-first & Headless",
+      "api_first_desc": "REST + GraphQL + Webhooks. ERP, CRM, BI, portal integration. TypeScript/Python SDK. OpenAPI docs.",
+      "security": "Enterprise Security",
+      "security_desc": "Granular RBAC/ABAC, PostgreSQL RLS, AES-256 encryption, audit trails, SOC2/ISO27001 in progress.",
+      "collaboration": "Real-time Collaboration",
+      "collaboration_desc": "Comments, mentions, push notifications, presence, collaborative document editing, discussion threads per entity.",
+      "scalable": "Scalable & Performant",
+      "scalable_desc": "Serverless architecture, distributed cache, global CDN, auto-scaling. <100ms P95 response time."
+    },
+    "testimonials": {
+      "1": {
+        "quote": "REOS ONE transformed how we manage real estate programs. Real-time visibility on site and financial progress is unmatched.",
+        "author": "Marie Dubois",
+        "role": "Program Director",
+        "company": "National Developer"
+      },
+      "2": {
+        "quote": "Google Maps integration for land and multi-currency management were game-changers for our European expansion.",
+        "author": "Thomas Mueller",
+        "role": "Investment Director",
+        "company": "EU Real Estate Fund"
+      },
+      "3": {
+        "quote": "Finally a platform that speaks the language of real estate. Modules flow logically from land to property management.",
+        "author": "Sophie Laurent",
+        "role": "Senior Asset Manager",
+        "company": "Residential REIT"
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "subtitle": "Access your REOS ONE workspace",
+      "email": "Work Email",
+      "password": "Password",
+      "remember": "Remember me",
+      "forgot": "Forgot password?",
+      "submit": "Sign In",
+      "no_account": "Don't have an account?",
+      "register": "Create Account",
+      "sso": "Or continue with",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "error_invalid": "Invalid email or password",
+      "error_locked": "Account locked, contact administrator"
+    },
+    "register": {
+      "title": "Create Your Account",
+      "subtitle": "Join REOS ONE in minutes",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Work Email",
+      "password": "Password",
+      "confirm_password": "Confirm Password",
+      "company": "Organization",
+      "role": "Your Role",
+      "terms_part1": "I accept the ",
+      "terms_link": "Terms of Service",
+      "terms_part2": " and ",
+      "privacy_link": "Privacy Policy",
+      "terms_part3": "",
+      "marketing": "Receive product updates",
+      "submit": "Create Account",
+      "has_account": "Already have an account?",
+      "login": "Sign In",
+      "sso": "Or continue with",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "password_hint": "At least 8 characters",
+      "error_required": "Please fill in all required fields",
+      "error_password_mismatch": "Passwords do not match",
+      "error_password_short": "Password must be at least 8 characters",
+      "error_terms": "You must accept the Terms of Service",
+      "error_exists": "An account already exists with this email",
+      "error_weak_password": "Password must contain 8 characters, uppercase, number and symbol",
+      "success": "Account created successfully! Redirecting..."
+    },
+    "reset_password": {
+      "title": "Reset Password",
+      "subtitle": "Enter your email to receive a reset link",
+      "subtitle_sent": "Check your inbox",
+      "email": "Work Email",
+      "submit": "Send Link",
+      "back_to_login": "Back to Sign In",
+      "success": "If the email exists, a reset link has been sent",
+      "error": "Error sending link",
+      "check_email": "A reset link has been sent to {email}",
+      "check_spam": "Check your spam folder if you don't see it",
+      "resend": "Resend Link",
+      "resent": "Link resent successfully"
+    },
+    "update_password": {
+      "title": "Set New Password",
+      "subtitle": "Enter your new password below",
+      "new_password": "New Password",
+      "confirm_password": "Confirm Password",
+      "submit": "Update Password",
+      "success": "Password updated successfully! Redirecting...",
+      "error_invalid_token": "Invalid or expired reset link",
+      "error_missing_token": "Missing reset token",
+      "error_required": "Please fill in all fields",
+      "error_password_mismatch": "Passwords do not match",
+      "error_password_short": "Password must be at least 8 characters",
+      "password_hint": "At least 8 characters",
+      "back_to_login": "Back to Sign In",
+      "login": "Sign In"
+    },
+    "verify_email": {
+      "title": "Verify Your Email",
+      "subtitle": "We're verifying your email address",
+      "subtitle_verifying": "Please wait while we verify your email",
+      "subtitle_success": "Your email has been verified successfully",
+      "subtitle_error": "The verification link is invalid or expired",
+      "subtitle_resend": "A new verification link has been sent",
+      "verifying": "Verifying your email...",
+      "verified": "Email verified successfully!",
+      "failed": "Verification failed",
+      "success": "Email verified successfully!",
+      "error_invalid_link": "Invalid verification link",
+      "error_expired": "This link has expired",
+      "resend_email": "Resend Verification Email",
+      "resent": "Verification email resent",
+      "resent_message": "A new verification email has been sent to your inbox",
+      "resend_again": "Resend Again",
+      "register_again": "Register Again",
+      "back_to_login": "Back to Sign In",
+      "login": "Sign In",
+      "continue": "Continue to Dashboard"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {name}",
+    "stats": {
+      "projects": "Active Projects",
+      "budget": "Total Budget",
+      "spent": "Committed Spend",
+      "progress": "Overall Progress",
+      "tasks": "Active Tasks",
+      "deadlines": "30-Day Deadlines"
+    },
+    "activity": "Recent Activity",
+    "quick_actions": "Quick Actions",
+    "upcoming_deadlines": "Upcoming Deadlines",
+    "no_activity": "No recent activity",
+    "no_deadlines": "No upcoming deadlines",
+    "view_all": "View All"
+  },
+  "modules": {
+    "land": "Land & Parcels",
+    "finance": "Finance & Budget",
+    "planning": "Planning & Permits",
+    "construction": "Construction & Site",
+    "sales": "Sales & Marketing",
+    "management": "Property Management",
+    "documents": "Documents & Archives",
+    "analytics": "Analytics & BI",
+    "ai": "AI & Automation",
+    "categories": {
+      "land": "Land",
+      "finance": "Finance",
+      "planning": "Planning",
+      "construction": "Construction",
+      "sales": "Sales",
+      "management": "Management",
+      "analytics": "Analytics"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "account": "Account",
+    "organization": "Organization",
+    "project": "Project",
+    "notifications": "Notifications",
+    "appearance": "Appearance",
+    "language": "Language",
+    "timezone": "Timezone",
+    "currency": "Default Currency",
+    "theme": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language_label": "Interface Language",
+    "save": "Save Changes",
+    "saved": "Changes Saved"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "mark_all_read": "Mark All as Read",
+    "empty": "No Notifications",
+    "types": {
+      "info": "Information",
+      "warning": "Warning",
+      "error": "Error",
+      "success": "Success",
+      "task": "Task",
+      "deadline": "Deadline",
+      "mention": "Mention",
+      "comment": "Comment"
+    }
+  },
+  "errors": {
+    "404": "Page Not Found",
+    "403": "Unauthorized Access",
+    "500": "Server Error",
+    "network": "Connection Error",
+    "unknown": "Unexpected Error",
+    "go_home": "Go Home",
+    "refresh": "Refresh Page"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Invalid email format",
+    "min_length": "Minimum {count} characters",
+    "max_length": "Maximum {count} characters",
+    "password_match": "Passwords do not match",
+    "password_strength": "Password too weak",
+    "unique": "This value already exists",
+    "date_future": "Date must be in the future",
+    "date_past": "Date must be in the past",
+    "number_positive": "Must be a positive number",
+    "number_range": "Must be between {min} and {max}"
+  },
+  "landParcels": {
+    "title": "Land & Parcels",
+    "subtitle": "Manage land acquisition, parcels, and cadastral mapping",
+    "actions": {
+      "new_parcel": "New Parcel",
+      "export": "Export",
+      "settings": "Settings",
+      "view_on_map": "View on Map",
+      "edit": "Edit",
+      "valuation": "Valuation",
+      "documents": "Documents",
+      "undo": "Undo",
+      "redo": "Redo",
+      "clear": "Clear",
+      "cancel_draw": "Cancel Drawing",
+      "draw_parcel": "Draw Parcel",
+      "back_to_list": "Back to List",
+      "create_parcel": "Create Parcel",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "stats": {
+      "total_parcels": "Total Parcels",
+      "acquired": "Acquired",
+      "in_progress": "In Progress",
+      "total_area": "Total Area"
+    },
+    "filters": {
+      "title": "Filters",
+      "search": "Search",
+      "search_placeholder": "Reference, cadastre, address...",
+      "status": "Status"
+    },
+    "status": {
+      "all": "All Statuses",
+      "prospecting": "Prospecting",
+      "under_negotiation": "Under Negotiation",
+      "due_diligence": "Due Diligence",
+      "acquired": "Acquired",
+      "disposed": "Disposed",
+      "archived": "Archived"
+    },
+    "list": {
+      "title": "Parcels",
+      "empty": "No parcels found",
+      "empty_description": "Create your first parcel or adjust your filters"
+    },
+    "map": {
+      "title": "Map View",
+      "geolocation_error": "Unable to retrieve your location",
+      "draw_instructions": "Click on the map to trace parcel boundaries. Double-click or click the first point to close the polygon.",
+      "draw_help_title": "Drawing Help",
+      "draw_help_1": "Click to add points to the polygon",
+      "draw_help_2": "Double-click the last point to close the shape",
+      "draw_help_3": "Use Undo/Redo to correct mistakes",
+      "draw_help_4": "The polygon must have at least 3 points"
+    },
+    "fields": {
+      "reference": "Reference",
+      "cadastre": "Cadastre Reference",
+      "address": "Address",
+      "area": "Area",
+      "status": "Status",
+      "acquisition_price": "Acquisition Price",
+      "current_value": "Current Value",
+      "appreciation": "Appreciation",
+      "acquisition_date": "Acquisition Date",
+      "street": "Street",
+      "street_placeholder": "Street number and name",
+      "city": "City",
+      "city_placeholder": "City",
+      "postal_code": "Postal Code",
+      "postal_code_placeholder": "Postal code",
+      "country": "Country",
+      "country_placeholder": "Country",
+      "parcel_type": "Parcel Type",
+      "select_type": "Select a type",
+      "select_status": "Select a status",
+      "notes": "Notes",
+      "notes_placeholder": "Optional notes...",
+      "reference_placeholder": "Ex: PARC-2024-001",
+      "cadastre_placeholder": "Ex: 075 112 00 AB 123",
+      "price_placeholder": "Amount in EUR",
+      "area_sqm": "Area (m²)",
+      "centroid": "Centroid",
+      "vertices": "Vertices"
+    },
+    "detail": {
+      "title": "Parcel Details",
+      "basic_info": "Basic Information",
+      "financial": "Financial Information",
+      "actions": "Actions",
+      "close": "Close"
+    },
+    "form": {
+      "basic_info": "Basic Information",
+      "basic_info_description": "Parcel reference, cadastre, type and status",
+      "address_info": "Address",
+      "address_info_description": "Precise parcel location",
+      "financial_info": "Financial Information",
+      "financial_info_description": "Acquisition price, current value and acquisition date",
+      "geometry_info": "Geometry",
+      "geometry_info_description": "Draw the parcel on the satellite map",
+      "new_parcel": "New Parcel"
+    },
+    "preview": {
+      "title": "Preview",
+      "not_set": "Not set"
+    },
+    "validation": {
+      "reference_required": "Reference is required",
+      "cadastre_required": "Cadastre reference is required",
+      "geometry_required": "Parcel geometry is required",
+      "city_required": "City is required",
+      "postal_code_required": "Postal code is required",
+      "positive_price": "Price must be positive",
+      "submit_error": "Error creating parcel"
+    },
+    "type": {
+      "land": "Raw Land",
+      "building": "Built",
+      "mixed": "Mixed",
+      "agricultural": "Agricultural",
+      "commercial": "Commercial",
+      "industrial": "Industrial",
+      "residential": "Residential"
+    }
+  }
+}

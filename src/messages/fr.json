@@ -1,0 +1,981 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur s'est produite",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": "Créer",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "sort": "Trier",
+    "export": "Exporter",
+    "import": "Importer",
+    "print": "Imprimer",
+    "share": "Partager",
+    "download": "Télécharger",
+    "upload": "Télécharger",
+    "close": "Fermer",
+    "open": "Ouvrir",
+    "view": "Voir",
+    "details": "Détails",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "confirm": "Confirmer",
+    "yes": "Oui",
+    "no": "Non",
+    "ok": "OK"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "projects": "Projets",
+    "land": "Foncier & Parcelles",
+    "finance": "Finance & Budget",
+    "planning": "Planification & Permis",
+    "construction": "Construction & Chantier",
+    "sales": "Commercialisation & Ventes",
+    "management": "Gestion Locative & Actifs",
+    "documents": "Documents & Archives",
+    "analytics": "Analytics & BI",
+    "ai": "IA & Automatisation",
+    "admin": "Administration",
+    "settings": "Paramètres",
+    "profile": "Profil",
+    "notifications": "Notifications",
+    "help": "Aide",
+    "logout": "Déconnexion",
+    "features": "Fonctionnalités",
+    "modules": "Modules",
+    "benefits": "Avantages",
+    "pricing": "Tarifs",
+    "login": "Connexion",
+    "trial": "Essai gratuit"
+  },
+  "landing": {
+    "features": {
+      "land": {
+        "title": "Foncier & Parcelles",
+        "desc": "Gestion complète du foncier : acquisition, parcellaire, cadastre, cartographie Google Maps, études de faisabilité."
+      },
+      "finance": {
+        "title": "Finance & Budget",
+        "desc": "Budgétisation multi-devises, suivi des coûts, trésorerie, facturation, TVA, reporting financier temps réel."
+      },
+      "planning": {
+        "title": "Planification & Permis",
+        "desc": "Gestion des permis, autorisations, PLU, études d'impact, calendrier réglementaire, conformité urbaine."
+      },
+      "construction": {
+        "title": "Construction & Chantier",
+        "desc": "Suivi d'avancement, PV de réception, gestion des lots, sous-traitants, planning, qualité, sécurité HSE."
+      },
+      "sales": {
+        "title": "Commercialisation & Ventes",
+        "desc": "CRM immobilier, grilles de prix, réservations, actes notariés, mandats, diffusion portails, signature électronique."
+      },
+      "management": {
+        "title": "Gestion Locative & Actifs",
+        "desc": "Baux, loyers, charges, relances, états des lieux, maintenance, valorisation patrimoine, reporting investisseurs."
+      },
+      "documents": {
+        "title": "Documents & Archives",
+        "desc": "GED avec versionning, métadonnées, recherche full-text, signature électronique, coffre-fort numérique, conformité RGPD."
+      },
+      "analytics": {
+        "title": "Analytics & BI",
+        "desc": "Tableaux de bord personnalisables, KPIs immobiliers, veille marché, prévisions IA, exports automatisés."
+      },
+      "ai": {
+        "title": "IA & Automatisation",
+        "desc": "Estimation automatique, détection d'anomalies, génération de rapports, assistant conversationnel, workflows intelligents."
+      }
+    },
+    "benefits": {
+      "multi_tenant": "Multi-tenant natif",
+      "multi_tenant_desc": "Architecture multi-organisation avec isolation stricte des données, hiérarchie flexible (groupe, filiale, projet).",
+      "i18n": "9 langues supportées",
+      "i18n_desc": "FR/EN/ES/DE/IT/PT/NL/PL/AR avec RTL pour l'arabe. Traductions complètes interface + contenus métiers.",
+      "api_first": "API-first & Headless",
+      "api_first_desc": "REST + GraphQL + Webhooks. Intégration ERP, CRM, BI, portails. SDK TypeScript/Python. Documentation OpenAPI.",
+      "security": "Sécurité niveau entreprise",
+      "security_desc": "Commentaires, mentions, notifications push, présence, édition collaborative documents, fils de discussion par entité.",
+      "collaboration": "Collaboration temps réel",
+      "scalable": "Évolutif & Performant",
+      "scalable_desc": "Architecture serverless, cache distribué, CDN global, auto-scaling. Temps de réponse <100ms P95."
+    },
+    "testimonials": {
+      "1": {
+        "quote": "REOS ONE a transformé notre façon de gérer les programmes immobiliers. La visibilité temps réel sur l'avancement chantier et financier est inégalée.",
+        "author": "Marie Dubois",
+        "role": "Directrice de Programmes",
+        "company": "Promoteur National"
+      },
+      "2": {
+        "quote": "L'intégration Google Maps pour le foncier et la gestion multi-devises ont été des game-changers pour notre expansion européenne.",
+        "author": "Thomas Mueller",
+        "role": "Directeur Investissements",
+        "company": "Fonds Immobilier EU"
+      },
+      "3": {
+        "quote": "Enfin une plateforme qui parle le langage de l'immobilier. Les modules s'enchaînent logiquement du foncier à la gestion locative.",
+        "author": "Sophie Laurent",
+        "role": "Asset Manager Senior",
+        "company": "SCPI Résidentielle"
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Accédez à votre espace REOS ONE",
+      "email": "Email professionnel",
+      "password": "Mot de passe",
+      "remember": "Se souvenir de moi",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "no_account": "Pas encore de compte ?",
+      "register": "Créer un compte",
+      "sso": "Ou continuer avec",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "error_invalid": "Email ou mot de passe incorrect",
+      "error_locked": "Compte verrouillé, contactez l'administrateur"
+    },
+    "register": {
+      "title": "Créer votre compte",
+      "subtitle": "Rejoignez REOS ONE en quelques minutes",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "email": "Email professionnel",
+      "password": "Mot de passe",
+      "confirm_password": "Confirmer le mot de passe",
+      "company": "Organisation",
+      "role": "Votre rôle",
+      "terms_part1": "J'accepte les ",
+      "terms_link": "Conditions d'utilisation",
+      "terms_part2": " et la ",
+      "privacy_link": "Politique de confidentialité",
+      "terms_part3": "",
+      "marketing": "Recevoir les actualités produit",
+      "submit": "Créer mon compte",
+      "has_account": "Déjà un compte ?",
+      "login": "Se connecter",
+      "sso": "Ou continuer avec",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "password_hint": "Au moins 8 caractères",
+      "error_required": "Veuillez remplir tous les champs obligatoires",
+      "error_password_mismatch": "Les mots de passe ne correspondent pas",
+      "error_password_short": "Le mot de passe doit contenir au moins 8 caractères",
+      "error_terms": "Vous devez accepter les conditions d'utilisation",
+      "error_exists": "Un compte existe déjà avec cet email",
+      "error_weak_password": "Le mot de passe doit contenir 8 caractères, une majuscule, un chiffre et un symbole",
+      "success": "Compte créé avec succès ! Redirection..."
+    },
+    "reset_password": {
+      "title": "Réinitialiser le mot de passe",
+      "subtitle": "Entrez votre email pour recevoir un lien de réinitialisation",
+      "subtitle_sent": "Vérifiez votre boîte de réception",
+      "email": "Email professionnel",
+      "submit": "Envoyer le lien",
+      "back_to_login": "Retour à la connexion",
+      "success": "Si l'email existe, un lien de réinitialisation a été envoyé",
+      "error": "Erreur lors de l'envoi",
+      "check_email": "Un lien de réinitialisation a été envoyé à {email}",
+      "check_spam": "Vérifiez vos spams si vous ne le voyez pas",
+      "resend": "Renvoyer le lien",
+      "resent": "Lien renvoyé avec succès"
+    },
+    "update_password": {
+      "title": "Nouveau mot de passe",
+      "subtitle": "Entrez votre nouveau mot de passe ci-dessous",
+      "new_password": "Nouveau mot de passe",
+      "confirm_password": "Confirmer le mot de passe",
+      "submit": "Mettre à jour le mot de passe",
+      "success": "Mot de passe mis à jour avec succès ! Redirection...",
+      "error_invalid_token": "Lien de réinitialisation invalide ou expiré",
+      "error_missing_token": "Token de réinitialisation manquant",
+      "error_required": "Veuillez remplir tous les champs",
+      "error_password_mismatch": "Les mots de passe ne correspondent pas",
+      "error_password_short": "Le mot de passe doit contenir au moins 8 caractères",
+      "password_hint": "Au moins 8 caractères",
+      "back_to_login": "Retour à la connexion",
+      "login": "Se connecter"
+    },
+    "verify_email": {
+      "title": "Vérifiez votre email",
+      "subtitle": "Nous vérifions votre adresse email",
+      "subtitle_verifying": "Patientez pendant que nous vérifions votre email",
+      "subtitle_success": "Votre email a été vérifié avec succès",
+      "subtitle_error": "Le lien de vérification est invalide ou expiré",
+      "subtitle_resend": "Un nouveau lien de vérification a été envoyé",
+      "verifying": "Vérification de votre email...",
+      "verified": "Email vérifié avec succès !",
+      "failed": "La vérification a échoué",
+      "success": "Email vérifié avec succès !",
+      "error_invalid_link": "Lien de vérification invalide",
+      "error_expired": "Ce lien a expiré",
+      "resend_email": "Renvoyer l'email de vérification",
+      "resent": "Email de vérification renvoyé",
+      "resent_message": "Un nouvel email de vérification a été envoyé dans votre boîte de réception",
+      "resend_again": "Renvoyer à nouveau",
+      "register_again": "S'inscrire à nouveau",
+      "back_to_login": "Retour à la connexion",
+      "login": "Se connecter",
+      "continue": "Continuer vers le tableau de bord"
+    }
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bienvenue, {name}",
+    "stats": {
+      "projects": "Projets actifs",
+      "budget": "Budget total",
+      "spent": "Dépenses engagées",
+      "progress": "Avancement global",
+      "tasks": "Tâches en cours",
+      "deadlines": "Échéances à 30j"
+    },
+    "activity": "Activité récente",
+    "quick_actions": "Actions rapides",
+    "upcoming_deadlines": "Échéances à venir",
+    "no_activity": "Aucune activité récente",
+    "no_deadlines": "Aucune échéance à venir",
+    "view_all": "Voir tout"
+  },
+  "modules": {
+    "land": "Foncier & Parcelles",
+    "finance": "Finance & Budget",
+    "planning": "Planification & Permis",
+    "construction": "Construction & Chantier",
+    "sales": "Commercialisation & Ventes",
+    "management": "Gestion Locative & Actifs",
+    "documents": "Documents & Archives",
+    "analytics": "Analytics & BI",
+    "ai": "IA & Automatisation",
+    "categories": {
+      "land": "Foncier",
+      "finance": "Finance",
+      "planning": "Planification",
+      "construction": "Construction",
+      "sales": "Commercialisation",
+      "management": "Gestion",
+      "analytics": "Analytics"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "profile": "Profil",
+    "account": "Compte",
+    "organization": "Organisation",
+    "project": "Projet",
+    "notifications": "Notifications",
+    "appearance": "Apparence",
+    "language": "Langue",
+    "timezone": "Fuseau horaire",
+    "currency": "Devise par défaut",
+    "theme": {
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système"
+    },
+    "language_label": "Langue de l'interface",
+    "save": "Enregistrer les modifications",
+    "saved": "Modifications enregistrées"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "mark_all_read": "Tout marquer comme lu",
+    "empty": "Aucune notification",
+    "types": {
+      "info": "Information",
+      "warning": "Attention",
+      "error": "Erreur",
+      "success": "Succès",
+      "task": "Tâche",
+      "deadline": "Échéance",
+      "mention": "Mention",
+      "comment": "Commentaire"
+    }
+  },
+  "errors": {
+    "403": "Accès non autorisé",
+    "404": "Page non trouvée",
+    "500": "Erreur serveur",
+    "network": "Erreur de connexion",
+    "unknown": "Erreur inattendue",
+    "go_home": "Retour à l'accueil",
+    "refresh": "Actualiser la page"
+  },
+  "validation": {
+    "required": "Ce champ est requis",
+    "email": "Format email invalide",
+    "min_length": "Minimum {count} caractères",
+    "max_length": "Maximum {count} caractères",
+    "password_match": "Les mots de passe ne correspondent pas",
+    "password_strength": "Mot de passe trop faible",
+    "unique": "Cette valeur existe déjà",
+    "date_future": "La date doit être dans le futur",
+    "date_past": "La date doit être dans le passé",
+    "number_positive": "Doit être un nombre positif",
+    "number_range": "Doit être entre {min} et {max}"
+  },
+  "landParcels": {
+    "title": "Foncier & Parcelles",
+    "subtitle": "Gérez l'acquisition foncière, les parcelles et la cartographie cadastrale",
+    "actions": {
+      "new_parcel": "Nouvelle parcelle",
+      "export": "Exporter",
+      "settings": "Paramètres",
+      "view_on_map": "Voir sur la carte",
+      "edit": "Modifier",
+      "valuation": "Évaluation",
+      "documents": "Documents",
+      "undo": "Annuler",
+      "redo": "Rétablir",
+      "clear": "Effacer",
+      "cancel_draw": "Annuler le dessin",
+      "draw_parcel": "Dessiner la parcelle",
+      "back_to_list": "Retour à la liste",
+      "create_parcel": "Créer la parcelle",
+      "saving": "Enregistrement...",
+      "cancel": "Annuler",
+      "save": "Enregistrer"
+    },
+    "stats": {
+      "total_parcels": "Total parcelles",
+      "acquired": "Acquises",
+      "in_progress": "En cours",
+      "total_area": "Surface totale"
+    },
+    "filters": {
+      "title": "Filtres",
+      "search": "Rechercher",
+      "search_placeholder": "Référence, cadastre, adresse...",
+      "status": "Statut"
+    },
+    "status": {
+      "all": "Tous les statuts",
+      "prospecting": "Prospection",
+      "under_negotiation": "En négociation",
+      "due_diligence": "Due diligence",
+      "acquired": "Acquise",
+      "disposed": "Cédée",
+      "archived": "Archivée"
+    },
+    "list": {
+      "title": "Parcelles",
+      "empty": "Aucune parcelle trouvée",
+      "empty_description": "Créez votre première parcelle ou ajustez vos filtres"
+    },
+    "map": {
+      "title": "Vue carte",
+      "geolocation_error": "Impossible de récupérer votre position",
+      "draw_instructions": "Cliquez sur la carte pour tracer les limites de la parcelle. Double-cliquez ou cliquez sur le premier point pour fermer le polygone.",
+      "draw_help_title": "Aide au dessin",
+      "draw_help_1": "Cliquez pour ajouter des points au polygone",
+      "draw_help_2": "Double-cliquez sur le dernier point pour fermer la forme",
+      "draw_help_3": "Utilisez Annuler/Rétablir pour corriger les erreurs",
+      "draw_help_4": "Le polygone doit avoir au moins 3 points"
+    },
+    "fields": {
+      "reference": "Référence",
+      "cadastre": "Référence cadastrale",
+      "address": "Adresse",
+      "area": "Surface",
+      "status": "Statut",
+      "acquisition_price": "Prix d'acquisition",
+      "current_value": "Valeur actuelle",
+      "appreciation": "Plus-value",
+      "acquisition_date": "Date d'acquisition",
+      "street": "Rue",
+      "street_placeholder": "Numéro et nom de la rue",
+      "city": "Ville",
+      "city_placeholder": "Ville",
+      "postal_code": "Code postal",
+      "postal_code_placeholder": "Code postal",
+      "country": "Pays",
+      "country_placeholder": "Pays",
+      "parcel_type": "Type de parcelle",
+      "select_type": "Sélectionner un type",
+      "select_status": "Sélectionner un statut",
+      "notes": "Notes",
+      "notes_placeholder": "Notes optionnelles...",
+      "reference_placeholder": "Ex: PARC-2024-001",
+      "cadastre_placeholder": "Ex: 075 112 00 AB 123",
+      "price_placeholder": "Montant en EUR",
+      "area_sqm": "Surface (m²)",
+      "centroid": "Centroïde",
+      "vertices": "Sommets"
+    },
+    "detail": {
+      "title": "Détails de la parcelle",
+      "basic_info": "Informations générales",
+      "financial": "Informations financières",
+      "actions": "Actions",
+      "close": "Fermer"
+    },
+    "form": {
+      "basic_info": "Informations de base",
+      "basic_info_description": "Référence, cadastre, type et statut de la parcelle",
+      "address_info": "Adresse",
+      "address_info_description": "Localisation précise de la parcelle",
+      "financial_info": "Informations financières",
+      "financial_info_description": "Prix d'acquisition, valeur actuelle et date d'acquisition",
+      "geometry_info": "Géométrie",
+      "geometry_info_description": "Dessinez la parcelle sur la carte satellite",
+      "new_parcel": "Nouvelle parcelle"
+    },
+    "preview": {
+      "title": "Aperçu",
+      "not_set": "Non défini"
+    },
+    "validation": {
+      "reference_required": "La référence est obligatoire",
+      "cadastre_required": "La référence cadastrale est obligatoire",
+      "geometry_required": "La géométrie de la parcelle est obligatoire",
+      "city_required": "La ville est obligatoire",
+      "postal_code_required": "Le code postal est obligatoire",
+      "positive_price": "Le prix doit être positif",
+      "submit_error": "Erreur lors de la création de la parcelle"
+    },
+    "type": {
+      "land": "Terrain nu",
+      "building": "Bâti",
+      "mixed": "Mixte",
+      "agricultural": "Agricole",
+      "commercial": "Commercial",
+      "industrial": "Industriel",
+      "residential": "Résidentiel"
+    }
+  },
+  "finance": {
+    "title": "Finance & Budget",
+    "welcome": "Bienvenue dans la section Finance & Budget",
+    "budget_overview": "Aperçu budgétaire",
+    "total_budget": "Budget total",
+    "annual_projection": "Projection annuelle",
+    "revenue_chart": "Revenu",
+    "no_data": "Aucune donnée disponible",
+    "recent_transactions": "Transactions récentes",
+    "financial_kpis": "Indicateurs financiers clés",
+    "gross_margin": "Marge brute",
+    "burn_rate": "Taux de consommation",
+    "runway": "Période de présence",
+    "currencies_supported": "Devises supportées",
+    "stats": {
+      "budget_total": "Budget total",
+      "revenue": "Revenus",
+      "expenses": "Dépenses",
+      "cash_flow": "Trésorerie"
+    },
+    "actions": {
+      "new_budget": "Nouveau budget",
+      "view_reports": "Voir les rapports",
+      "manage_projects": "Gérer les projets",
+      "export_data": "Exporter les données"
+    },
+    "transactions": {
+      "parcel_1": "Achat parcelle",
+      "rent_collect": "Loyer perçu",
+      "service_prov": "Service fourni",
+      "grant_received": "Subvention reçue"
+    }
+  },
+  "landAcquisition": {
+    "title": "Acquisition Foncière",
+    "description": "Processus d'acquisition, due diligence, négociation",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "landZoning": {
+    "title": "Zonage & Réglementation",
+    "description": "PLU, POS, servitudes, contraintes réglementaires",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "financeAccounting": {
+    "title": "Comptabilité Projet",
+    "description": "Comptabilité analytique, imputations, rapprochements",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "financeCashflow": {
+    "title": "Trésorerie & Cash-flow",
+    "description": "Flux de trésorerie, prévisions, lignes de crédit",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "financeInvoices": {
+    "title": "Facturation & Paiements",
+    "description": "Factures fournisseurs/clients, échéanciers, règlements",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "financeTax": {
+    "title": "Fiscalité & TVA",
+    "description": "Déclarations TVA, fiscalité locale, optimisation",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "planningMaster": {
+    "title": "Plan Directeur",
+    "description": "Plan masse, programmation, phasage global",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "planningPermits": {
+    "title": "Permis & Autorisations",
+    "description": "Permis de construire, déclarations, autorisations",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "planningDesign": {
+    "title": "Conception & Études",
+    "description": "Études techniques, architecture, ingénierie",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "planningBim": {
+    "title": "Modélisation BIM",
+    "description": "Modèles 3D, détection de conflits, coordination",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "constructionTenders": {
+    "title": "Appels d'Offres",
+    "description": "DCE, consultation, analyse d'offres, attribution",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "constructionContracts": {
+    "title": "Contrats & Marchés",
+    "description": "Gestion des marchés, avenants, réceptions",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "constructionSite": {
+    "title": "Suivi de Chantier",
+    "description": "Journaux de chantier, OPR, PV, planning d'exécution",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "constructionQuality": {
+    "title": "Qualité & Sécurité",
+    "description": "QHSE, contrôles, non-conformités, PPSPS",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "constructionProcurement": {
+    "title": "Achats & Approvisionnements",
+    "description": "Besoins, commandes, réceptions, stocks",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "salesMarketing": {
+    "title": "Marketing & Promotion",
+    "description": "Campagnes, leads, supports commerciaux, événements",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "salesReservations": {
+    "title": "Réservations & Ventes",
+    "description": "Grilles de vente, réservations, contrats de réservation",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "salesDelivery": {
+    "title": "Livraison & SAV",
+    "description": "Pré-livraison, livraison, garanties, service après-vente",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "salesCrm": {
+    "title": "CRM Clients",
+    "description": "Base clients, historique, fidélisation, relances",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "managementLeases": {
+    "title": "Baux & Locations",
+    "description": "Gestion des baux, loyers, indexation, renouvellements",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "managementMaintenance": {
+    "title": "Maintenance & Interventions",
+    "description": "Tickets, interventions, contrats de maintenance",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "managementAssets": {
+    "title": "Patrimoine & Actifs",
+    "description": "Inventaire actifs, valorisation, cessions",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "documentsGed": {
+    "title": "GED & Documents",
+    "description": "Gestion électronique, versioning, partage, signature",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "documentsCompliance": {
+    "title": "Conformité & Audits",
+    "description": "Réglementation, certifications, audits, risques",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "analyticsDashboard": {
+    "title": "Tableaux de Bord",
+    "description": "KPIs, indicateurs, reporting exécutif",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "analyticsBi": {
+    "title": "Business Intelligence",
+    "description": "Analyses avancées, data mining, prédictif",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "adminOrganizations": {
+    "title": "Organisations",
+    "description": "Multi-tenant, paramètres, facturation",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "adminUsers": {
+    "title": "Utilisateurs & Rôles",
+    "description": "Gestion utilisateurs, RBAC/ABAC, invitations",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  },
+  "adminIntegrations": {
+    "title": "Intégrations & API",
+    "description": "Connecteurs, webhooks, API keys, SSO",
+    "status": {
+      "planning": "Planification",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "validated": "Validé"
+    },
+    "actions": {
+      "new": "Nouveau",
+      "view": "Voir",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "export": "Exporter"
+    }
+  }
+}

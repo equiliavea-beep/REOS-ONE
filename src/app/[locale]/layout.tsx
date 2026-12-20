@@ -1,0 +1,45 @@
+import { NextIntlClientProvider } from "next-intl";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { locales, defaultLocale } from "@/i18n";
+import { AuthProvider } from "@/context/AuthContext";
+
+type Locale = (typeof locales)[number];
+
+export default function LocaleLayout({
+  children,
+  params,
+}: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  return (
+    <Suspense fallback={null}>
+      <LocaleProvider children={children} params={params} />
+    </Suspense>
+  );
+}
+
+async function LocaleProvider({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: Locale }>;
+}) {
+  const { locale } = await params;
+  if (!locale || !locales.includes(locale as Locale)) notFound();
+
+  let messages;
+  try {
+    messages = (await import(`../../messages/${locale}.json`)).default;
+  } catch (error) {
+    console.error(`Failed to load messages for locale ${locale}`, error);
+    messages = (await import(`../../messages/fr.json`)).default;
+  }
+
+  return (
+    <AuthProvider>
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        {children}
+      </NextIntlClientProvider>
+    </AuthProvider>
+  );
+}
