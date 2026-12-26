@@ -21,7 +21,11 @@ export type ParcelStatus =
 export type ParcelType =
   | "land"
   | "building"
-  | "mixed";
+  | "mixed"
+  | "agricultural"
+  | "commercial"
+  | "industrial"
+  | "residential";
 
 export interface Parcel {
   id: string;
@@ -46,6 +50,7 @@ export interface Parcel {
   soil_study?: Record<string, unknown>;
   topography?: Record<string, unknown>;
   utilities?: Record<string, unknown>;
+  environmental?: Record<string, unknown>;
   environmental_constraints?: Record<string, unknown>;
   legal_constraints?: Record<string, unknown>;
   acquisition_price?: number;
@@ -99,6 +104,7 @@ export interface ParcelInsert {
   soil_study?: Record<string, unknown>;
   topography?: Record<string, unknown>;
   utilities?: Record<string, unknown>;
+  environmental?: Record<string, unknown>;
   environmental_constraints?: Record<string, unknown>;
   legal_constraints?: Record<string, unknown>;
   acquisition_price?: number;
@@ -132,6 +138,7 @@ export interface ParcelUpdate {
   soil_study?: Record<string, unknown>;
   topography?: Record<string, unknown>;
   utilities?: Record<string, unknown>;
+  environmental?: Record<string, unknown>;
   environmental_constraints?: Record<string, unknown>;
   legal_constraints?: Record<string, unknown>;
   acquisition_price?: number;

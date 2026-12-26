@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getParcels, createParcel } from "@/lib/supabase/parcels-server";
+import { assertCanWrite } from "@/lib/billing/gate";
 import type { ParcelInsert } from "@/types/parcels";
 
 export async function GET(request: NextRequest) {
@@ -48,6 +49,12 @@ export async function POST(request: NextRequest) {
 
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    // Gating abonnement/essai (CAH): après expiration essai, création/modification bloquée.
+    const gate = await assertCanWrite();
+    if (!gate.allowed) {
+      return NextResponse.json({ error: "Subscription required", reason: gate.reason }, { status: 402 });
     }
 
     const body = await request.json();

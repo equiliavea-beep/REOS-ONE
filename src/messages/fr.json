@@ -52,10 +52,30 @@
     "benefits": "Avantages",
     "pricing": "Tarifs",
     "login": "Connexion",
-    "trial": "Essai gratuit"
+    "trial": "Essai gratuit",
+    "about": "À propos",
+    "services": "Services",
+    "contact": "Contact"
   },
   "landing": {
+    "hero": {
+      "title_line1": "REOS ONE",
+      "title_line2": "La plateforme immobilière tout-en-un",
+      "description": "Gérez l'acquisition, la gestion et la monétisation de vos actifs immobiliers avec une efficacité inégalée",
+      "badge": "Immobilier Révolutionnaire",
+      "cta_primary": "Démarrer gratuitement",
+      "cta_secondary": "Voir une démo",
+      "trust_1": "15 000+",
+      "trust_2": "Projets gérés",
+      "trust_3": "Pays couverts",
+      "trust_4": "Langues supportées",
+      "scroll_down": "Flèche vers le bas"
+    },
     "features": {
+      "badge": "Pourquoi choisir REOS ONE",
+      "section_title_line1": "Des modules qui couvrent",
+      "section_title_line2": "Tous les aspects de votre",
+      "section_description": "De l'acquisition foncière à la gestion financière en passant par la construction, REOS ONE offre une suite complète de 9 modules intégrés conçus pour chaque étape de votre projet immobilier.",
       "land": {
         "title": "Foncier & Parcelles",
         "desc": "Gestion complète du foncier : acquisition, parcellaire, cadastre, cartographie Google Maps, études de faisabilité."
@@ -93,7 +113,154 @@
         "desc": "Estimation automatique, détection d'anomalies, génération de rapports, assistant conversationnel, workflows intelligents."
       }
     },
+    "about": {
+      "badge": "À propos de REOS ONE",
+      "section_title_line1": "Nous croyons en",
+      "section_title_line2": "L'innovation immobilière",
+      "description": "REOS ONE transforme la gestion immobilière grâce à une plateforme unifiée qui intègre l'acquisition, la finance, la planification, la construction, la commercialisation et la gestion locative. Notre mission est d'accompagner les promoteurs, investisseurs et gestionnaires immobiliers vers une efficacité opérationnelle sans précédent.",
+      "benefit_1": "Suite intégrée de 9 modules",
+      "benefit_2": "Gestion tout-en-un",
+      "benefit_3": "Visibilité temps réel",
+      "benefit_4": "Évolutivité mondiale",
+      "cta": "Découvrir la plateforme",
+      "dashboard": {
+        "projects": "Projets actifs",
+        "active": "Actif",
+        "budget": "Budget",
+        "teams": "Équipes"
+      }
+    },
+    "modules": {
+      "badge": "Nos 9 modules",
+      "section_title_line1": "Modules complets pour",
+      "section_title_line2": "Chaque étape du projet",
+      "section_description": "9 modules spécialisés couvrant l'ensemble du cycle de vie immobilier, du foncier à l'IA automatisée.",
+      "modules_count": "30+ modules",
+      "land": {
+        "landAcquisition": {
+          "name": "Acquisition Foncière",
+          "desc": "Gérez l'achat de terrains, la due diligence et la négociation avec une traçabilité complète"
+        },
+        "landParcels": {
+          "name": "Gestion de Parcelles",
+          "desc": "Suivez et gérez vos parcelles de terrain avec cartographie cadastrale et suivi d'évolution"
+        },
+        "landZoning": {
+          "name": "Zonage & Réglementation",
+          "desc": "Conformité aux règles d'urbanisme, PLU, POS et gestion des servitudes"
+        }
+      },
+      "finance": {
+        "financeAccounting": {
+          "name": "Comptabilité Projet",
+          "desc": "Comptabilité analytique, imputations, rapprochements de projets"
+        },
+        "financeCashflow": {
+          "name": "Trésorerie & Cash-flow",
+          "desc": "Flux de trésorerie, prévisions de liquidité et gestion des lignes de crédit"
+        },
+        "financeInvoices": {
+          "name": "Facturation & Paiements",
+          "desc": "Factures fournisseurs/clients, échéanciers et suivi des règlements"
+        },
+        "financeTax": {
+          "name": "Fiscalité & TVA",
+          "desc": "Déclarations TVA, fiscalité locale et optimisation fiscale"
+        }
+      },
+      "planning": {
+        "planningMaster": {
+          "name": "Plan Directeur",
+          "desc": "Plan masse, programmation phasée et stratégie globale à long terme"
+        },
+        "planningPermits": {
+          "name": "Permis & Autorisations",
+          "desc": "Demandes de permis de construire, déclarations et autorisations réglementaires"
+        },
+        "planningDesign": {
+          "name": "Conception & Études",
+          "desc": "Études techniques, architecture et ingénierie détaillée"
+        },
+        "planningBim": {
+          "name": "Modélisation BIM",
+          "desc": "Modélisation 3D, détection de conflits et coordination inter-disciplinaire"
+        }
+      },
+      "sales": {
+        "salesMarketing": {
+          "name": "Commercialisation & Marketing",
+          "desc": "Campagnes marketing, génération de leads et stratégie de vente"
+        },
+        "salesContracts": {
+          "name": "Gestion de Contrats",
+          "desc": "Modèle de contrats, négociation et suivi des engagements commerciaux"
+        },
+        "salesAfterSales": {
+          "name": "Après-vente",
+          "desc": "Support client, fidélisation et relation après-vente"
+        }
+      },
+      "management": {
+        "managementLeases": {
+          "name": "Gestion Locative",
+          "desc": "Gestion locative complète, suivi des loyers et communication avec les locataires"
+        },
+        "managementMaintenance": {
+          "name": "Gestion Maintenance",
+          "desc": "Planification maintenance, interventions techniques et suivi des actifs"
+        },
+        "managementAssets": {
+          "name": "Gestion d'Actifs",
+          "desc": "Catalogue d'actifs, évaluation de valeur et amortissement"
+        }
+      },
+      "documents": {
+        "documentsGed": {
+          "name": "GED & Archives",
+          "desc": "Gestion électronique de documents, indexation et archivage sécurisé"
+        },
+        "documentsCompliance": {
+          "name": "Conformité Documentaire",
+          "desc": "Respect des normes légales et conformité réglementaire des documents"
+        }
+      },
+      "analytics": {
+        "analyticsBi": {
+          "name": "Analytics & BI",
+          "desc": "Visualisations avancées, tableaux de bord KPI et reporting stratégique"
+        },
+        "analyticsAi": {
+          "name": "Analytics IA",
+          "desc": "Insights prédictifs, analyse de tendances et recommandations basées sur l'IA"
+        }
+      },
+      "ai": {
+        "aiAssistant": {
+          "name": "Assistant IA",
+          "desc": "Assistant conversationnel pour répondre à vos questions et guider vos actions"
+        },
+        "aiAutomation": {
+          "name": "Automatisation IA",
+          "desc": "Workflow automatisés, génération de rapports et tâches répétitives"
+        }
+      },
+      "categories": {
+        "documents": {
+          "name": "Documents & Archives",
+          "desc": "Gestion électronique de documents, indexation et archivage sécurisé"
+        },
+        "ai": {
+          "name": "IA & Automatisation",
+          "desc": "Estimation automatique, détection d'anomalies, génération de rapports, assistant conversationnel, workflows intelligents"
+        }
+      }
+    },
     "benefits": {
+      "badge": "Les atouts REOS ONE",
+      "section_title_line1": "Conçus pour votre réussite",
+      "section_title_line2": "Des solutions adaptées à chaque défi",
+      "section_description": "De la flexibilité multi-organisation à la sécurité enterprise, en passant par une collaboration en temps réel et une évolutivité globale, notre plateforme grandit avec vous.",
+      "collaboration_desc": "Collaborez en temps réel sur vos documents projets avec équipes et partenaires, avec édition collaborative, fils de discussion par entité et présence en temps réel.",
       "multi_tenant": "Multi-tenant natif",
       "multi_tenant_desc": "Architecture multi-organisation avec isolation stricte des données, hiérarchie flexible (groupe, filiale, projet).",
       "i18n": "9 langues supportées",
@@ -124,7 +291,111 @@
         "author": "Sophie Laurent",
         "role": "Asset Manager Senior",
         "company": "SCPI Résidentielle"
-      }
+      },
+      "badge": "Témoignages",
+      "section_title_line1": "Ce que nos clients disent",
+      "section_title_line2": "Rejoignez nos utilisateurs satisfaits",
+      "section_description": "Découvrez comment REOS ONE transforme la gestion immobilière pour des promoteurs et investisseurs à travers le monde."
+    },
+    "pricing": {
+      "badge": "Choisissez votre plan",
+      "section_title_line1": "Des formules adaptées à",
+      "section_title_line2": "Chaque taille d'équipe",
+      "section_description": "Sélectionnez le plan qui correspond à vos besoins. Toutes les formules incluent un essai gratuit de 3 jours.",
+      "trial": {
+        "name": "Essai 3 jours",
+        "period": "3 jours",
+        "description": "Découvrez REOS ONE sans engagement",
+        "features": [
+          "Accès complet pendant 3 jours"
+        ],
+        "cta": "Commencer l'essai"
+      },
+      "individual": {
+        "name": "Individuel",
+        "period": "19 € / mois",
+        "description": "Idéal pour les particuliers et freelances",
+        "features": [
+          "Accès au module land + support par email"
+        ],
+        "cta": "Souscrire"
+      },
+      "professional": {
+        "name": "Professional",
+        "period": "59 € / mois",
+        "description": "Pour les professionnels de l'immobilier",
+        "features": [
+          "Tous les modules + support prioritaire"
+        ],
+        "cta": "Souscrire"
+      },
+      "business": {
+        "name": "Business",
+        "period": "179 € / mois",
+        "description": "Pour les entreprises en croissance",
+        "features": [
+          "Module complet + gestion d'équipe + formations"
+        ],
+        "cta": "Souscrire"
+      },
+      "businessPlus": {
+        "name": "Business Plus",
+        "period": "249,50 € / mois",
+        "description": "Offre premium avec tous les modules avancés",
+        "features": [
+          "Module complet + priorité support + formation dédiée"
+        ],
+        "promo": "-50% pendant 3 mois",
+        "cta": "Souscrire"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Sur devis",
+        "description": "Solution sur mesure pour de grandes organisations",
+        "features": [
+          "Module complet + support dédié + SLA personnalisé"
+        ],
+        "cta": "Demander un devis"
+      },
+      "popular": "Le plus populaire",
+      "view_all": "Voir tous les plans"
+    },
+    "cta": {
+      "section_title_line1": "Prêt à transformer",
+      "section_title_line2": "Votre immobilier",
+      "section_description": "Rejoignez plus de 15 000 professionnels qui utilisent REOS ONE pour optimiser leurs actifs",
+      "primary": "Commencer gratuitement",
+      "secondary": "Demander une démo"
+    },
+    "footer": {
+      "description": "REOS ONE - Immobilier Révolutionnaire",
+      "product": "Produit",
+      "changelog": "Historique des versions",
+      "roadmap": "Feuille de route",
+      "pricing": "Tarification",
+      "company": "Entreprise",
+      "blog": "Blog",
+      "careers": "Carrières",
+      "press": "Presse",
+      "resources": "Ressources",
+      "docs": "Documentation",
+      "api": "API",
+      "help": "Aide",
+      "community": "Communauté",
+      "status": "Statut",
+      "legal": "Legal",
+      "privacy": "Confidentialité",
+      "terms": "Conditions d'utilisation",
+      "cookies": "Cookies",
+      "security": "Sécurité",
+      "copyright": "Copyright © {year} REOS ONE. Tous droits réservés.",
+      "made_with": "Réalisé avec ❤️ par l'équipe REOS ONE"
+    },
+    "stats": {
+      "projects": "Projets",
+      "volume": "Volume",
+      "modules": "Modules",
+      "uptime": "Disponibilité"
     }
   },
   "auth": {
@@ -977,5 +1248,77 @@
       "delete": "Supprimer",
       "export": "Exporter"
     }
+  },
+  "sidebar": {
+    "open_menu": "Ouvrir le menu",
+    "main_navigation": "Navigation principale",
+    "expand_sidebar": "Agrandir la barre latérale",
+    "collapse_sidebar": "Réduire la barre latérale",
+    "modules": "Modules",
+    "general": "Général",
+    "dashboard": "Tableau de bord",
+    "projects": "Projets",
+    "account": "Compte",
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "sign_out": "Déconnexion"
+  },
+  "billing": {
+    "title": "Tarification",
+    "subtitle": "Six formules, un essai gratuit de 72 heures.",
+    "toggle": {
+      "monthly": "Mensuelle",
+      "annual": "Annuelle"
+    },
+    "trial": {
+      "cta": "Commencer mon essai gratuit",
+      "period": "3 jours",
+      "price": "0 €"
+    },
+    "choose": "Choisir cette formule",
+    "contactSales": "Contacter les ventes",
+    "limits": {
+      "users": "Utilisateurs",
+      "projects": "Projets actifs",
+      "storage": "Stockage (Go)"
+    },
+    "annualNote": "Paiement équivalent à 10 mensualités (2 mois offerts).",
+    "annual": {
+      "total": "Total annuel",
+      "equivalent": "Équivalent mensuel",
+      "savings": "Économie"
+    },
+    "promo": {
+      "badge": "-50 %",
+      "oldPrice": "Ancien prix",
+      "promoPrice": "Prix promotionnel",
+      "economy": "Économie"
+    },
+    "faq": {
+      "title": "FAQ commerciale",
+      "items": [
+        {
+          "q": "L'essai gratuit est-il gratuit ?",
+          "a": "Oui. L'essai dure 72 heures et ne précharge aucun paiement."
+        },
+        {
+          "q": "Puis-je changer de formule ?",
+          "a": "Oui. Les upgrades sont proratisés, les downgrades prennent effet à la prochaine échéance."
+        },
+        {
+          "q": "Le prix de Business Plus est-il promotionnel ?",
+          "a": "Oui, -50 % : 249,50 € au lieu de 499 €, selon la période configurée par le Super Admin."
+        }
+      ]
+    },
+    "conditions": {
+      "subscription": "Les abonnements sont facturés mensuellement ou annuellement (10 mensualités, 2 mois offerts). Les prix affichés sont en euros (EUR) hors taxes.",
+      "cancellation": "Résiliation possible à tout moment. Les données sont conservées conformément à la politique de conservation."
+    },
+    "limitsTitle": "Comparaison des quotas",
+    "conditionsTitle": "Conditions d'abonnement et de résiliation",
+    "customQuote": "Sur devis",
+    "perMonth": "/ mois",
+    "unlimited": "Illimit?"
   }
 }

@@ -12,6 +12,9 @@ CREATE EXTENSION IF NOT EXISTS "postgis_topology";
 -- ENUMS
 -- ============================================================================
 
+DROP TYPE IF EXISTS user_role;
+-- user_role enum type
+DROP TYPE IF EXISTS "user_role";
 CREATE TYPE user_role AS ENUM (
   'super_admin',
   'org_admin',
@@ -20,6 +23,9 @@ CREATE TYPE user_role AS ENUM (
   'viewer'
 );
 
+DROP TYPE IF EXISTS organization_role;
+-- organization_role enum type
+DROP TYPE IF EXISTS "organization_role";
 CREATE TYPE organization_role AS ENUM (
   'owner',
   'admin',
@@ -28,6 +34,9 @@ CREATE TYPE organization_role AS ENUM (
   'viewer'
 );
 
+DROP TYPE IF EXISTS project_role;
+-- project_role enum type
+DROP TYPE IF EXISTS "project_role";
 CREATE TYPE project_role AS ENUM (
   'owner',
   'lead',
@@ -38,6 +47,9 @@ CREATE TYPE project_role AS ENUM (
   'viewer'
 );
 
+DROP TYPE IF EXISTS project_status;
+-- project_status enum type
+DROP TYPE IF EXISTS "project_status";
 CREATE TYPE project_status AS ENUM (
   'draft',
   'active',
@@ -46,6 +58,9 @@ CREATE TYPE project_status AS ENUM (
   'cancelled'
 );
 
+DROP TYPE IF EXISTS project_type;
+-- project_type enum type
+DROP TYPE IF EXISTS "project_type";
 CREATE TYPE project_type AS ENUM (
   'residential',
   'commercial',
@@ -55,6 +70,9 @@ CREATE TYPE project_type AS ENUM (
   'land_development'
 );
 
+DROP TYPE IF EXISTS parcel_status;
+-- parcel_status enum type
+DROP TYPE IF EXISTS "parcel_status";
 CREATE TYPE parcel_status AS ENUM (
   'prospecting',
   'under_negotiation',
@@ -64,6 +82,9 @@ CREATE TYPE parcel_status AS ENUM (
   'archived'
 );
 
+DROP TYPE IF EXISTS document_type;
+-- document_type enum type
+DROP TYPE IF EXISTS "document_type";
 CREATE TYPE document_type AS ENUM (
   'contract',
   'permit',
@@ -76,6 +97,9 @@ CREATE TYPE document_type AS ENUM (
   'other'
 );
 
+DROP TYPE IF EXISTS transaction_type;
+-- transaction_type enum type
+DROP TYPE IF EXISTS "transaction_type";
 CREATE TYPE transaction_type AS ENUM (
   'income',
   'expense',
@@ -83,6 +107,9 @@ CREATE TYPE transaction_type AS ENUM (
   'adjustment'
 );
 
+DROP TYPE IF EXISTS budget_category;
+-- budget_category enum type
+DROP TYPE IF EXISTS "budget_category";
 CREATE TYPE budget_category AS ENUM (
   'land_acquisition',
   'design_engineering',
@@ -96,6 +123,9 @@ CREATE TYPE budget_category AS ENUM (
   'other'
 );
 
+DROP TYPE IF EXISTS task_status;
+-- task_status enum type
+DROP TYPE IF EXISTS "task_status";
 CREATE TYPE task_status AS ENUM (
   'todo',
   'in_progress',
@@ -105,6 +135,9 @@ CREATE TYPE task_status AS ENUM (
   'cancelled'
 );
 
+DROP TYPE IF EXISTS task_priority;
+-- task_priority enum type
+DROP TYPE IF EXISTS "task_priority";
 CREATE TYPE task_priority AS ENUM (
   'low',
   'medium',
@@ -112,6 +145,9 @@ CREATE TYPE task_priority AS ENUM (
   'critical'
 );
 
+DROP TYPE IF EXISTS notification_type;
+-- notification_type enum type
+DROP TYPE IF EXISTS "notification_type";
 CREATE TYPE notification_type AS ENUM (
   'info',
   'success',
@@ -133,6 +169,9 @@ CREATE TYPE notification_type AS ENUM (
 -- ============================================================================
 
 -- Organizations (Multi-tenancy root)
+DROP TABLE IF EXISTS organizations CASCADE;
+-- organizations table
+DROP TABLE IF EXISTS "organizations" CASCADE;
 CREATE TABLE organizations (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   name VARCHAR(255) NOT NULL,
@@ -160,6 +199,9 @@ CREATE TABLE organizations (
 );
 
 -- Users (extends Supabase auth.users)
+DROP TABLE IF EXISTS profiles CASCADE;
+-- profiles table
+DROP TABLE IF EXISTS "profiles" CASCADE;
 CREATE TABLE profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email VARCHAR(255) NOT NULL,
@@ -182,6 +224,9 @@ CREATE TABLE profiles (
 );
 
 -- Organization Members (Many-to-Many with roles)
+DROP TABLE IF EXISTS organization_members CASCADE;
+-- organization_members table
+DROP TABLE IF EXISTS "organization_members" CASCADE;
 CREATE TABLE organization_members (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
@@ -199,6 +244,9 @@ CREATE TABLE organization_members (
 );
 
 -- Projects
+DROP TABLE IF EXISTS projects CASCADE;
+-- projects table
+DROP TABLE IF EXISTS "projects" CASCADE;
 CREATE TABLE projects (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
@@ -230,6 +278,9 @@ CREATE TABLE projects (
 );
 
 -- Project Members (Many-to-Many with roles)
+DROP TABLE IF EXISTS project_members CASCADE;
+-- project_members table
+DROP TABLE IF EXISTS "project_members" CASCADE;
 CREATE TABLE project_members (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -251,6 +302,9 @@ CREATE TABLE project_members (
 -- ============================================================================
 
 -- Parcels (Land parcels with geospatial data)
+DROP TABLE IF EXISTS parcels CASCADE;
+-- parcels table
+DROP TABLE IF EXISTS "parcels" CASCADE;
 CREATE TABLE parcels (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -292,6 +346,9 @@ CREATE TABLE parcels (
 );
 
 -- Parcel History (Audit trail for parcels)
+DROP TABLE IF EXISTS parcel_history CASCADE;
+-- parcel_history table
+DROP TABLE IF EXISTS "parcel_history" CASCADE;
 CREATE TABLE parcel_history (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   parcel_id UUID NOT NULL REFERENCES parcels(id) ON DELETE CASCADE,
@@ -307,6 +364,9 @@ CREATE TABLE parcel_history (
 -- ============================================================================
 
 -- Budgets
+DROP TABLE IF EXISTS budgets CASCADE;
+-- budgets table
+DROP TABLE IF EXISTS "budgets" CASCADE;
 CREATE TABLE budgets (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -333,6 +393,9 @@ CREATE TABLE budgets (
 );
 
 -- Transactions
+DROP TABLE IF EXISTS transactions CASCADE;
+-- transactions table
+DROP TABLE IF EXISTS "transactions" CASCADE;
 CREATE TABLE transactions (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -374,6 +437,9 @@ CREATE TABLE transactions (
 -- ============================================================================
 
 -- Document Folders
+DROP TABLE IF EXISTS document_folders CASCADE;
+-- document_folders table
+DROP TABLE IF EXISTS "document_folders" CASCADE;
 CREATE TABLE document_folders (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -393,6 +459,9 @@ CREATE TABLE document_folders (
 );
 
 -- Documents
+DROP TABLE IF EXISTS documents CASCADE;
+-- documents table
+DROP TABLE IF EXISTS "documents" CASCADE;
 CREATE TABLE documents (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -422,6 +491,9 @@ CREATE TABLE documents (
 );
 
 -- Document Versions
+DROP TABLE IF EXISTS document_versions CASCADE;
+-- document_versions table
+DROP TABLE IF EXISTS "document_versions" CASCADE;
 CREATE TABLE document_versions (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   document_id UUID NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
@@ -440,6 +512,9 @@ CREATE TABLE document_versions (
 -- ============================================================================
 
 -- Phases
+DROP TABLE IF EXISTS phases CASCADE;
+-- phases table
+DROP TABLE IF EXISTS "phases" CASCADE;
 CREATE TABLE phases (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -463,6 +538,9 @@ CREATE TABLE phases (
 );
 
 -- Tasks
+DROP TABLE IF EXISTS tasks CASCADE;
+-- tasks table
+DROP TABLE IF EXISTS "tasks" CASCADE;
 CREATE TABLE tasks (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -491,6 +569,9 @@ CREATE TABLE tasks (
 );
 
 -- Task Comments
+DROP TABLE IF EXISTS task_comments CASCADE;
+-- task_comments table
+DROP TABLE IF EXISTS "task_comments" CASCADE;
 CREATE TABLE task_comments (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   task_id UUID NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
@@ -507,6 +588,9 @@ CREATE TABLE task_comments (
 -- ============================================================================
 
 -- Notifications
+DROP TABLE IF EXISTS notifications CASCADE;
+-- notifications table
+DROP TABLE IF EXISTS "notifications" CASCADE;
 CREATE TABLE notifications (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
@@ -525,6 +609,9 @@ CREATE TABLE notifications (
 );
 
 -- Activity Log (Audit trail)
+DROP TABLE IF EXISTS activity_logs CASCADE;
+-- activity_logs table
+DROP TABLE IF EXISTS "activity_logs" CASCADE;
 CREATE TABLE activity_logs (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,

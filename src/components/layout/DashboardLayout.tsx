@@ -1,12 +1,36 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
+}
+
+function TrialBanner() {
+  const params = useParams();
+  const locale = (params?.locale as string) || "fr";
+  const [info, setInfo] = useState<{ canWrite: boolean; trial: { hoursLeft: number | null; endsAt: string | null; status: string } | null } | null>(null);
+  useEffect(() => {
+    fetch("/api/billing/status").then(r => r.json()).then(setInfo).catch(() => {});
+  }, []);
+  if (!info?.trial) return null;
+  if (info.canWrite && (info.trial.hoursLeft ?? 999) > 24) return null;
+  const expired = !info.canWrite;
+  return (
+    <div className={cn("px-4 py-2 text-sm flex items-center justify-between gap-4", expired ? "bg-red-50 text-red-800 border-b border-red-200" : "bg-amber-50 text-amber-900 border-b border-amber-200")}>
+      <span>
+        {expired
+          ? "Votre essai est termin?. La cr?ation/modification est bloqu?e ; vos donn?es restent consultables."
+          : `Essai gratuit : ${Math.max(0, info.trial.hoursLeft ?? 0).toFixed(1)} h restantes.`}
+      </span>
+      <Link href={`/${locale}/pricing`} className="underline font-medium whitespace-nowrap">Choisir une formule</Link>
+    </div>
+  );
 }
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
@@ -32,6 +56,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
         )}
       >
         <Header />
+        <TrialBanner />
         <main
           className="flex-1 p-4 lg:p-6 overflow-auto"
           role="main"

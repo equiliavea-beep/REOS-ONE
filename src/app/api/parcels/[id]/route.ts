@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getParcelById, updateParcel, deleteParcel, getParcelHistory } from "@/lib/supabase/parcels-server";
+import { assertCanWrite } from "@/lib/billing/gate";
 import type { ParcelUpdate } from "@/types/parcels";
 
 interface RouteParams {
@@ -64,6 +65,12 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    const gate = await assertCanWrite();
+    if (!gate.allowed) {
+      return NextResponse.json({ error: "Subscription required", reason: gate.reason }, { status: 402 });
+    }
+
+
     const { id } = await params;
     const body = await request.json();
     const { organization_id, ...updates } = body as ParcelUpdate & { organization_id: string };
@@ -109,6 +116,12 @@ export async function DELETE(request: NextRequest, { params }: RouteParams) {
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+
+    const gate = await assertCanWrite();
+    if (!gate.allowed) {
+      return NextResponse.json({ error: "Subscription required", reason: gate.reason }, { status: 402 });
+    }
+
 
     const { id } = await params;
     const { searchParams } = new URL(request.url);

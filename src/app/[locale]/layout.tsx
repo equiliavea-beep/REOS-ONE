@@ -12,7 +12,7 @@ export default function LocaleLayout({
 }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   return (
     <Suspense fallback={null}>
-      <LocaleProvider children={children} params={params} />
+      <LocaleProvider children={children} params={params as any} />
     </Suspense>
   );
 }

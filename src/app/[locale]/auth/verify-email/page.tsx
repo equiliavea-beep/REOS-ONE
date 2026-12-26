@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Building2, Mail, Loader2, AlertCircle, CheckCircle2, RotateCcw } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { startTrialAction } from "@/lib/billing/actions";
 
 export default function VerifyEmailPage() {
   const router = useRouter();
@@ -50,6 +51,9 @@ export default function VerifyEmailPage() {
         }
         return;
       }
+
+      // Activer l'essai gratuit 72 h (idempotent) apr?s v?rification email
+      try { await startTrialAction(); } catch { /* non-blocking */ }
 
       setStatus("success");
       setSuccess(t("success"));

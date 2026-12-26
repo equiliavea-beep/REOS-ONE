@@ -108,6 +108,18 @@ export async function deleteParcel(id: string, organizationId: string) {
 export async function getParcelHistory(parcelId: string, organizationId: string) {
   const supabase = createClient();
 
+  // First verify the parcel belongs to the organization
+  const { data: parcel, error: parcelError } = await supabase
+    .from("parcels")
+    .select("id")
+    .eq("id", parcelId)
+    .eq("organization_id", organizationId)
+    .single();
+
+  if (parcelError || !parcel) {
+    throw new Error("Parcel not found or access denied");
+  }
+
   const { data, error } = await supabase
     .from("parcel_history")
     .select(`
@@ -115,7 +127,6 @@ export async function getParcelHistory(parcelId: string, organizationId: string)
       changed_by_user:profiles!parcel_history_changed_by_fkey(id, full_name, email)
     `)
     .eq("parcel_id", parcelId)
-    .eq("organization_id", organizationId)
     .order("changed_at", { ascending: false });
 
   if (error) throw error;

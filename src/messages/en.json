@@ -46,10 +46,36 @@
     "profile": "Profile",
     "notifications": "Notifications",
     "help": "Help",
-    "logout": "Logout"
+    "logout": "Logout",
+    "features": "Features",
+    "modules": "Modules",
+    "benefits": "Benefits",
+    "pricing": "Pricing",
+    "login": "Sign In",
+    "trial": "Free Trial",
+    "about": "About",
+    "services": "Services",
+    "contact": "Contact"
   },
   "landing": {
+    "hero": {
+      "title_line1": "REOS ONE",
+      "title_line2": "All-in-one Real Estate Platform",
+      "description": "Manage acquisition, operation and monetization of your real estate assets with unmatched efficiency",
+      "badge": "Revolutionary Real Estate",
+      "cta_primary": "Get Started Free",
+      "cta_secondary": "Watch Demo",
+      "trust_1": "15,000+",
+      "trust_2": "Projects Managed",
+      "trust_3": "Countries Covered",
+      "trust_4": "Languages Supported",
+      "scroll_down": "Scroll Down"
+    },
     "features": {
+      "badge": "Why Choose REOS ONE",
+      "section_title_line1": "Modules covering",
+      "section_title_line2": "Every aspect of your projects",
+      "section_description": "From land acquisition to financial management and construction, REOS ONE offers a complete suite of 9 integrated modules designed for every phase.",
       "land": {
         "title": "Land & Parcels",
         "desc": "Complete land management: acquisition, parcels, cadastre, Google Maps mapping, feasibility studies."
@@ -87,7 +113,154 @@
         "desc": "Auto valuation, anomaly detection, report generation, conversational assistant, smart workflows."
       }
     },
+    "about": {
+      "badge": "About REOS ONE",
+      "section_title_line1": "We believe in",
+      "section_title_line2": "Real Estate Innovation",
+      "description": "REOS ONE transforms real estate management through a unified platform that integrates acquisition, finance, planning, construction, marketing and property management. Our mission is to accompany real estate promoters, investors and managers towards unprecedented operational efficiency.",
+      "benefit_1": "Integrated 9-module suite",
+      "benefit_2": "All-in-one Management",
+      "benefit_3": "Real-time Visibility",
+      "benefit_4": "Global Scalability",
+      "cta": "Discover the Platform",
+      "dashboard": {
+        "projects": "Active Projects",
+        "active": "Active",
+        "budget": "Budget",
+        "teams": "Teams"
+      }
+    },
+    "modules": {
+      "badge": "Our 9 Modules",
+      "section_title_line1": "Complete Modules for",
+      "section_title_line2": "Every Project Phase",
+      "section_description": "9 specialized modules covering the entire real estate lifecycle, from land to AI automation.",
+      "modules_count": "30+ Modules",
+      "land": {
+        "landAcquisition": {
+          "name": "Land Acquisition",
+          "desc": "Manage land purchase, due diligence and negotiation with full traceability"
+        },
+        "landParcels": {
+          "name": "Parcel Management",
+          "desc": "Track and manage your land parcels with cadastral mapping and evolution tracking"
+        },
+        "landZoning": {
+          "name": "Zoning & Regulation",
+          "desc": "Compliance with zoning rules, PLU, POS and easement management"
+        }
+      },
+      "finance": {
+        "financeAccounting": {
+          "name": "Project Accounting",
+          "desc": "Project accounting, allocations, reconciliations"
+        },
+        "financeCashflow": {
+          "name": "Cash Flow & Treasury",
+          "desc": "Cash flow forecasting, liquidity management and credit line management"
+        },
+        "financeInvoices": {
+          "name": "Invoicing & Payments",
+          "desc": "Supplier/client invoices, schedules and payment tracking"
+        },
+        "financeTax": {
+          "name": "Taxation & VAT",
+          "desc": "VAT declarations, local taxation and tax optimization"
+        }
+      },
+      "planning": {
+        "planningMaster": {
+          "name": "Master Plan",
+          "desc": "Master planning, phased programming and long-term strategy"
+        },
+        "planningPermits": {
+          "name": "Permits & Authorizations",
+          "desc": "Building permit requests, declarations and regulatory authorizations"
+        },
+        "planningDesign": {
+          "name": "Design & Studies",
+          "desc": "Technical studies, architecture and detailed engineering"
+        },
+        "planningBim": {
+          "name": "BIM Modeling",
+          "desc": "3D modeling, conflict detection and inter-disciplinary coordination"
+        }
+      },
+      "sales": {
+        "salesMarketing": {
+          "name": "Marketing & Sales",
+          "desc": "Marketing campaigns, lead generation and sales strategy"
+        },
+        "salesContracts": {
+          "name": "Contract Management",
+          "desc": "Contract model, negotiation and commercial commitment tracking"
+        },
+        "salesAfterSales": {
+          "name": "After-Sales",
+          "desc": "Customer support, loyalty and post-sale relationship"
+        }
+      },
+      "management": {
+        "managementLeases": {
+          "name": "Property Management",
+          "desc": "Complete property management, rent tracking and tenant communication"
+        },
+        "managementMaintenance": {
+          "name": "Maintenance Management",
+          "desc": "Maintenance planning, technical interventions and asset tracking"
+        },
+        "managementAssets": {
+          "name": "Asset Management",
+          "desc": "Asset catalog, value evaluation and depreciation"
+        }
+      },
+      "documents": {
+        "documentsGed": {
+          "name": "GED & Archives",
+          "desc": "Electronic document management, indexing and secure archiving"
+        },
+        "documentsCompliance": {
+          "name": "Document Compliance",
+          "desc": "Legal compliance and regulatory compliance of documents"
+        }
+      },
+      "analytics": {
+        "analyticsBi": {
+          "name": "Analytics & BI",
+          "desc": "Advanced visualizations, KPI dashboards and strategic reporting"
+        },
+        "analyticsAi": {
+          "name": "AI Analytics",
+          "desc": "Predictive insights, trend analysis and AI-based recommendations"
+        }
+      },
+      "ai": {
+        "aiAssistant": {
+          "name": "AI Assistant",
+          "desc": "Conversational assistant to answer your questions and guide your actions"
+        },
+        "aiAutomation": {
+          "name": "AI Automation",
+          "desc": "Automated workflows, report generation and repetitive tasks"
+        }
+      },
+      "categories": {
+        "documents": {
+          "name": "Documents & Archives",
+          "desc": "Electronic document management, indexing and secure archiving"
+        },
+        "ai": {
+          "name": "AI & Automation",
+          "desc": "Automatic estimation, anomaly detection, report generation, conversational assistant, smart workflows"
+        }
+      }
+    },
     "benefits": {
+      "badge": "REOS ONE Advantages",
+      "section_title_line1": "Designed for Your Success",
+      "section_title_line2": "Solutions tailored to every challenge",
+      "section_description": "From multi-tenant flexibility to enterprise security, real-time collaboration, and global scalability.",
+      "collaboration_desc": "Collaborate in real time on project documents with teams and partners.",
       "multi_tenant": "Native Multi-tenant",
       "multi_tenant_desc": "Multi-organization architecture with strict data isolation, flexible hierarchy (group, subsidiary, project).",
       "i18n": "9 Languages Supported",
@@ -95,9 +268,8 @@
       "api_first": "API-first & Headless",
       "api_first_desc": "REST + GraphQL + Webhooks. ERP, CRM, BI, portal integration. TypeScript/Python SDK. OpenAPI docs.",
       "security": "Enterprise Security",
-      "security_desc": "Granular RBAC/ABAC, PostgreSQL RLS, AES-256 encryption, audit trails, SOC2/ISO27001 in progress.",
+      "security_desc": "Comments, mentions, push notifications, presence, collaborative document editing, discussion threads per entity.",
       "collaboration": "Real-time Collaboration",
-      "collaboration_desc": "Comments, mentions, push notifications, presence, collaborative document editing, discussion threads per entity.",
       "scalable": "Scalable & Performant",
       "scalable_desc": "Serverless architecture, distributed cache, global CDN, auto-scaling. <100ms P95 response time."
     },
@@ -119,7 +291,111 @@
         "author": "Sophie Laurent",
         "role": "Senior Asset Manager",
         "company": "Residential REIT"
-      }
+      },
+      "badge": "Testimonials",
+      "section_title_line1": "What Our Clients Say",
+      "section_title_line2": "Join Our Satisfied Users",
+      "section_description": "Discover how REOS ONE transforms real estate management for developers and investors worldwide."
+    },
+    "pricing": {
+      "badge": "Choose Your Plan",
+      "section_title_line1": "Plans tailored to",
+      "section_title_line2": "Every Team Size",
+      "section_description": "Select the plan that matches your needs. All plans include a 3-day free trial.",
+      "trial": {
+        "name": "3-Day Free Trial",
+        "period": "3 days",
+        "description": "Try REOS ONE without commitment",
+        "features": [
+          "Full access for 3 days"
+        ],
+        "cta": "Start Trial"
+      },
+      "individual": {
+        "name": "Individual",
+        "period": "19 € / month",
+        "description": "Ideal for individuals and freelancers",
+        "features": [
+          "Land module access + email support"
+        ],
+        "cta": "Subscribe"
+      },
+      "professional": {
+        "name": "Professional",
+        "period": "59 € / month",
+        "description": "For real estate professionals",
+        "features": [
+          "All modules + priority support"
+        ],
+        "cta": "Subscribe"
+      },
+      "business": {
+        "name": "Business",
+        "period": "179 € / month",
+        "description": "For growing companies",
+        "features": [
+          "Full suite + team management + training"
+        ],
+        "cta": "Subscribe"
+      },
+      "businessPlus": {
+        "name": "Business Plus",
+        "period": "249.50 € / month",
+        "description": "Premium plan with all advanced modules",
+        "features": [
+          "Full suite + priority support + dedicated training"
+        ],
+        "promo": "-50% for 3 months",
+        "cta": "Subscribe"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Custom Quote",
+        "description": "Custom solution for large organizations",
+        "features": [
+          "Full suite + dedicated support + custom SLA"
+        ],
+        "cta": "Request Quote"
+      },
+      "popular": "Most Popular",
+      "view_all": "View All Plans"
+    },
+    "cta": {
+      "section_title_line1": "Ready to Transform",
+      "section_title_line2": "Your Real Estate",
+      "section_description": "Join over 15,000 professionals using REOS ONE to optimize their assets",
+      "primary": "Get Started Free",
+      "secondary": "Request a Demo"
+    },
+    "footer": {
+      "description": "REOS ONE - Revolutionary Real Estate",
+      "product": "Product",
+      "changelog": "Changelog",
+      "roadmap": "Roadmap",
+      "pricing": "Pricing",
+      "company": "Company",
+      "blog": "Blog",
+      "careers": "Careers",
+      "press": "Press",
+      "resources": "Resources",
+      "docs": "Documentation",
+      "api": "API",
+      "help": "Help",
+      "community": "Community",
+      "status": "Status",
+      "legal": "Legal",
+      "privacy": "Privacy",
+      "terms": "Terms of Service",
+      "cookies": "Cookies",
+      "security": "Security",
+      "copyright": "Copyright © {year} REOS ONE. All rights reserved.",
+      "made_with": "Made with ❤️ by the REOS ONE team"
+    },
+    "stats": {
+      "projects": "Projects",
+      "volume": "Volume",
+      "modules": "Modules",
+      "uptime": "Uptime"
     }
   },
   "auth": {
@@ -297,8 +573,8 @@
     }
   },
   "errors": {
-    "404": "Page Not Found",
     "403": "Unauthorized Access",
+    "404": "Page Not Found",
     "500": "Server Error",
     "network": "Connection Error",
     "unknown": "Unexpected Error",
@@ -446,5 +722,63 @@
       "industrial": "Industrial",
       "residential": "Residential"
     }
+  },
+  "billing": {
+    "title": "Pricing",
+    "subtitle": "Six plans, a 72-hour free trial.",
+    "toggle": {
+      "monthly": "Monthly",
+      "annual": "Annual"
+    },
+    "trial": {
+      "cta": "Start my free trial",
+      "period": "3 days",
+      "price": "€0"
+    },
+    "choose": "Choose this plan",
+    "contactSales": "Contact sales",
+    "limits": {
+      "users": "Users",
+      "projects": "Active projects",
+      "storage": "Storage (GB)"
+    },
+    "annualNote": "Equivalent to 10 monthly payments (2 months free).",
+    "annual": {
+      "total": "Annual total",
+      "equivalent": "Monthly equivalent",
+      "savings": "Savings"
+    },
+    "promo": {
+      "badge": "-50 %",
+      "oldPrice": "Old price",
+      "promoPrice": "Promotional price",
+      "economy": "Savings"
+    },
+    "faq": {
+      "title": "Pricing FAQ",
+      "items": [
+        {
+          "q": "Is the free trial really free?",
+          "a": "Yes. The trial lasts 72 hours and charges nothing."
+        },
+        {
+          "q": "Can I change plans?",
+          "a": "Yes. Upgrades are prorated, downgrades take effect at the next billing date."
+        },
+        {
+          "q": "Is Business Plus promo?",
+          "a": "Yes, -50%: €249.50 instead of €499, per the window configured by the Super Admin."
+        }
+      ]
+    },
+    "conditions": {
+      "subscription": "Subscriptions are billed monthly or annually (10 monthly payments, 2 months free). Prices shown are EUR, excluding taxes.",
+      "cancellation": "Cancellation is possible at any time. Data is retained per the data retention policy."
+    },
+    "limitsTitle": "Quota comparison",
+    "conditionsTitle": "Subscription and cancellation terms",
+    "customQuote": "Custom quote",
+    "perMonth": "/ month",
+    "unlimited": "Unlimited"
   }
 }
