@@ -26,7 +26,7 @@ const robotoMono = Roboto_Mono({
 export const metadata: Metadata = {
   title: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
   description: "La plateforme SaaS tout-en-un pour la gestion de projets immobiliers, construction, et biens. Automatisez, suivez, et optimisez vos opérations.",
-  metadataBase: new URL("https://reos.one"),
+  metadataBase: new URL("https://reosone.cloud"),
   openGraph: {
     title: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
     description: "La plateforme SaaS tout-en-un pour la gestion de projets immobiliers, construction, et biens.",

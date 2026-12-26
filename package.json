@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:cloudflare": "next build && open-next build",
+    "deploy:cloudflare": "wrangler deploy --config wrangler.jsonc"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -59,6 +61,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@opennextjs/aws": "^4.3.0",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -66,6 +70,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   }
 }
