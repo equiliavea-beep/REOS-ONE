@@ -81,6 +81,7 @@ export function Header() {
   };
 
   const currentLocale = locales.find((l) => l.code === profile?.locale) || locales[0];
+  const locale = currentLocale.code;
 
   return (
     <header
@@ -95,7 +96,7 @@ export function Header() {
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <Link href="/dashboard" className="flex items-center gap-2">
+          <Link href={`/${locale}/dashboard`} className="flex items-center gap-2">
             <div className="h-7 w-7 rounded-[6px] bg-walnut-shell flex items-center justify-center">
               <Building2 className="h-4 w-4 text-amber-glow" />
             </div>

@@ -51,7 +51,7 @@ import {
 } from "lucide-react";
 import { MODULES, MODULE_CATEGORIES, getModulesByCategory } from "@/config/modules";
 import { useAuth } from "@/context/AuthContext";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   land: MapPin,
@@ -106,6 +106,7 @@ export function Sidebar() {
     MODULE_CATEGORIES.map((c) => c.key)
   );
   const t = useTranslations("sidebar");
+  const locale = useLocale();
 
   const toggleCategory = (categoryKey: string) => {
     setExpandedCategories((prev) =>
@@ -146,7 +147,7 @@ export function Sidebar() {
       >
         <div className="flex h-16 items-center justify-between px-4 border-b border-obsidian/10">
           {!collapsed && (
-            <Link href="/dashboard" className="flex items-center gap-2">
+            <Link href={`/${locale}/dashboard`} className="flex items-center gap-2">
               <div className="h-8 w-8 rounded-[6px] bg-walnut-shell flex items-center justify-center">
                 <Building2 className="h-5 w-5 text-amber-glow" />
               </div>
@@ -175,17 +176,17 @@ export function Sidebar() {
             </div>
           )}
           <NavItem
-            href="/dashboard"
+            href={`/${locale}/dashboard`}
             icon={LayoutDashboard}
             label={t("dashboard")}
-            isActive={pathname === "/dashboard"}
+            isActive={pathname === `/${locale}/dashboard`}
             collapsed={collapsed}
           />
           <NavItem
-            href="/projects"
+            href={`/${locale}/dashboard`}
             icon={Building2}
             label={t("projects")}
-            isActive={pathname.startsWith("/projects")}
+            isActive={pathname.startsWith(`/${locale}/dashboard`)}
             collapsed={collapsed}
           />
 
@@ -197,6 +198,7 @@ export function Sidebar() {
               onToggle={() => toggleCategory(category.key)}
               pathname={pathname}
               collapsed={collapsed}
+              locale={locale}
             />
           ))}
 
@@ -206,17 +208,17 @@ export function Sidebar() {
                 {t("account")}
               </div>
               <NavItem
-                href="/profile"
+                href={`/${locale}/dashboard/my-subscription`}
                 icon={User}
                 label={t("profile")}
-                isActive={pathname === "/profile"}
+                isActive={pathname === `/${locale}/dashboard/my-subscription`}
                 collapsed={collapsed}
               />
               <NavItem
-                href="/settings"
+                href={`/${locale}/dashboard/admin-organizations`}
                 icon={Settings}
                 label={t("settings")}
-                isActive={pathname.startsWith("/settings")}
+                isActive={pathname.startsWith(`/${locale}/dashboard/admin-organizations`)}
                 collapsed={collapsed}
               />
               <button
@@ -302,11 +304,14 @@ interface CategorySectionProps {
   onToggle: () => void;
   pathname: string;
   collapsed: boolean;
+  locale: string;
 }
 
-function CategorySection({ category, expanded, onToggle, pathname, collapsed }: CategorySectionProps) {
+function CategorySection({ category, expanded, onToggle, pathname, collapsed, locale }: CategorySectionProps) {
   const Icon = categoryIcons[category.key] || FolderOpen;
-  const hasActiveChild = category.modules.some((m) => pathname.startsWith(`/${m.key}`));
+  const hasActiveChild = category.modules.some(
+    (m) => pathname.startsWith(`/${locale}/dashboard/${m.key}`)
+  );
 
   if (collapsed) return null;
 
@@ -343,11 +348,11 @@ function CategorySection({ category, expanded, onToggle, pathname, collapsed }: 
         <div className="pl-6 space-y-0.5">
           {category.modules.map((module) => {
             const ModuleIcon = moduleIcons[module.key] || FolderOpen;
-            const isActive = pathname.startsWith(`/${module.key}`);
+            const isActive = pathname.startsWith(`/${locale}/dashboard/${module.key}`);
             return (
               <Link
                 key={module.key}
-                href={`/${module.key}`}
+                href={`/${locale}/dashboard/${module.key}`}
                 className={cn(
                   "flex items-center gap-2 px-2 py-1.5 text-xs rounded-[4px] transition-colors",
                   isActive
