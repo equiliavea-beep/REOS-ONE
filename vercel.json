@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/billing/cron/expire-trials",
+      "schedule": "0 6 * * *"
+    }
+  ]
+}
