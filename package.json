@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "tsc --noEmit",
+    "lint:eslint": "eslint",
+    "typecheck": "tsc --noEmit",
     "build:cloudflare": "next build && open-next build",
     "deploy:cloudflare": "wrangler deploy --config wrangler.jsonc"
   },
