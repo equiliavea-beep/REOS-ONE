@@ -131,6 +131,20 @@
 
 @theme inline {
   /* Colors */
+  --color-warm-parchment: #faf7f2;
+  --color-walnut-shell: #2b2118;
+  --color-amber-glow: #e8a93a;
+  --color-surface-muted: #f1ece2;
+  --color-primary: #b45309;
+  --color-primary-foreground: #ffffff;
+  --color-brand-400: #fbbf24;
+  --color-brand-500: #f59e0b;
+  --color-brand-600: #d97706;
+  --color-surface-400: #a8a29e;
+  --color-surface-500: #78716c;
+  --color-surface-800: #292524;
+  --color-surface-900: #1c1917;
+  --font-modernera: var(--font-lyon-display), Georgia, serif;
   --color-iris-gleam: var(--color-iris-gleam);
   --color-cyan-signal: var(--color-cyan-signal);
   --color-pale-iris: var(--color-pale-iris);

@@ -127,7 +127,8 @@
         "projects": "Active Projects",
         "active": "Active",
         "budget": "Budget",
-        "teams": "Teams"
+        "teams": "Teams",
+        "complete": "Completed"
       }
     },
     "modules": {
@@ -253,7 +254,8 @@
           "name": "AI & Automation",
           "desc": "Automatic estimation, anomaly detection, report generation, conversational assistant, smart workflows"
         }
-      }
+      },
+      "open_module": "Open module"
     },
     "benefits": {
       "badge": "REOS ONE Advantages",
@@ -501,21 +503,43 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "welcome": "Welcome, {name}",
+    "welcome": "Welcome to REOS ONE",
     "stats": {
-      "projects": "Active Projects",
-      "budget": "Total Budget",
+      "projects": "Active projects",
+      "budget": "Total budget",
       "spent": "Committed Spend",
       "progress": "Overall Progress",
       "tasks": "Active Tasks",
-      "deadlines": "30-Day Deadlines"
+      "deadlines": "30-Day Deadlines",
+      "active_sites": "Active sites",
+      "team_members": "Team members"
     },
-    "activity": "Recent Activity",
+    "activity": {
+      "new_project": "New project created",
+      "permit_approved": "Permit approved",
+      "budget_update": "Budget updated",
+      "site_visit": "Site visit scheduled"
+    },
     "quick_actions": "Quick Actions",
     "upcoming_deadlines": "Upcoming Deadlines",
     "no_activity": "No recent activity",
     "no_deadlines": "No upcoming deadlines",
-    "view_all": "View All"
+    "view_all": "View All",
+    "subtitle": "Pilot your projects, land and operations in real time.",
+    "export_report": "Export report",
+    "new_project": "New project",
+    "recent_activity": "Recent activity",
+    "actions": {
+      "new_project": "New project",
+      "new_parcel": "New parcel",
+      "new_tender": "New tender",
+      "new_budget": "New budget"
+    },
+    "deadline": {
+      "warning": "Soon",
+      "info": "Upcoming",
+      "normal": "Planned"
+    }
   },
   "modules": {
     "land": "Land & Parcels",
@@ -780,5 +804,36 @@
     "customQuote": "Custom quote",
     "perMonth": "/ month",
     "unlimited": "Unlimited"
+  },
+  "header": {
+    "open_sidebar": "Open navigation",
+    "search_placeholder": "Search a project, a document, a module…",
+    "search": "Search",
+    "language": "Language",
+    "select_language": "Choose language",
+    "notifications": "Notifications",
+    "mark_all_read": "Mark all as read",
+    "no_notifications": "No notifications",
+    "view_all": "View all",
+    "user_menu": "User menu",
+    "profile": "My account",
+    "settings": "Settings",
+    "sign_out": "Sign out",
+    "light_mode": "Light mode",
+    "dark_mode": "Dark mode"
+  },
+  "sidebar": {
+    "open_menu": "Open menu",
+    "main_navigation": "Main navigation",
+    "expand_sidebar": "Expand navigation",
+    "collapse_sidebar": "Collapse navigation",
+    "modules": "Modules",
+    "general": "General",
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "account": "Account",
+    "profile": "My account",
+    "settings": "Settings",
+    "sign_out": "Sign out"
   }
 }

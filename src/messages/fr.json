@@ -127,7 +127,8 @@
         "projects": "Projets actifs",
         "active": "Actif",
         "budget": "Budget",
-        "teams": "Équipes"
+        "teams": "Équipes",
+        "complete": "Terminé"
       }
     },
     "modules": {
@@ -253,7 +254,8 @@
           "name": "IA & Automatisation",
           "desc": "Estimation automatique, détection d'anomalies, génération de rapports, assistant conversationnel, workflows intelligents"
         }
-      }
+      },
+      "open_module": "Ouvrir le module"
     },
     "benefits": {
       "badge": "Les atouts REOS ONE",
@@ -501,21 +503,43 @@
   },
   "dashboard": {
     "title": "Tableau de bord",
-    "welcome": "Bienvenue, {name}",
+    "welcome": "Bienvenue sur REOS ONE",
     "stats": {
       "projects": "Projets actifs",
       "budget": "Budget total",
       "spent": "Dépenses engagées",
       "progress": "Avancement global",
       "tasks": "Tâches en cours",
-      "deadlines": "Échéances à 30j"
+      "deadlines": "Échéances à 30j",
+      "active_sites": "Chantiers actifs",
+      "team_members": "Membres d'équipe"
     },
-    "activity": "Activité récente",
+    "activity": {
+      "new_project": "Nouveau projet créé",
+      "permit_approved": "Permis accordé",
+      "budget_update": "Budget mis à jour",
+      "site_visit": "Visite de chantier planifiée"
+    },
     "quick_actions": "Actions rapides",
     "upcoming_deadlines": "Échéances à venir",
     "no_activity": "Aucune activité récente",
     "no_deadlines": "Aucune échéance à venir",
-    "view_all": "Voir tout"
+    "view_all": "Voir tout",
+    "subtitle": "Pilotez vos projets, votre foncier et vos opérations en temps réel.",
+    "export_report": "Exporter le rapport",
+    "new_project": "Nouveau projet",
+    "recent_activity": "Activité récente",
+    "actions": {
+      "new_project": "Nouveau projet",
+      "new_parcel": "Nouvelle parcelle",
+      "new_tender": "Nouvel appel d'offres",
+      "new_budget": "Nouveau budget"
+    },
+    "deadline": {
+      "warning": "Bientôt",
+      "info": "À venir",
+      "normal": "Planifié"
+    }
   },
   "modules": {
     "land": "Foncier & Parcelles",
@@ -1320,5 +1344,22 @@
     "customQuote": "Sur devis",
     "perMonth": "/ mois",
     "unlimited": "Illimit?"
+  },
+  "header": {
+    "open_sidebar": "Ouvrir la navigation",
+    "search_placeholder": "Rechercher un projet, un document, un module…",
+    "search": "Rechercher",
+    "language": "Langue",
+    "select_language": "Choisir la langue",
+    "notifications": "Notifications",
+    "mark_all_read": "Tout marquer comme lu",
+    "no_notifications": "Aucune notification",
+    "view_all": "Voir tout",
+    "user_menu": "Menu utilisateur",
+    "profile": "Mon compte",
+    "settings": "Paramètres",
+    "sign_out": "Déconnexion",
+    "light_mode": "Mode clair",
+    "dark_mode": "Mode sombre"
   }
 }

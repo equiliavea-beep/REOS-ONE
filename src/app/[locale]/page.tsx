@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { CATEGORY_IMAGES, getModuleImage } from "@/config/module-images";
 import { useTranslations, useLocale } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,48 +25,53 @@ gsap.registerPlugin(ScrollTrigger);
 
 const MODULE_CATEGORIES = [
   { key: "land", icon: "MapPin", name: "Foncier", modules: [
-    { key: "landAcquisition", name: "Acquisition Foncière", desc: "Processus d'acquisition, due diligence, négociation" },
-    { key: "landParcels", name: "Gestion des Parcelles", desc: "Parcelles, cadastre, cartographie, évaluation" },
-    { key: "landZoning", name: "Zonage & Réglementation", desc: "PLU, POS, servitudes, contraintes réglementaires" },
+    { key: "landParcels", dashboardKey: "land-parcels", name: "Parcelles & Foncier", desc: "Parcelles, cadastre, cartographie, évaluation" },
+    { key: "landAcquisition", dashboardKey: "land-acquisition", name: "Acquisition Foncière", desc: "Processus d'acquisition, due diligence, négociation" },
+    { key: "landZoning", dashboardKey: "land-zoning", name: "Zonage & Réglementation", desc: "PLU, POS, servitudes, contraintes réglementaires" },
   ]},
   { key: "finance", icon: "DollarSign", name: "Finance", modules: [
-    { key: "financeAccounting", name: "Comptabilité Projet", desc: "Comptabilité analytique, imputations, rapprochements" },
-    { key: "financeCashflow", name: "Trésorerie & Cash-flow", desc: "Flux de trésorerie, prévisions, lignes de crédit" },
-    { key: "financeInvoices", name: "Facturation & Paiements", desc: "Factures fournisseurs/clients, échéanciers, règlements" },
-    { key: "financeTax", name: "Fiscalité & TVA", desc: "Déclarations TVA, fiscalité locale, optimisation" },
+    { key: "financeBudget", dashboardKey: "finance-budget", name: "Budget & Prévisions", desc: "Budget global, prévisions annuelles, suivi par projet" },
+    { key: "financeAccounting", dashboardKey: "finance-accounting", name: "Comptabilité Projet", desc: "Comptabilité analytique, imputations, rapprochements" },
+    { key: "financeCashflow", dashboardKey: "finance-cashflow", name: "Trésorerie & Cash-flow", desc: "Flux de trésorerie, prévisions, lignes de crédit" },
+    { key: "financeInvoices", dashboardKey: "finance-invoices", name: "Facturation & Paiements", desc: "Factures fournisseurs/clients, échéanciers, règlements" },
+    { key: "financeTax", dashboardKey: "finance-tax", name: "Fiscalité & TVA", desc: "Déclarations TVA, fiscalité locale, optimisation" },
   ]},
   { key: "planning", icon: "Layout", name: "Planification", modules: [
-    { key: "planningMaster", name: "Plan Directeur", desc: "Plan masse, programmation, phasage global" },
-    { key: "planningPermits", name: "Permis & Autorisations", desc: "Permis de construire, déclarations, autorisations" },
-    { key: "planningDesign", name: "Conception & Études", desc: "Études techniques, architecture, ingénierie" },
-    { key: "planningBim", name: "Modélisation BIM", desc: "Modèles 3D, détection de conflits, coordination" },
+    { key: "planningMaster", dashboardKey: "planning-master", name: "Plan Directeur", desc: "Plan masse, programmation, phasage global" },
+    { key: "planningPermits", dashboardKey: "planning-permits", name: "Permis & Autorisations", desc: "Permis de construire, déclarations, autorisations" },
+    { key: "planningDesign", dashboardKey: "planning-design", name: "Conception & Études", desc: "Études techniques, architecture, ingénierie" },
+    { key: "planningBim", dashboardKey: "planning-bim", name: "Modélisation BIM", desc: "Modèles 3D, détection de conflits, coordination" },
   ]},
   { key: "construction", icon: "HardHat", name: "Construction", modules: [
-    { key: "constructionTenders", name: "Appels d'Offres", desc: "DCE, consultation, analyse d'offres, attribution" },
-    { key: "constructionContracts", name: "Contrats & Marchés", desc: "Gestion des marchés, avenants, réceptions" },
-    { key: "constructionSite", name: "Suivi de Chantier", desc: "Journaux de chantier, OPR, PV, planning d'exécution" },
+    { key: "constructionTenders", dashboardKey: "construction-tenders", name: "Appels d'Offres", desc: "DCE, consultation, analyse d'offres, attribution" },
+    { key: "constructionContracts", dashboardKey: "construction-contracts", name: "Contrats & Marchés", desc: "Gestion des marchés, avenants, réceptions" },
+    { key: "constructionSite", dashboardKey: "construction-site", name: "Suivi de Chantier", desc: "Journaux de chantier, OPR, PV, planning d'exécution" },
+    { key: "constructionQuality", dashboardKey: "construction-quality", name: "Qualité & Sécurité", desc: "QHSE, contrôles, non-conformités et PPSPS" },
+    { key: "constructionProcurement", dashboardKey: "construction-procurement", name: "Achats & Approvisionnements", desc: "Besoins, commandes, réceptions et stocks" },
   ]},
   { key: "sales", icon: "ShoppingCart", name: "Commercialisation", modules: [
-    { key: "salesMarketing", name: "Marketing & Ventes", desc: "Campagnes, leads, CRM, commercialisation" },
-    { key: "salesContracts", name: "Contrats de Vente", desc: "Réservations, compromis, actes authentiques" },
-    { key: "salesAfterSales", name: "Service Après-Vente", desc: "Réclamations, garanties, satisfaction client" },
+    { key: "salesMarketing", dashboardKey: "sales-marketing", name: "Marketing & Promotion", desc: "Campagnes, leads et supports commerciaux" },
+    { key: "salesReservations", dashboardKey: "sales-reservations", name: "Réservations & Ventes", desc: "Grilles de vente, réservations et contrats" },
+    { key: "salesDelivery", dashboardKey: "sales-delivery", name: "Livraison & SAV", desc: "Pré-livraison, livraison, garanties et SAV" },
+    { key: "salesCrm", dashboardKey: "sales-crm", name: "CRM Clients", desc: "Base clients, historique, fidélisation et relances" },
   ]},
-  { key: "management", icon: "Building2", name: "Gestion", modules: [
-    { key: "managementLeases", name: "Gestion Locative", desc: "Baux, loyers, charges, relances, renouvellements" },
-    { key: "managementMaintenance", name: "Maintenance & Travaux", desc: "Interventions, prestataires, contrats, planning" },
-    { key: "managementAssets", name: "Gestion d'Actifs", desc: "Portefeuille, valorisation, reporting, arbitrage" },
+  { key: "management", icon: "Building2", name: "Gestion & Patrimoine", modules: [
+    { key: "managementLeases", dashboardKey: "management-leases", name: "Baux & Locations", desc: "Baux, loyers, indexation et renouvellements" },
+    { key: "managementMaintenance", dashboardKey: "management-maintenance", name: "Maintenance & Interventions", desc: "Tickets, interventions et contrats de maintenance" },
+    { key: "managementAssets", dashboardKey: "management-assets", name: "Patrimoine & Actifs", desc: "Inventaire des actifs, valorisation et cessions" },
   ]},
   { key: "documents", icon: "FileText", name: "Documents", modules: [
-    { key: "documentsGed", name: "GED & Archivage", desc: "Stockage, versionning, recherche, partage" },
-    { key: "documentsCompliance", name: "Conformité & Audit", desc: "Traçabilité, preuves, certifications, audits" },
+    { key: "documentsGed", dashboardKey: "documents-ged", name: "GED & Documents", desc: "Stockage, versionning, recherche, partage" },
+    { key: "documentsCompliance", dashboardKey: "documents-compliance", name: "Conformité & Audits", desc: "Traçabilité, preuves, certifications, audits" },
   ]},
   { key: "analytics", icon: "BarChart3", name: "Analytics", modules: [
-    { key: "analyticsBi", name: "Business Intelligence", desc: "Dashboards, KPIs, rapports, data visualization" },
-    { key: "analyticsAi", name: "IA & Prédictif", desc: "Modèles prédictifs, détection anomalies, recommandations" },
+    { key: "analyticsDashboard", dashboardKey: "analytics-dashboard", name: "Tableaux de Bord", desc: "KPIs, indicateurs et reporting exécutif" },
+    { key: "analyticsBi", dashboardKey: "analytics-bi", name: "Business Intelligence", desc: "Analyses avancées, data mining, prédictif" },
   ]},
-  { key: "ai", icon: "Zap", name: "IA & Automatisation", modules: [
-    { key: "aiAssistant", name: "Assistant IA", desc: "Chat, génération documents, analyse, conseil" },
-    { key: "aiAutomation", name: "Automatisation", desc: "Workflows, règles métiers, intégrations, RPA" },
+  { key: "admin", icon: "Settings", name: "Administration", modules: [
+    { key: "adminOrganizations", dashboardKey: "admin-organizations", name: "Organisations", desc: "Multi-tenant, paramètres, facturation" },
+    { key: "adminUsers", dashboardKey: "admin-users", name: "Utilisateurs & Rôles", desc: "Gestion utilisateurs, RBAC/ABAC, invitations" },
+    { key: "adminIntegrations", dashboardKey: "admin-integrations", name: "Intégrations & API", desc: "Connecteurs, webhooks, API keys, SSO" },
   ]},
 ];
 
@@ -74,7 +81,7 @@ const iconMap: Record<string, any> = {
   Calculator, Home, Wrench, FolderOpen, CheckCircle, Target,
   Layers, BookOpen, Receipt, Percent, FileCheck, Triangle,
   Box, Gavel, FileSignature, Activity, ShieldCheck, Package,
-  Megaphone, Truck, UserCog, Plug,
+  Megaphone, Truck, UserCog, Plug, Settings,
 };
 
 export default function LandingPage() {
@@ -611,8 +618,19 @@ export default function LandingPage() {
               <div
                 key={i}
                 ref={(el) => { if (el) featureCardsRef.current[i] = el; }}
-                className="feature-card group relative p-6 lg:p-8 rounded-[16px] bg-surface-900/50 border border-surface-800/50 hover:border-brand-500/30 hover:bg-surface-900 transition-all duration-500"
+                className="feature-card group relative overflow-hidden rounded-[16px] bg-surface-900/50 border border-surface-800/50 hover:border-brand-500/30 hover:bg-surface-900 transition-all duration-500"
               >
+                <div className="relative h-36 overflow-hidden">
+                  <Image
+                    src={CATEGORY_IMAGES[feature.category] || CATEGORY_IMAGES.analytics}
+                    alt={feature.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 380px"
+                    className="object-cover opacity-70 transition-all duration-500 group-hover:scale-105 group-hover:opacity-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-surface-900 via-slate-950/30 to-transparent" aria-hidden="true" />
+                </div>
+                <div className="p-6 lg:p-8">
                 <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 via-transparent to-brand-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[16px]" aria-hidden="true" />
                 <div className="relative h-12 w-12 rounded-[10px] bg-brand-500/10 text-brand-400 flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
                   <feature.icon className="h-7 w-7" aria-hidden="true" />
@@ -624,6 +642,7 @@ export default function LandingPage() {
                     {feature.category}
                     <ChevronRight className="h-3 w-3 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
+                </div>
                 </div>
               </div>
             ))}
@@ -804,18 +823,38 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {category.modules.map((mod, modIndex) => (
-                    <div
+                  {category.modules.map((mod) => (
+                    <Link
                       key={mod.key}
-                      className="module-card group p-5 rounded-[12px] bg-surface-900/50 border border-surface-800/50 hover:border-brand-500/30 hover:bg-surface-900 transition-all duration-300"
+                      href={`/${locale}/dashboard/${mod.dashboardKey}`}
+                      className="module-card group flex flex-col overflow-hidden rounded-[12px] bg-surface-900/50 border border-surface-800/50 hover:border-brand-500/30 hover:bg-surface-900 transition-all duration-300"
                     >
-                      <h4 className="font-medium text-white mb-2 group-hover:text-brand-400 transition-colors">
-                        {mod.name}
-                      </h4>
-                      <p className="text-sm text-surface-500 leading-relaxed">
-                        {mod.desc}
-                      </p>
-                    </div>
+                      <div className="relative h-32 overflow-hidden bg-surface-900">
+                        <Image
+                          src={getModuleImage(mod.dashboardKey)}
+                          alt={mod.name}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px"
+                          className="object-cover opacity-70 transition-all duration-500 group-hover:scale-105 group-hover:opacity-90"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" aria-hidden="true" />
+                        <span className="absolute bottom-3 left-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500/90 text-white shadow">
+                          {React.createElement(iconMap[category.icon] || MapPin, { className: "h-4 w-4", "aria-hidden": "true" })}
+                        </span>
+                      </div>
+                      <div className="flex flex-1 flex-col p-5">
+                        <h4 className="font-medium text-white mb-2 flex items-center justify-between gap-2 group-hover:text-brand-400 transition-colors">
+                          {mod.name}
+                          <ChevronRight className="h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </h4>
+                        <p className="text-sm text-surface-500 leading-relaxed flex-1">
+                          {mod.desc}
+                        </p>
+                        <span className="mt-3 text-xs font-medium uppercase tracking-wider text-brand-400">
+                          {tLanding("modules.open_module")}
+                        </span>
+                      </div>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -1113,7 +1152,9 @@ export default function LandingPage() {
           </div>
 
           <div className="border-t border-surface-800/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-surface-500 text-sm">{tLanding("footer.copyright")}</p>
+            <p className="text-surface-500 text-sm">
+              {tLanding("footer.copyright", { year: new Date().getFullYear() })}
+            </p>
             <div className="flex items-center gap-6">
               <span className="text-surface-500 text-sm">
                 {tLanding("footer.made_with")} <Heart className="h-4 w-4 text-red-500 inline" aria-hidden="true" /> REOS ONE

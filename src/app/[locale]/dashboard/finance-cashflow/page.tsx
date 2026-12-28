@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import {
   ArrowDownRight,
@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { ModuleCover } from "@/components/modules/ModuleCover";
 
 type CashFlowEntry = {
   id: string;
@@ -114,6 +115,7 @@ function Sparkline() {
 
 export default function FinanceCashflowPage() {
   const t = useTranslations("financeCashflow");
+  const locale = useLocale();
 
   const inflowTotal = entries.filter((e) => e.type === "inflow").reduce((s, e) => s + Math.abs(e.amount), 0);
   const outflowTotal = entries.filter((e) => e.type === "outflow").reduce((s, e) => s + Math.abs(e.amount), 0);
@@ -122,6 +124,7 @@ export default function FinanceCashflowPage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
+        <ModuleCover moduleKey="finance-cashflow" compact />
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-obsidian/10 pb-4">
           <div>
             <h1 className="font-modernera text-2xl font-bold text-walnut-shell">
@@ -131,13 +134,13 @@ export default function FinanceCashflowPage() {
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" asChild>
-              <Link href="/dashboard/finance-cashflow/forecasts">
+              <Link href={`/${locale}/dashboard/finance-budget`}>
                 <CalendarDays className="h-4 w-4" />
                 Prévisions
               </Link>
             </Button>
             <Button className="bg-amber-glow text-walnut-shell hover:opacity-90" asChild>
-              <Link href="/dashboard/finance-cashflow/credit-lines">
+              <Link href={`/${locale}/dashboard/finance-cashflow#credit-lines`}>
                 <Landmark className="h-4 w-4" />
                 Lignes de crédit
               </Link>
@@ -241,11 +244,11 @@ export default function FinanceCashflowPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Lignes de crédit */}
-          <Card className="border-obsidian/10 lg:col-span-2">
+          <Card id="credit-lines" className="border-obsidian/10 lg:col-span-2">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="font-modernera text-lg">Lignes de crédit</CardTitle>
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/dashboard/finance-cashflow/credit-lines">
+                <Link href={`/${locale}/dashboard/finance-budget`}>
                   <FileText className="h-4 w-4" />
                   Voir tout
                 </Link>

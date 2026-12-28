@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { ModuleCover } from "@/components/modules/ModuleCover";
 
 interface JournalEntry {
   id: string;
@@ -138,6 +139,7 @@ export default function FinanceAccountingPage() {
   return (
     <DashboardLayout>
       <div className="p-6 space-y-6 max-w-7xl mx-auto">
+        <ModuleCover moduleKey="finance-accounting" compact />
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b pb-4">
           <div>

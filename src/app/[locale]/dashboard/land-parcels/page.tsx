@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { ModuleCover } from "@/components/modules/ModuleCover";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -299,6 +300,7 @@ export default function LandParcelsPage() {
   return (
     <DashboardLayout>
       <div className="space-y-6">
+        <ModuleCover moduleKey="land-parcels" compact />
         {/* Top Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">

@@ -99,7 +99,7 @@ const moduleIcons: Record<string, React.ComponentType<{ className?: string }>> =
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { user, profile, organization, project, signOut, hasPermission } = useAuth();
+  const { user, profile, organization, project, permissions, signOut, hasPermission } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedCategories, setExpandedCategories] = useState<string[]>(
@@ -116,8 +116,12 @@ export function Sidebar() {
     );
   };
 
+  // En mode démo (non connecté), tous les modules sont explorables.
+  // Une fois authentifié, l'accès reste filtré par les permissions RBAC.
+  const canFilterByPermissions = Boolean(user) && permissions.length > 0;
   const filteredModules = MODULES.filter((m) =>
-    m.required_permissions.every((p) => hasPermission(p))
+    m.is_enabled &&
+    (!canFilterByPermissions || m.required_permissions.every((p) => hasPermission(p)))
   );
 
   const modulesByCategory = MODULE_CATEGORIES.map((cat) => ({
@@ -125,7 +129,7 @@ export function Sidebar() {
     modules: filteredModules.filter((m) => m.category === cat.key),
   })).filter((cat) => cat.modules.length > 0);
 
-  if (!user) return null;
+  const canManageBilling = !canFilterByPermissions || hasPermission("org:manage_billing");
 
   return (
     <>
@@ -221,6 +225,15 @@ export function Sidebar() {
                 isActive={pathname.startsWith(`/${locale}/dashboard/admin-organizations`)}
                 collapsed={collapsed}
               />
+              {canManageBilling && (
+                <NavItem
+                  href={`/${locale}/dashboard/admin-billing`}
+                  icon={Receipt}
+                  label="Facturation"
+                  isActive={pathname.startsWith(`/${locale}/dashboard/admin-billing`)}
+                  collapsed={collapsed}
+                />
+              )}
               <button
                 onClick={() => signOut()}
                 className={cn(
@@ -243,16 +256,16 @@ export function Sidebar() {
                   <img src={profile.avatar_url} alt="" className="h-8 w-8 rounded-full" />
                 ) : (
                   <span className="text-walnut-shell font-medium text-sm">
-                    {profile?.full_name?.charAt(0).toUpperCase() || user.email?.charAt(0).toUpperCase()}
+                    {profile?.full_name?.charAt(0).toUpperCase() || user?.email?.charAt(0).toUpperCase() || "D"}
                   </span>
                 )}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-walnut-shell truncate">
-                  {profile?.full_name || user.email}
+                  {profile?.full_name || user?.email || "Mode démo"}
                 </p>
                 <p className="text-xs text-obsidian/50 truncate">
-                  {organization?.name}
+                  {organization?.name || "Tous les modules sont explorables"}
                 </p>
               </div>
             </div>

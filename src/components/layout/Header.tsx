@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 const locales = [
@@ -35,6 +36,8 @@ const locales = [
 
 export function Header() {
   const { user, profile, organization, project, signOut } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
   const [searchQuery, setSearchQuery] = useState("");
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -80,7 +83,8 @@ export function Header() {
     document.documentElement.classList.toggle("dark", newTheme);
   };
 
-  const currentLocale = locales.find((l) => l.code === profile?.locale) || locales[0];
+  const currentLocale =
+    locales.find((l) => l.code === (pathname?.match(/^\/([a-z]{2})/) || [])[1]) || locales[0];
   const locale = currentLocale.code;
 
   return (
@@ -143,8 +147,10 @@ export function Header() {
                   <button
                     key={locale.code}
                     onClick={() => {
-                      // TODO: Implement locale change
                       setShowLanguageMenu(false);
+                      if (locale.code !== (pathname?.match(/^\/([a-z]{2})/) || [])[1]) {
+                        router.replace(pathname.replace(/^\/([a-z]{2})/, `/${locale.code}`));
+                      }
                     }}
                     className={cn(
                       "w-full flex items-center gap-2 px-3 py-2 text-sm text-left transition-colors",

@@ -7,12 +7,13 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { ModuleCover } from "@/components/modules/ModuleCover";
 
 const financeStats = [
-  { label: "finance.stats.budget_total", value: "1500000€", change: "+12%", trend: "up", icon: DollarSign, color: "text-purple-600", bg: "bg-purple-100" },
-  { label: "finance.stats.revenue", value: "850000€", change: "+8%", trend: "up", icon: TrendingUp, color: "text-green-600", bg: "bg-green-100" },
-  { label: "finance.stats.expenses", value: "450000€", change: "-5%", trend: "down", icon: Activity, color: "text-orange-600", bg: "bg-orange-100" },
-  { label: "finance.stats.cash_flow", value: "600000€", change: "+3%", trend: "up", icon: BarChart3, color: "text-blue-600", bg: "bg-blue-100" },
+  { label: "stats.budget_total", value: "1500000€", change: "+12%", trend: "up", icon: DollarSign, color: "text-purple-600", bg: "bg-purple-100" },
+  { label: "stats.revenue", value: "850000€", change: "+8%", trend: "up", icon: TrendingUp, color: "text-green-600", bg: "bg-green-100" },
+  { label: "stats.expenses", value: "450000€", change: "-5%", trend: "down", icon: Activity, color: "text-orange-600", bg: "bg-orange-100" },
+  { label: "stats.cash_flow", value: "600000€", change: "+3%", trend: "up", icon: BarChart3, color: "text-blue-600", bg: "bg-blue-100" },
 ];
 
 const recentTransactions = [
@@ -27,15 +28,16 @@ export default function FinanceBudgetPage() {
   const locale = useLocale();
 
   const quickActions = [
-    { key: "new-budget", label: "finance.actions.new_budget", icon: DollarSign, href: `/${locale}/dashboard/finance-budget/new` },
-    { key: "view-reports", label: "finance.actions.view_reports", icon: BarChart3, href: `/${locale}/dashboard/finance-budget/reports` },
-    { key: "manage-projects", label: "finance.actions.manage_projects", icon: Building2, href: `/${locale}/dashboard/finance-budget/projects` },
-    { key: "export-data", label: "finance.actions.export_data", icon: FolderOpen, href: `/${locale}/dashboard/finance-budget/export` },
+    { key: "new-budget", label: "actions.new_budget", icon: DollarSign, href: `/${locale}/dashboard/finance-budget/new` },
+    { key: "view-reports", label: "actions.view_reports", icon: BarChart3, href: `/${locale}/dashboard/finance-budget/reports` },
+    { key: "manage-projects", label: "actions.manage_projects", icon: Building2, href: `/${locale}/dashboard/finance-budget/projects` },
+    { key: "export-data", label: "actions.export_data", icon: FolderOpen, href: `/${locale}/dashboard/finance-budget/export` },
   ];
 
   return (
     <DashboardLayout>
       <div className="space-y-6">
+        <ModuleCover moduleKey="finance-budget" compact />
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-obsidian/10 pb-4">
           <div>
             <h1 className="font-modernera text-2xl font-bold text-walnut-shell">
