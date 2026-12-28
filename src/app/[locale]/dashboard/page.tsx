@@ -197,6 +197,103 @@ export default function DashboardPage() {
           ))}
         </div>
 
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <Card className="border-slate-200">
+              <CardHeader className="flex flex-row items-center justify-between">
+                <CardTitle className="text-lg font-semibold text-slate-900">{t("recent_activity")}</CardTitle>
+                <Button variant="ghost" size="sm" asChild className="text-slate-600 hover:bg-slate-100">
+                  <Link href={`/${locale}/dashboard/analytics-dashboard`}>{t("view_all")}</Link>
+                </Button>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  {recentActivity.map((activity) => (
+                    <div key={activity.id} className="flex items-start gap-4 rounded-lg p-3 transition-colors hover:bg-slate-50">
+                      <div className={cn(
+                        "flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg",
+                        activity.type === "create" && "bg-blue-100 text-blue-600",
+                        activity.type === "approve" && "bg-green-100 text-green-600",
+                        activity.type === "update" && "bg-amber-100 text-amber-600",
+                        activity.type === "visit" && "bg-purple-100 text-purple-600"
+                      )}>
+                        {activity.type === "create" && <FileText className="h-5 w-5" />}
+                        {activity.type === "approve" && <Clock className="h-5 w-5" />}
+                        {activity.type === "update" && <DollarSign className="h-5 w-5" />}
+                        {activity.type === "visit" && <MapPin className="h-5 w-5" />}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium text-slate-900">{t(activity.action)}</p>
+                        <p className="truncate text-sm text-slate-500">{activity.project}</p>
+                      </div>
+                      <span className="whitespace-nowrap text-xs text-slate-400">{activity.time}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="space-y-4">
+            <Card className="border-slate-200">
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold text-slate-900">{t("quick_actions")}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  {quickActions.map((action) => (
+                    <Button
+                      key={action.key}
+                      variant="outline"
+                      className="h-11 w-full justify-start gap-3 border-slate-200 text-slate-700 hover:bg-slate-50"
+                      asChild
+                    >
+                      <Link href={action.href}>
+                        <action.icon className="h-5 w-5" aria-hidden="true" />
+                        <span>{t(action.label)}</span>
+                      </Link>
+                    </Button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-slate-200">
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold text-slate-900">{t("upcoming_deadlines")}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {[
+                    { name: "Permis de construire - Atlantis", date: "2026-01-15", status: "warning", href: "planning-permits" },
+                    { name: "Livraison phase 1 - Les Jardins", date: "2026-01-28", status: "info", href: "sales-delivery" },
+                    { name: "Appel d'offres - Centre Ouest", date: "2026-02-05", status: "normal", href: "construction-tenders" },
+                  ].map((deadline) => (
+                    <Link
+                      key={deadline.name}
+                      href={`/${locale}/dashboard/${deadline.href}`}
+                      className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 p-3 transition-colors hover:bg-amber-50"
+                    >
+                      <div>
+                        <p className="text-sm font-medium text-slate-900">{deadline.name}</p>
+                        <p className="text-xs text-slate-500">{new Date(deadline.date).toLocaleDateString("fr-FR")}</p>
+                      </div>
+                      <span className={cn(
+                        "rounded-full px-2 py-1 text-xs",
+                        deadline.status === "warning" && "bg-amber-100 text-amber-700",
+                        deadline.status === "info" && "bg-blue-100 text-blue-700",
+                        deadline.status === "normal" && "bg-green-100 text-green-700"
+                      )}>
+                        {t(`deadline.${deadline.status}`)}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
         {/* Hub modules */}
         <section aria-labelledby="all-modules-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -320,103 +417,6 @@ export default function DashboardPage() {
             </div>
           )}
         </section>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <Card className="border-slate-200">
-              <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="text-lg font-semibold text-slate-900">{t("recent_activity")}</CardTitle>
-                <Button variant="ghost" size="sm" asChild className="text-slate-600 hover:bg-slate-100">
-                  <Link href={`/${locale}/dashboard/analytics-dashboard`}>{t("view_all")}</Link>
-                </Button>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  {recentActivity.map((activity) => (
-                    <div key={activity.id} className="flex items-start gap-4 rounded-lg p-3 transition-colors hover:bg-slate-50">
-                      <div className={cn(
-                        "flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg",
-                        activity.type === "create" && "bg-blue-100 text-blue-600",
-                        activity.type === "approve" && "bg-green-100 text-green-600",
-                        activity.type === "update" && "bg-amber-100 text-amber-600",
-                        activity.type === "visit" && "bg-purple-100 text-purple-600"
-                      )}>
-                        {activity.type === "create" && <FileText className="h-5 w-5" />}
-                        {activity.type === "approve" && <Clock className="h-5 w-5" />}
-                        {activity.type === "update" && <DollarSign className="h-5 w-5" />}
-                        {activity.type === "visit" && <MapPin className="h-5 w-5" />}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-slate-900">{t(activity.action)}</p>
-                        <p className="truncate text-sm text-slate-500">{activity.project}</p>
-                      </div>
-                      <span className="whitespace-nowrap text-xs text-slate-400">{activity.time}</span>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="space-y-4">
-            <Card className="border-slate-200">
-              <CardHeader>
-                <CardTitle className="text-lg font-semibold text-slate-900">{t("quick_actions")}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  {quickActions.map((action) => (
-                    <Button
-                      key={action.key}
-                      variant="outline"
-                      className="h-11 w-full justify-start gap-3 border-slate-200 text-slate-700 hover:bg-slate-50"
-                      asChild
-                    >
-                      <Link href={action.href}>
-                        <action.icon className="h-5 w-5" aria-hidden="true" />
-                        <span>{t(action.label)}</span>
-                      </Link>
-                    </Button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-slate-200">
-              <CardHeader>
-                <CardTitle className="text-lg font-semibold text-slate-900">{t("upcoming_deadlines")}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {[
-                    { name: "Permis de construire - Atlantis", date: "2026-01-15", status: "warning", href: "planning-permits" },
-                    { name: "Livraison phase 1 - Les Jardins", date: "2026-01-28", status: "info", href: "sales-delivery" },
-                    { name: "Appel d'offres - Centre Ouest", date: "2026-02-05", status: "normal", href: "construction-tenders" },
-                  ].map((deadline) => (
-                    <Link
-                      key={deadline.name}
-                      href={`/${locale}/dashboard/${deadline.href}`}
-                      className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 p-3 transition-colors hover:bg-amber-50"
-                    >
-                      <div>
-                        <p className="text-sm font-medium text-slate-900">{deadline.name}</p>
-                        <p className="text-xs text-slate-500">{new Date(deadline.date).toLocaleDateString("fr-FR")}</p>
-                      </div>
-                      <span className={cn(
-                        "rounded-full px-2 py-1 text-xs",
-                        deadline.status === "warning" && "bg-amber-100 text-amber-700",
-                        deadline.status === "info" && "bg-blue-100 text-blue-700",
-                        deadline.status === "normal" && "bg-green-100 text-green-700"
-                      )}>
-                        {t(`deadline.${deadline.status}`)}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
       </div>
     </DashboardLayout>
   );
