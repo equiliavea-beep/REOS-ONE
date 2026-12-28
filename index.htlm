@@ -1,0 +1,24 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REOS ONE — Plateforme de Gestion Immobilière & Construction</title>
+  <meta name="description" content="REOS ONE — la plateforme SaaS pour gérer vos projets immobiliers et de construction." />
+  <meta http-equiv="refresh" content="0; url=/fr" />
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f1e8;color:#2c2418;font-family:Georgia,serif}
+    .card{text-align:center;padding:40px 24px}
+    h1{font-size:40px;margin:0 0 12px;letter-spacing:.02em}
+    p{margin:0 0 20px;color:#6b5b45;font-family:system-ui,sans-serif}
+    a{display:inline-block;background:#c89a4b;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-family:system-ui,sans-serif;font-weight:600}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>REOS ONE</h1>
+    <p>Plateforme de gestion immobilière &amp; construction.</p>
+    <a href="/fr">Accéder au SaaS</a>
+  </main>
+</body>
+</html>
