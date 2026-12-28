@@ -42,8 +42,8 @@ export const isRTL: Record<Locale, boolean> = {
   ar: true,
 };
 
-export default getRequestConfig(async ({ locale }) => {
-  const currentLocale = locale as Locale;
+export default getRequestConfig(async ({ locale, requestLocale }: any) => {
+  const currentLocale = ((await requestLocale) ?? locale ?? defaultLocale) as Locale;
   if (!locales.includes(currentLocale)) notFound();
 
   return {

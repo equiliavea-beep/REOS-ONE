@@ -598,15 +598,15 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: MapPin, title: t("features.land.title"), desc: t("features.land.desc"), category: "land" },
-              { icon: Calculator, title: t("features.finance.title"), desc: t("features.finance.desc"), category: "finance" },
-              { icon: Layers, title: t("features.planning.title"), desc: t("features.planning.desc"), category: "planning" },
-              { icon: HardHat, title: t("features.construction.title"), desc: t("features.construction.desc"), category: "construction" },
-              { icon: ShoppingCart, title: t("features.sales.title"), desc: t("features.sales.desc"), category: "sales" },
-              { icon: Home, title: t("features.management.title"), desc: t("features.management.desc"), category: "management" },
-              { icon: FolderOpen, title: t("features.documents.title"), desc: t("features.documents.desc"), category: "documents" },
-              { icon: BarChart3, title: t("features.analytics.title"), desc: t("features.analytics.desc"), category: "analytics" },
-              { icon: Zap, title: t("features.ai.title"), desc: t("features.ai.desc"), category: "ai" },
+              { icon: MapPin, title: tLanding("features.land.title"), desc: tLanding("features.land.desc"), category: "land" },
+              { icon: Calculator, title: tLanding("features.finance.title"), desc: tLanding("features.finance.desc"), category: "finance" },
+              { icon: Layers, title: tLanding("features.planning.title"), desc: tLanding("features.planning.desc"), category: "planning" },
+              { icon: HardHat, title: tLanding("features.construction.title"), desc: tLanding("features.construction.desc"), category: "construction" },
+              { icon: ShoppingCart, title: tLanding("features.sales.title"), desc: tLanding("features.sales.desc"), category: "sales" },
+              { icon: Home, title: tLanding("features.management.title"), desc: tLanding("features.management.desc"), category: "management" },
+              { icon: FolderOpen, title: tLanding("features.documents.title"), desc: tLanding("features.documents.desc"), category: "documents" },
+              { icon: BarChart3, title: tLanding("features.analytics.title"), desc: tLanding("features.analytics.desc"), category: "analytics" },
+              { icon: Zap, title: tLanding("features.ai.title"), desc: tLanding("features.ai.desc"), category: "ai" },
             ].map((feature, i) => (
               <div
                 key={i}
@@ -621,7 +621,7 @@ export default function LandingPage() {
                 <p className="relative text-surface-400 leading-relaxed">{feature.desc}</p>
                 <div className="relative mt-6 pt-6 border-t border-surface-800/50">
                   <span className="text-xs font-medium text-brand-400 uppercase tracking-wider flex items-center gap-1">
-                    {t(`modules.categories.${feature.category}`)}
+                    {feature.category}
                     <ChevronRight className="h-3 w-3 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </div>
@@ -798,7 +798,7 @@ export default function LandingPage() {
                   </div>
                   <div>
                     <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white">
-                      {t(`modules.categories.${category.key}`)}
+                      {category.name}
                     </h3>
                     <p className="text-surface-400 mt-1">{category.modules.length} {tLanding("modules.modules_count")}</p>
                   </div>
@@ -810,10 +810,10 @@ export default function LandingPage() {
                       className="module-card group p-5 rounded-[12px] bg-surface-900/50 border border-surface-800/50 hover:border-brand-500/30 hover:bg-surface-900 transition-all duration-300"
                     >
                       <h4 className="font-medium text-white mb-2 group-hover:text-brand-400 transition-colors">
-                        {t(`modules.${category.key}.${mod.key}.name`)}
+                        {mod.name}
                       </h4>
                       <p className="text-sm text-surface-500 leading-relaxed">
-                        {t(`modules.${category.key}.${mod.key}.desc`)}
+                        {mod.desc}
                       </p>
                     </div>
                   ))}
@@ -844,12 +844,12 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: Users, title: t("benefits.multi_tenant"), desc: t("benefits.multi_tenant_desc") },
-              { icon: Globe, title: t("benefits.i18n"), desc: t("benefits.i18n_desc") },
-              { icon: Zap, title: t("benefits.api_first"), desc: t("benefits.api_first_desc") },
-              { icon: Shield, title: t("benefits.security"), desc: t("benefits.security_desc") },
-              { icon: Users, title: t("benefits.collaboration"), desc: t("benefits.collaboration_desc") },
-              { icon: TrendingUp, title: t("benefits.scalable"), desc: t("benefits.scalable_desc") },
+              { icon: Users, title: tLanding("benefits.multi_tenant"), desc: tLanding("benefits.multi_tenant_desc") },
+              { icon: Globe, title: tLanding("benefits.i18n"), desc: tLanding("benefits.i18n_desc") },
+              { icon: Zap, title: tLanding("benefits.api_first"), desc: tLanding("benefits.api_first_desc") },
+              { icon: Shield, title: tLanding("benefits.security"), desc: tLanding("benefits.security_desc") },
+              { icon: Users, title: tLanding("benefits.collaboration"), desc: tLanding("benefits.collaboration_desc") },
+              { icon: TrendingUp, title: tLanding("benefits.scalable"), desc: tLanding("benefits.scalable_desc") },
             ].map((benefit, i) => (
               <div
                 key={i}
@@ -887,9 +887,9 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { quote: t("testimonials.1.quote"), author: t("testimonials.1.author"), role: t("testimonials.1.role"), company: t("testimonials.1.company"), avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" },
-              { quote: t("testimonials.2.quote"), author: t("testimonials.2.author"), role: t("testimonials.2.role"), company: t("testimonials.2.company"), avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" },
-              { quote: t("testimonials.3.quote"), author: t("testimonials.3.author"), role: t("testimonials.3.role"), company: t("testimonials.3.company"), avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" },
+              { quote: tLanding("testimonials.1.quote"), author: tLanding("testimonials.1.author"), role: tLanding("testimonials.1.role"), company: tLanding("testimonials.1.company"), avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" },
+              { quote: tLanding("testimonials.2.quote"), author: tLanding("testimonials.2.author"), role: tLanding("testimonials.2.role"), company: tLanding("testimonials.2.company"), avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" },
+              { quote: tLanding("testimonials.3.quote"), author: tLanding("testimonials.3.author"), role: tLanding("testimonials.3.role"), company: tLanding("testimonials.3.company"), avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" },
             ].map((testimonial, i) => (
               <div
                 key={i}
@@ -940,12 +940,12 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
-              { name: tLanding("pricing.trial.name"), price: "0€", period: tLanding("pricing.trial.period"), description: tLanding("pricing.trial.description"), features: tLanding("pricing.trial.features"), cta: tLanding("pricing.trial.cta"), popular: false, promo: null },
-              { name: tLanding("pricing.individual.name"), price: "19€", period: tLanding("pricing.individual.period"), description: tLanding("pricing.individual.description"), features: tLanding("pricing.individual.features"), cta: tLanding("pricing.individual.cta"), popular: false, promo: null },
-              { name: tLanding("pricing.professional.name"), price: "59€", period: tLanding("pricing.professional.period"), description: tLanding("pricing.professional.description"), features: tLanding("pricing.professional.features"), cta: tLanding("pricing.professional.cta"), popular: true, promo: null },
-              { name: tLanding("pricing.business.name"), price: "179€", period: tLanding("pricing.business.period"), description: tLanding("pricing.business.description"), features: tLanding("pricing.business.features"), cta: tLanding("pricing.business.cta"), popular: false, promo: null },
-              { name: tLanding("pricing.businessPlus.name"), price: "249,50€", period: tLanding("pricing.businessPlus.period"), description: tLanding("pricing.businessPlus.description"), features: tLanding("pricing.businessPlus.features"), cta: tLanding("pricing.businessPlus.cta"), popular: false, promo: tLanding("pricing.businessPlus.promo") },
-              { name: tLanding("pricing.enterprise.name"), price: tLanding("pricing.enterprise.price"), period: "", description: tLanding("pricing.enterprise.description"), features: tLanding("pricing.enterprise.features"), cta: tLanding("pricing.enterprise.cta"), popular: false, promo: null },
+              { name: tLanding("pricing.trial.name"), price: "0€", period: tLanding("pricing.trial.period"), description: tLanding("pricing.trial.description"), features: tLanding.raw("pricing.trial.features"), cta: tLanding("pricing.trial.cta"), popular: false, promo: null },
+              { name: tLanding("pricing.individual.name"), price: "19€", period: tLanding("pricing.individual.period"), description: tLanding("pricing.individual.description"), features: tLanding.raw("pricing.individual.features"), cta: tLanding("pricing.individual.cta"), popular: false, promo: null },
+              { name: tLanding("pricing.professional.name"), price: "59€", period: tLanding("pricing.professional.period"), description: tLanding("pricing.professional.description"), features: tLanding.raw("pricing.professional.features"), cta: tLanding("pricing.professional.cta"), popular: true, promo: null },
+              { name: tLanding("pricing.business.name"), price: "179€", period: tLanding("pricing.business.period"), description: tLanding("pricing.business.description"), features: tLanding.raw("pricing.business.features"), cta: tLanding("pricing.business.cta"), popular: false, promo: null },
+              { name: tLanding("pricing.businessPlus.name"), price: "249,50€", period: tLanding("pricing.businessPlus.period"), description: tLanding("pricing.businessPlus.description"), features: tLanding.raw("pricing.businessPlus.features"), cta: tLanding("pricing.businessPlus.cta"), popular: false, promo: tLanding("pricing.businessPlus.promo") },
+              { name: tLanding("pricing.enterprise.name"), price: tLanding("pricing.enterprise.price"), period: "", description: tLanding("pricing.enterprise.description"), features: tLanding.raw("pricing.enterprise.features"), cta: tLanding("pricing.enterprise.cta"), popular: false, promo: null },
             ].map((plan, i) => (
               <div
                 key={i}
