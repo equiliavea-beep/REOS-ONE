@@ -15,6 +15,20 @@ CREATE EXTENSION IF NOT EXISTS "postgis" WITH SCHEMA extensions;
 -- Ensure PostGIS/extension objects resolve whether installed in public or extensions schema
 SET search_path = public, extensions;
 
+-- Supabase rls_auto_enable event trigger tries to enable RLS on pre-existing
+-- PostGIS tables (e.g. spatial_ref_sys) owned by another role. Our migration
+-- enables RLS explicitly on every table, so disable the event trigger for
+-- this script's duration.
+DO $$
+DECLARE r record;
+BEGIN
+  FOR r IN SELECT evtname FROM pg_event_trigger
+  LOOP
+    EXECUTE format('ALTER EVENT TRIGGER %I DISABLE', r.evtname);
+  END LOOP;
+END
+$$;
+
 -- ============================================================================
 -- CLEANUP (safe re-run: drops REOS ONE objects before recreating them)
 -- ============================================================================
