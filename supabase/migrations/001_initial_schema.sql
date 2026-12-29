@@ -8,15 +8,7 @@
 -- PostGIS tables (e.g. spatial_ref_sys) owned by another role. Our migration
 -- enables RLS explicitly on every table, so disable the event trigger for
 -- this script's duration.
-DO $$
-DECLARE r record;
-BEGIN
-  FOR r IN SELECT evtname FROM pg_event_trigger
-  LOOP
-    EXECUTE format('ALTER EVENT TRIGGER %I DISABLE', r.evtname);
-  END LOOP;
-END
-$$;
+ALTER EVENT TRIGGER rls_auto_enable DISABLE;
 -- ============================================================================
 -- EXTENSIONS
 -- ============================================================================
