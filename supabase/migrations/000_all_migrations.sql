@@ -8,17 +8,6 @@
 -- Version: 1.1.0
 -- Complete, re-runnable migration for the Supabase SQL Editor.
 
--- ============================================================================
--- EXTENSIONS
--- ============================================================================
-
-CREATE SCHEMA IF NOT EXISTS extensions;
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions;
-CREATE EXTENSION IF NOT EXISTS "pgcrypto" WITH SCHEMA extensions;
-CREATE EXTENSION IF NOT EXISTS "postgis" WITH SCHEMA extensions;
-
--- Ensure PostGIS/extension objects resolve whether installed in public or extensions schema
-SET search_path = public, extensions;
 
 -- Supabase rls_auto_enable event trigger tries to enable RLS on pre-existing
 -- PostGIS tables (e.g. spatial_ref_sys) owned by another role. Our migration
@@ -33,6 +22,17 @@ BEGIN
   END LOOP;
 END
 $$;
+-- ============================================================================
+-- EXTENSIONS
+-- ============================================================================
+
+CREATE SCHEMA IF NOT EXISTS extensions;
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions;
+CREATE EXTENSION IF NOT EXISTS "pgcrypto" WITH SCHEMA extensions;
+CREATE EXTENSION IF NOT EXISTS "postgis" WITH SCHEMA extensions;
+
+-- Ensure PostGIS/extension objects resolve whether installed in public or extensions schema
+SET search_path = public, extensions;
 
 -- ============================================================================
 -- CLEANUP (safe re-run: drops REOS ONE objects before recreating them)
