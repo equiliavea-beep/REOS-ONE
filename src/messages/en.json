@@ -27,7 +27,8 @@
     "confirm": "Confirm",
     "yes": "Yes",
     "no": "No",
-    "ok": "OK"
+    "ok": "OK",
+    "copyright": "Copyright © {year} REOS ONE. All rights reserved."
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -460,7 +461,9 @@
       "check_email": "A reset link has been sent to {email}",
       "check_spam": "Check your spam folder if you don't see it",
       "resend": "Resend Link",
-      "resent": "Link resent successfully"
+      "resent": "Link resent successfully",
+      "error_not_found": "User not found.",
+      "login": "Sign in"
     },
     "update_password": {
       "title": "Set New Password",
@@ -835,5 +838,55 @@
     "profile": "My account",
     "settings": "Settings",
     "sign_out": "Sign out"
+  },
+  "finance": {
+    "title": "Finance & Budget",
+    "welcome": "Welcome to the Finance & Budget section",
+    "budget_overview": "Budget overview",
+    "total_budget": "Total budget",
+    "annual_projection": "Annual projection",
+    "revenue_chart": "Revenue",
+    "no_data": "No data available",
+    "recent_transactions": "Recent transactions",
+    "financial_kpis": "Key financial indicators",
+    "gross_margin": "Gross margin",
+    "burn_rate": "Burn rate",
+    "runway": "Runway",
+    "currencies_supported": "Supported currencies",
+    "stats": {
+      "budget_total": "Total budget",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "cash_flow": "Cash flow"
+    },
+    "actions": {
+      "new_budget": "New budget",
+      "view_reports": "View reports",
+      "manage_projects": "Manage projects",
+      "export_data": "Export data"
+    },
+    "transactions": {
+      "parcel_1": "Land purchase",
+      "rent_collect": "Rent collected",
+      "service_prov": "Service provided",
+      "grant_received": "Grant received"
+    }
+  },
+  "financeCashflow": {
+    "title": "Cash Flow & Treasury",
+    "description": "Cash flows, forecasts, credit lines",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "View",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
   }
 }

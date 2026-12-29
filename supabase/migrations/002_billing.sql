@@ -14,7 +14,7 @@ RETURNS BOOLEAN AS $$
   SELECT EXISTS (
     SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'super_admin'
   );
-$$ LANGUAGE SQL STABLE SECURITY DEFINER;
+$$ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public;
 
 -- ============================================================================
 -- DEVises et règles de TVA
@@ -28,14 +28,14 @@ CREATE TABLE billing_currencies (
   symbol VARCHAR(8) NOT NULL,
   decimal_places INTEGER NOT NULL DEFAULT 2,
   exchange_rate NUMERIC(12,6) NOT NULL DEFAULT 1.0, -- units of `code` per 1 EUR
-  is_base BOOLEAN NOT NULL DEFAULT (code = 'EUR')
+  is_base BOOLEAN NOT NULL DEFAULT FALSE
 );
 
-INSERT INTO billing_currencies (code, name, symbol, decimal_places, exchange_rate) VALUES
-  ('EUR', 'Euro', '€', 2, 1.0),
-  ('USD', 'Dollar US', '$', 2, 0.92),
-  ('GBP', 'Livre sterling', '£', 2, 0.79),
-  ('CAD', 'Dollar canadien', 'CA$', 2, 1.36);
+INSERT INTO billing_currencies (code, name, symbol, decimal_places, exchange_rate, is_base) VALUES
+  ('EUR', 'Euro', '€', 2, 1.0, TRUE),
+  ('USD', 'Dollar US', '$', 2, 0.92, FALSE),
+  ('GBP', 'Livre sterling', '£', 2, 0.79, FALSE),
+  ('CAD', 'Dollar canadien', 'CA$', 2, 1.36, FALSE);
 
 -- billing_tax_rules
 DROP TABLE IF EXISTS "billing_tax_rules" CASCADE;
@@ -347,7 +347,7 @@ CREATE TABLE billing_promotions (
 
 -- Promotion Business Plus : ancien prix 499 € barré, nouveau prix 249,50 € (-50 %)
 INSERT INTO billing_promotions (code, description, plan_id, old_price, promo_price, discount_percent, start_date, end_date, is_active)
-SELECT 'BUSINESS_PLUS_PROMO', 'Réduction commerciale de 50 % sur Business Plus', p.id, 499.00, 249.50, 50.00, '2026-01-01', '2026-12-31', TRUE
+SELECT 'BUSINESS_PLUS_PROMO', 'Réduction commerciale de 50 % sur Business Plus', p.id, 499.00, 249.50, 50.00, '2026-01-01', '2027-12-31', TRUE
 FROM billing_plans p
 WHERE p.code = 'business_plus';
 
@@ -711,3 +711,161 @@ CREATE POLICY "billing_transactions_admin" ON billing_transactions
 CREATE POLICY "billing_events_admin" ON billing_events
   FOR ALL USING (public.is_super_admin())
   WITH CHECK (public.is_super_admin());
+
+-- ============================================================================
+-- RLS : lecture publique du catalogue tarifaire + accès propriétaire
+-- ============================================================================
+
+CREATE POLICY "billing_currencies_select" ON billing_currencies
+  FOR SELECT USING (TRUE);
+
+CREATE POLICY "billing_tax_rules_select" ON billing_tax_rules
+  FOR SELECT USING (TRUE);
+
+CREATE POLICY "billing_plan_features_select" ON billing_plan_features
+  FOR SELECT USING (TRUE);
+
+CREATE POLICY "billing_plan_limits_select" ON billing_plan_limits
+  FOR SELECT USING (TRUE);
+
+CREATE POLICY "billing_promotions_select" ON billing_promotions
+  FOR SELECT USING (TRUE);
+
+CREATE POLICY "billing_additional_services_select" ON billing_additional_services
+  FOR SELECT USING (TRUE);
+
+-- Un utilisateur authentifié voit et crée sa propre fiche client (email = profil)
+CREATE POLICY "billing_customers_select_own" ON billing_customers
+  FOR SELECT USING (
+    email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+  );
+
+CREATE POLICY "billing_customers_insert_own" ON billing_customers
+  FOR INSERT WITH CHECK (
+    email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+  );
+
+-- Essais : l'utilisateur voit/crée ses propres essais
+CREATE POLICY "billing_trials_select_own" ON billing_trials
+  FOR SELECT USING (
+    customer_id IN (
+      SELECT id FROM public.billing_customers
+      WHERE email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "billing_trials_insert_own" ON billing_trials
+  FOR INSERT WITH CHECK (
+    customer_id IN (
+      SELECT id FROM public.billing_customers
+      WHERE email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "billing_trial_events_select_own" ON billing_trial_events
+  FOR SELECT USING (
+    trial_id IN (
+      SELECT t.id FROM public.billing_trials t
+      JOIN public.billing_customers c ON c.id = t.customer_id
+      WHERE c.email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "billing_trial_events_insert_own" ON billing_trial_events
+  FOR INSERT WITH CHECK (
+    trial_id IN (
+      SELECT t.id FROM public.billing_trials t
+      JOIN public.billing_customers c ON c.id = t.customer_id
+      WHERE c.email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+-- Abonnements : création en essai uniquement, mise à jour limitée à l'annulation
+CREATE POLICY "billing_subscriptions_insert_own" ON billing_subscriptions
+  FOR INSERT WITH CHECK (
+    customer_id IN (
+      SELECT id FROM public.billing_customers
+      WHERE email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+    AND status = 'trialing'
+    AND price_paid = 0
+  );
+
+CREATE POLICY "billing_subscriptions_update_own" ON billing_subscriptions
+  FOR UPDATE USING (
+    customer_id IN (
+      SELECT id FROM public.billing_customers
+      WHERE email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  )
+  WITH CHECK (
+    customer_id IN (
+      SELECT id FROM public.billing_customers
+      WHERE email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+    AND status = 'canceled'
+  );
+
+CREATE POLICY "billing_subscription_items_select_own" ON billing_subscription_items
+  FOR SELECT USING (
+    subscription_id IN (
+      SELECT s.id FROM public.billing_subscriptions s
+      JOIN public.billing_customers c ON c.id = s.customer_id
+      WHERE c.email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "billing_subscription_history_select_own" ON billing_subscription_history
+  FOR SELECT USING (
+    subscription_id IN (
+      SELECT s.id FROM public.billing_subscriptions s
+      JOIN public.billing_customers c ON c.id = s.customer_id
+      WHERE c.email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "billing_subscription_history_insert_own" ON billing_subscription_history
+  FOR INSERT WITH CHECK (
+    subscription_id IN (
+      SELECT s.id FROM public.billing_subscriptions s
+      JOIN public.billing_customers c ON c.id = s.customer_id
+      WHERE c.email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "billing_events_insert_own" ON billing_events
+  FOR INSERT WITH CHECK (
+    entity_type = 'customer'
+    AND entity_id IN (
+      SELECT id FROM public.billing_customers
+      WHERE email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "billing_invoices_select_own" ON billing_invoices
+  FOR SELECT USING (
+    customer_id IN (
+      SELECT id FROM public.billing_customers
+      WHERE email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+CREATE POLICY "billing_payments_select_own" ON billing_payments
+  FOR SELECT USING (
+    subscription_id IN (
+      SELECT s.id FROM public.billing_subscriptions s
+      JOIN public.billing_customers c ON c.id = s.customer_id
+      WHERE c.email = (SELECT email FROM public.profiles WHERE id = auth.uid())
+    )
+  );
+
+-- ============================================================================
+-- GRANT PERMISSIONS (après création des tables billing)
+-- ============================================================================
+
+GRANT USAGE ON SCHEMA public TO postgres, anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO postgres, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO anon;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO postgres, authenticated, service_role;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO postgres, authenticated, service_role;

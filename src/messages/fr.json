@@ -27,7 +27,8 @@
     "confirm": "Confirmer",
     "yes": "Oui",
     "no": "Non",
-    "ok": "OK"
+    "ok": "OK",
+    "copyright": "Copyright © {year} REOS ONE. Tous droits réservés."
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -460,7 +461,9 @@
       "check_email": "Un lien de réinitialisation a été envoyé à {email}",
       "check_spam": "Vérifiez vos spams si vous ne le voyez pas",
       "resend": "Renvoyer le lien",
-      "resent": "Lien renvoyé avec succès"
+      "resent": "Lien renvoyé avec succès",
+      "error_not_found": "Utilisateur non trouvé.",
+      "login": "Se connecter"
     },
     "update_password": {
       "title": "Nouveau mot de passe",

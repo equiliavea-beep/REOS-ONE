@@ -1,20 +1,55 @@
--- REOS ONE: Initial Schema for Multi-Tenant Real Estate Platform
+-- REOS ONE: Initial Schema for Multi-Tenant Real Estate Platform + Billing CAH
 -- Created: 2026-12-17
--- Version: 1.0.0
+-- Version: 1.1.0
+-- Complete, re-runnable migration for the Supabase SQL Editor.
 
--- Enable required extensions
+-- ============================================================================
+-- EXTENSIONS
+-- ============================================================================
+
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 CREATE EXTENSION IF NOT EXISTS "postgis";
-CREATE EXTENSION IF NOT EXISTS "postgis_topology";
+
+-- Ensure PostGIS/extension objects resolve whether installed in public or extensions schema
+SET search_path = public, extensions;
+
+-- ============================================================================
+-- CLEANUP (safe re-run: drops REOS ONE objects before recreating them)
+-- ============================================================================
+
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+DROP VIEW IF EXISTS project_summary CASCADE;
+DROP VIEW IF EXISTS organization_summary CASCADE;
+DROP TABLE IF EXISTS organizations, profiles, organization_members, projects, project_members,
+  parcels, parcel_history, budgets, transactions, document_folders, documents, document_versions,
+  phases, tasks, task_comments, notifications, activity_logs,
+  billing_currencies, billing_tax_rules, billing_feature_catalog, billing_plans, billing_plan_features,
+  billing_plan_limits, billing_promotions, billing_coupons, billing_additional_services,
+  billing_customers, billing_trials, billing_trial_events, billing_subscriptions,
+  billing_subscription_items, billing_subscription_history, billing_usage_records,
+  billing_storage_usage, billing_ai_usage, billing_invoices, billing_payments, billing_transactions,
+  billing_events CASCADE;
+DROP TYPE IF EXISTS user_role, organization_role, project_role, project_status, project_type,
+  parcel_status, document_type, transaction_type, budget_category, task_status, task_priority,
+  notification_type CASCADE;
+DROP FUNCTION IF EXISTS public.is_super_admin() CASCADE;
+DROP FUNCTION IF EXISTS public.is_org_member(uuid, uuid) CASCADE;
+DROP FUNCTION IF EXISTS public.is_project_member(uuid, uuid) CASCADE;
+DROP FUNCTION IF EXISTS public.get_org_role(uuid, uuid) CASCADE;
+DROP FUNCTION IF EXISTS public.get_project_role(uuid, uuid) CASCADE;
+DROP FUNCTION IF EXISTS public.handle_new_user() CASCADE;
+DROP FUNCTION IF EXISTS public.log_activity(uuid, uuid, uuid, varchar, varchar, uuid, jsonb, jsonb, jsonb) CASCADE;
+DROP FUNCTION IF EXISTS public.create_parcel_history() CASCADE;
+DROP FUNCTION IF EXISTS public.update_updated_at_column() CASCADE;
+DROP FUNCTION IF EXISTS public.set_parcel_centroid() CASCADE;
+DROP FUNCTION IF EXISTS public.set_document_folder_path() CASCADE;
+DROP FUNCTION IF EXISTS public.prevent_profile_role_escalation() CASCADE;
 
 -- ============================================================================
 -- ENUMS
 -- ============================================================================
 
-DROP TYPE IF EXISTS user_role;
--- user_role enum type
-DROP TYPE IF EXISTS "user_role";
 CREATE TYPE user_role AS ENUM (
   'super_admin',
   'org_admin',
@@ -23,9 +58,6 @@ CREATE TYPE user_role AS ENUM (
   'viewer'
 );
 
-DROP TYPE IF EXISTS organization_role;
--- organization_role enum type
-DROP TYPE IF EXISTS "organization_role";
 CREATE TYPE organization_role AS ENUM (
   'owner',
   'admin',
@@ -34,9 +66,6 @@ CREATE TYPE organization_role AS ENUM (
   'viewer'
 );
 
-DROP TYPE IF EXISTS project_role;
--- project_role enum type
-DROP TYPE IF EXISTS "project_role";
 CREATE TYPE project_role AS ENUM (
   'owner',
   'lead',
@@ -47,9 +76,6 @@ CREATE TYPE project_role AS ENUM (
   'viewer'
 );
 
-DROP TYPE IF EXISTS project_status;
--- project_status enum type
-DROP TYPE IF EXISTS "project_status";
 CREATE TYPE project_status AS ENUM (
   'draft',
   'active',
@@ -58,9 +84,6 @@ CREATE TYPE project_status AS ENUM (
   'cancelled'
 );
 
-DROP TYPE IF EXISTS project_type;
--- project_type enum type
-DROP TYPE IF EXISTS "project_type";
 CREATE TYPE project_type AS ENUM (
   'residential',
   'commercial',
@@ -70,9 +93,6 @@ CREATE TYPE project_type AS ENUM (
   'land_development'
 );
 
-DROP TYPE IF EXISTS parcel_status;
--- parcel_status enum type
-DROP TYPE IF EXISTS "parcel_status";
 CREATE TYPE parcel_status AS ENUM (
   'prospecting',
   'under_negotiation',
@@ -82,9 +102,6 @@ CREATE TYPE parcel_status AS ENUM (
   'archived'
 );
 
-DROP TYPE IF EXISTS document_type;
--- document_type enum type
-DROP TYPE IF EXISTS "document_type";
 CREATE TYPE document_type AS ENUM (
   'contract',
   'permit',
@@ -97,9 +114,6 @@ CREATE TYPE document_type AS ENUM (
   'other'
 );
 
-DROP TYPE IF EXISTS transaction_type;
--- transaction_type enum type
-DROP TYPE IF EXISTS "transaction_type";
 CREATE TYPE transaction_type AS ENUM (
   'income',
   'expense',
@@ -107,9 +121,6 @@ CREATE TYPE transaction_type AS ENUM (
   'adjustment'
 );
 
-DROP TYPE IF EXISTS budget_category;
--- budget_category enum type
-DROP TYPE IF EXISTS "budget_category";
 CREATE TYPE budget_category AS ENUM (
   'land_acquisition',
   'design_engineering',
@@ -123,9 +134,6 @@ CREATE TYPE budget_category AS ENUM (
   'other'
 );
 
-DROP TYPE IF EXISTS task_status;
--- task_status enum type
-DROP TYPE IF EXISTS "task_status";
 CREATE TYPE task_status AS ENUM (
   'todo',
   'in_progress',
@@ -135,9 +143,6 @@ CREATE TYPE task_status AS ENUM (
   'cancelled'
 );
 
-DROP TYPE IF EXISTS task_priority;
--- task_priority enum type
-DROP TYPE IF EXISTS "task_priority";
 CREATE TYPE task_priority AS ENUM (
   'low',
   'medium',
@@ -145,9 +150,6 @@ CREATE TYPE task_priority AS ENUM (
   'critical'
 );
 
-DROP TYPE IF EXISTS notification_type;
--- notification_type enum type
-DROP TYPE IF EXISTS "notification_type";
 CREATE TYPE notification_type AS ENUM (
   'info',
   'success',
@@ -169,9 +171,6 @@ CREATE TYPE notification_type AS ENUM (
 -- ============================================================================
 
 -- Organizations (Multi-tenancy root)
-DROP TABLE IF EXISTS organizations CASCADE;
--- organizations table
-DROP TABLE IF EXISTS "organizations" CASCADE;
 CREATE TABLE organizations (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   name VARCHAR(255) NOT NULL,
@@ -199,9 +198,6 @@ CREATE TABLE organizations (
 );
 
 -- Users (extends Supabase auth.users)
-DROP TABLE IF EXISTS profiles CASCADE;
--- profiles table
-DROP TABLE IF EXISTS "profiles" CASCADE;
 CREATE TABLE profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email VARCHAR(255) NOT NULL,
@@ -224,9 +220,6 @@ CREATE TABLE profiles (
 );
 
 -- Organization Members (Many-to-Many with roles)
-DROP TABLE IF EXISTS organization_members CASCADE;
--- organization_members table
-DROP TABLE IF EXISTS "organization_members" CASCADE;
 CREATE TABLE organization_members (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
@@ -244,9 +237,6 @@ CREATE TABLE organization_members (
 );
 
 -- Projects
-DROP TABLE IF EXISTS projects CASCADE;
--- projects table
-DROP TABLE IF EXISTS "projects" CASCADE;
 CREATE TABLE projects (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
@@ -278,9 +268,6 @@ CREATE TABLE projects (
 );
 
 -- Project Members (Many-to-Many with roles)
-DROP TABLE IF EXISTS project_members CASCADE;
--- project_members table
-DROP TABLE IF EXISTS "project_members" CASCADE;
 CREATE TABLE project_members (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -302,9 +289,6 @@ CREATE TABLE project_members (
 -- ============================================================================
 
 -- Parcels (Land parcels with geospatial data)
-DROP TABLE IF EXISTS parcels CASCADE;
--- parcels table
-DROP TABLE IF EXISTS "parcels" CASCADE;
 CREATE TABLE parcels (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -313,9 +297,9 @@ CREATE TABLE parcels (
   cadastre_ref VARCHAR(100),
   address JSONB,
   geometry GEOGRAPHY(POLYGON, 4326) NOT NULL,
-  centroid GEOGRAPHY(POINT, 4326) GENERATED ALWAYS AS (ST_Centroid(geometry)) STORED,
-  area_sqm DECIMAL(12,2) GENERATED ALWAYS AS (ST_Area(geometry::geometry)) STORED,
-  perimeter_m DECIMAL(10,2) GENERATED ALWAYS AS (ST_Perimeter(geometry::geometry)) STORED,
+  centroid GEOGRAPHY(POINT, 4326),
+  area_sqm DECIMAL(12,2),
+  perimeter_m DECIMAL(10,2),
   status parcel_status DEFAULT 'prospecting',
   zoning JSONB,
   ownership JSONB,
@@ -346,9 +330,6 @@ CREATE TABLE parcels (
 );
 
 -- Parcel History (Audit trail for parcels)
-DROP TABLE IF EXISTS parcel_history CASCADE;
--- parcel_history table
-DROP TABLE IF EXISTS "parcel_history" CASCADE;
 CREATE TABLE parcel_history (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   parcel_id UUID NOT NULL REFERENCES parcels(id) ON DELETE CASCADE,
@@ -364,9 +345,6 @@ CREATE TABLE parcel_history (
 -- ============================================================================
 
 -- Budgets
-DROP TABLE IF EXISTS budgets CASCADE;
--- budgets table
-DROP TABLE IF EXISTS "budgets" CASCADE;
 CREATE TABLE budgets (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -393,9 +371,6 @@ CREATE TABLE budgets (
 );
 
 -- Transactions
-DROP TABLE IF EXISTS transactions CASCADE;
--- transactions table
-DROP TABLE IF EXISTS "transactions" CASCADE;
 CREATE TABLE transactions (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -437,9 +412,6 @@ CREATE TABLE transactions (
 -- ============================================================================
 
 -- Document Folders
-DROP TABLE IF EXISTS document_folders CASCADE;
--- document_folders table
-DROP TABLE IF EXISTS "document_folders" CASCADE;
 CREATE TABLE document_folders (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -447,9 +419,7 @@ CREATE TABLE document_folders (
   parent_id UUID REFERENCES document_folders(id) ON DELETE CASCADE,
   name VARCHAR(255) NOT NULL,
   description TEXT,
-  path VARCHAR(1000) GENERATED ALWAYS AS (
-    COALESCE((SELECT path FROM document_folders WHERE id = document_folders.parent_id), '') || '/' || name
-  ) STORED,
+  path VARCHAR(1000),
   sort_order INTEGER DEFAULT 0,
   permissions JSONB DEFAULT '{}',
   created_by UUID NOT NULL REFERENCES profiles(id),
@@ -459,9 +429,6 @@ CREATE TABLE document_folders (
 );
 
 -- Documents
-DROP TABLE IF EXISTS documents CASCADE;
--- documents table
-DROP TABLE IF EXISTS "documents" CASCADE;
 CREATE TABLE documents (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -491,9 +458,6 @@ CREATE TABLE documents (
 );
 
 -- Document Versions
-DROP TABLE IF EXISTS document_versions CASCADE;
--- document_versions table
-DROP TABLE IF EXISTS "document_versions" CASCADE;
 CREATE TABLE document_versions (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   document_id UUID NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
@@ -512,9 +476,6 @@ CREATE TABLE document_versions (
 -- ============================================================================
 
 -- Phases
-DROP TABLE IF EXISTS phases CASCADE;
--- phases table
-DROP TABLE IF EXISTS "phases" CASCADE;
 CREATE TABLE phases (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -538,9 +499,6 @@ CREATE TABLE phases (
 );
 
 -- Tasks
-DROP TABLE IF EXISTS tasks CASCADE;
--- tasks table
-DROP TABLE IF EXISTS "tasks" CASCADE;
 CREATE TABLE tasks (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   project_id UUID NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
@@ -569,9 +527,6 @@ CREATE TABLE tasks (
 );
 
 -- Task Comments
-DROP TABLE IF EXISTS task_comments CASCADE;
--- task_comments table
-DROP TABLE IF EXISTS "task_comments" CASCADE;
 CREATE TABLE task_comments (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   task_id UUID NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
@@ -588,9 +543,6 @@ CREATE TABLE task_comments (
 -- ============================================================================
 
 -- Notifications
-DROP TABLE IF EXISTS notifications CASCADE;
--- notifications table
-DROP TABLE IF EXISTS "notifications" CASCADE;
 CREATE TABLE notifications (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
@@ -609,9 +561,6 @@ CREATE TABLE notifications (
 );
 
 -- Activity Log (Audit trail)
-DROP TABLE IF EXISTS activity_logs CASCADE;
--- activity_logs table
-DROP TABLE IF EXISTS "activity_logs" CASCADE;
 CREATE TABLE activity_logs (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   organization_id UUID NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
@@ -750,61 +699,55 @@ ALTER TABLE task_comments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE notifications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE activity_logs ENABLE ROW LEVEL SECURITY;
 
--- Helper function to check organization membership
-CREATE OR REPLACE FUNCTION is_org_member(org_id UUID, user_id UUID)
+-- Helper: super admin check (SECURITY DEFINER to avoid RLS recursion on profiles)
+CREATE OR REPLACE FUNCTION public.is_super_admin()
 RETURNS BOOLEAN AS $$
-BEGIN
-  RETURN EXISTS (
-    SELECT 1 FROM organization_members
-    WHERE organization_id = org_id
-    AND user_id = user_id
-    AND is_active = TRUE
+  SELECT EXISTS (
+    SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'super_admin'
   );
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public;
+
+-- Helper function to check organization membership
+CREATE OR REPLACE FUNCTION public.is_org_member(p_org_id UUID, p_user_id UUID)
+RETURNS BOOLEAN AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.organization_members om
+    WHERE om.organization_id = p_org_id
+      AND om.user_id = p_user_id
+      AND om.is_active = TRUE
+  );
+$$ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public;
 
 -- Helper function to check project membership
-CREATE OR REPLACE FUNCTION is_project_member(proj_id UUID, user_id UUID)
+CREATE OR REPLACE FUNCTION public.is_project_member(p_proj_id UUID, p_user_id UUID)
 RETURNS BOOLEAN AS $$
-BEGIN
-  RETURN EXISTS (
-    SELECT 1 FROM project_members
-    WHERE project_id = proj_id
-    AND user_id = user_id
-    AND is_active = TRUE
+  SELECT EXISTS (
+    SELECT 1 FROM public.project_members pm
+    WHERE pm.project_id = p_proj_id
+      AND pm.user_id = p_user_id
+      AND pm.is_active = TRUE
   );
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public;
 
 -- Helper function to get user's organization role
-CREATE OR REPLACE FUNCTION get_org_role(org_id UUID, user_id UUID)
+CREATE OR REPLACE FUNCTION public.get_org_role(p_org_id UUID, p_user_id UUID)
 RETURNS organization_role AS $$
-DECLARE
-  result organization_role;
-BEGIN
-  SELECT role INTO result
-  FROM organization_members
-  WHERE organization_id = org_id
-  AND user_id = user_id
-  AND is_active = TRUE;
-  RETURN result;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+  SELECT role FROM public.organization_members
+  WHERE organization_id = p_org_id
+    AND user_id = p_user_id
+    AND is_active = TRUE
+  LIMIT 1;
+$$ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public;
 
 -- Helper function to get user's project role
-CREATE OR REPLACE FUNCTION get_project_role(proj_id UUID, user_id UUID)
+CREATE OR REPLACE FUNCTION public.get_project_role(p_proj_id UUID, p_user_id UUID)
 RETURNS project_role AS $$
-DECLARE
-  result project_role;
-BEGIN
-  SELECT role INTO result
-  FROM project_members
-  WHERE project_id = proj_id
-  AND user_id = user_id
-  AND is_active = TRUE;
-  RETURN result;
-END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+  SELECT role FROM public.project_members
+  WHERE project_id = p_proj_id
+    AND user_id = p_user_id
+    AND is_active = TRUE
+  LIMIT 1;
+$$ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public;
 
 -- ============================================================================
 -- RLS POLICIES - Organizations
@@ -813,11 +756,7 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 -- Super admins can see all organizations
 CREATE POLICY "super_admin_all_orgs" ON organizations
   FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 -- Users can see organizations they are members of
@@ -864,11 +803,7 @@ CREATE POLICY "org_member_profile_select" ON profiles
 -- Super admins can see all profiles
 CREATE POLICY "super_admin_profiles" ON profiles
   FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 -- Users can update their own profile
@@ -900,11 +835,7 @@ CREATE POLICY "org_admin_manage_members" ON organization_members
 -- Super admins can see all projects
 CREATE POLICY "super_admin_all_projects" ON projects
   FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 -- Project members can see projects they belong to
@@ -963,11 +894,7 @@ CREATE POLICY "org_admin_manage_project_members" ON project_members
 -- Super admins can see all parcels
 CREATE POLICY "super_admin_all_parcels" ON parcels
   FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 -- Project members can see parcels in their projects
@@ -988,17 +915,27 @@ CREATE POLICY "project_lead_parcels_manage" ON parcels
     get_project_role(project_id, auth.uid()) IN ('owner', 'lead', 'manager')
   );
 
+-- Parcel history: readable by project members
+CREATE POLICY "super_admin_all_parcel_history" ON parcel_history
+  FOR ALL USING (public.is_super_admin())
+  WITH CHECK (public.is_super_admin());
+
+CREATE POLICY "project_member_parcel_history_select" ON parcel_history
+  FOR SELECT USING (
+    EXISTS (
+      SELECT 1 FROM parcels p
+      WHERE p.id = parcel_history.parcel_id
+        AND is_project_member(p.project_id, auth.uid())
+    )
+  );
+
 -- ============================================================================
 -- RLS POLICIES - Budgets
 -- ============================================================================
 
 CREATE POLICY "super_admin_all_budgets" ON budgets
   FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 CREATE POLICY "project_member_budgets_select" ON budgets
@@ -1022,11 +959,7 @@ CREATE POLICY "project_lead_budgets_manage" ON budgets
 
 CREATE POLICY "super_admin_all_transactions" ON transactions
   FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 CREATE POLICY "project_member_transactions_select" ON transactions
@@ -1050,11 +983,7 @@ CREATE POLICY "project_lead_transactions_manage" ON transactions
 
 CREATE POLICY "super_admin_all_documents" ON documents
   FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 CREATE POLICY "project_member_documents_select" ON documents
@@ -1072,6 +1001,29 @@ CREATE POLICY "org_member_documents_select" ON documents
 CREATE POLICY "project_member_documents_manage" ON documents
   FOR ALL USING (
     is_project_member(project_id, auth.uid())
+  );
+
+-- Document versions
+CREATE POLICY "super_admin_all_document_versions" ON document_versions
+  FOR ALL USING (public.is_super_admin())
+  WITH CHECK (public.is_super_admin());
+
+CREATE POLICY "project_member_document_versions_select" ON document_versions
+  FOR SELECT USING (
+    EXISTS (
+      SELECT 1 FROM documents d
+      WHERE d.id = document_versions.document_id
+        AND is_project_member(d.project_id, auth.uid())
+    )
+  );
+
+CREATE POLICY "project_member_document_versions_manage" ON document_versions
+  FOR ALL USING (
+    EXISTS (
+      SELECT 1 FROM documents d
+      WHERE d.id = document_versions.document_id
+        AND is_project_member(d.project_id, auth.uid())
+    )
   );
 
 -- ============================================================================
@@ -1094,11 +1046,7 @@ CREATE POLICY "project_member_folders_manage" ON document_folders
 
 CREATE POLICY "super_admin_all_phases" ON phases
   FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 CREATE POLICY "project_member_phases_select" ON phases
@@ -1117,11 +1065,7 @@ CREATE POLICY "project_lead_phases_manage" ON phases
 
 CREATE POLICY "super_admin_all_tasks" ON tasks
   FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 CREATE POLICY "project_member_tasks_select" ON tasks
@@ -1176,11 +1120,7 @@ CREATE POLICY "own_notifications" ON notifications
 
 CREATE POLICY "super_admin_all_activity" ON activity_logs
   FOR SELECT USING (
-    EXISTS (
-      SELECT 1 FROM profiles
-      WHERE id = auth.uid()
-      AND role = 'super_admin'
-    )
+    public.is_super_admin()
   );
 
 CREATE POLICY "org_member_activity_select" ON activity_logs
@@ -1204,6 +1144,56 @@ BEGIN
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
+
+-- Compute parcel centroid/area/perimeter on insert/update
+CREATE OR REPLACE FUNCTION public.set_parcel_centroid()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.centroid := ST_Centroid(NEW.geometry::geometry)::geography;
+  NEW.area_sqm := ST_Area(NEW.geometry::geometry);
+  NEW.perimeter_m := ST_Perimeter(NEW.geometry::geometry);
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SET search_path = public, extensions;
+
+CREATE TRIGGER set_parcel_centroid_trigger
+  BEFORE INSERT OR UPDATE OF geometry ON parcels
+  FOR EACH ROW EXECUTE FUNCTION public.set_parcel_centroid();
+
+-- Compute document folder path from parent folder
+CREATE OR REPLACE FUNCTION public.set_document_folder_path()
+RETURNS TRIGGER AS $$
+DECLARE
+  v_parent_path TEXT;
+BEGIN
+  IF NEW.parent_id IS NOT NULL THEN
+    SELECT path INTO v_parent_path FROM public.document_folders WHERE id = NEW.parent_id;
+  END IF;
+  NEW.path := COALESCE(v_parent_path, '') || '/' || NEW.name;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SET search_path = public;
+
+CREATE TRIGGER set_document_folder_path_trigger
+  BEFORE INSERT OR UPDATE OF name, parent_id ON document_folders
+  FOR EACH ROW EXECUTE FUNCTION public.set_document_folder_path();
+
+-- Prevent privilege escalation: only super admins (or service role) can change a profile role
+CREATE OR REPLACE FUNCTION public.prevent_profile_role_escalation()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.role IS DISTINCT FROM OLD.role THEN
+    IF auth.uid() IS NOT NULL AND NOT public.is_super_admin() THEN
+      RAISE EXCEPTION 'Only super admins can change profile roles';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SET search_path = public;
+
+CREATE TRIGGER prevent_profile_role_escalation_trigger
+  BEFORE UPDATE ON profiles
+  FOR EACH ROW EXECUTE FUNCTION public.prevent_profile_role_escalation();
 
 -- Apply updated_at triggers
 CREATE TRIGGER update_organizations_updated_at BEFORE UPDATE ON organizations
@@ -1255,14 +1245,15 @@ BEGIN
   INSERT INTO public.profiles (id, email, first_name, last_name, role)
   VALUES (
     NEW.id,
-    NEW.email,
+    COALESCE(NEW.email, ''),
     COALESCE(NEW.raw_user_meta_data->>'first_name', ''),
     COALESCE(NEW.raw_user_meta_data->>'last_name', ''),
     'member'
-  );
+  )
+  ON CONFLICT (id) DO NOTHING;
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
@@ -1285,7 +1276,7 @@ CREATE OR REPLACE FUNCTION log_activity(
 )
 RETURNS VOID AS $$
 BEGIN
-  INSERT INTO activity_logs (
+  INSERT INTO public.activity_logs (
     organization_id, project_id, user_id, action, entity_type, entity_id,
     old_values, new_values, metadata
   ) VALUES (
@@ -1293,7 +1284,7 @@ BEGIN
     p_old_values, p_new_values, p_metadata
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 -- ============================================================================
 -- FUNCTION: Create parcel history entry
@@ -1314,7 +1305,7 @@ BEGIN
       v_old := to_jsonb(OLD)->v_field;
       v_new := to_jsonb(NEW)->v_field;
       IF v_old IS DISTINCT FROM v_new THEN
-        INSERT INTO parcel_history (parcel_id, field_name, old_value, new_value, changed_by)
+        INSERT INTO public.parcel_history (parcel_id, field_name, old_value, new_value, changed_by)
         VALUES (NEW.id, v_field, v_old, v_new, NEW.created_by);
       END IF;
     END LOOP;
@@ -1324,7 +1315,7 @@ BEGIN
   END IF;
   RETURN NULL;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 CREATE TRIGGER parcel_history_trigger
   AFTER INSERT OR UPDATE OR DELETE ON parcels
@@ -1334,7 +1325,7 @@ CREATE TRIGGER parcel_history_trigger
 -- VIEW: Project Summary with Stats
 -- ============================================================================
 
-CREATE VIEW project_summary AS
+CREATE VIEW project_summary WITH (security_invoker = true) AS
 SELECT
   p.id,
   p.organization_id,
@@ -1368,7 +1359,7 @@ GROUP BY p.id;
 -- VIEW: Organization Summary
 -- ============================================================================
 
-CREATE VIEW organization_summary AS
+CREATE VIEW organization_summary WITH (security_invoker = true) AS
 SELECT
   o.id,
   o.name,
