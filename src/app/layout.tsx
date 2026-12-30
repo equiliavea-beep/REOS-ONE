@@ -48,12 +48,26 @@ export const metadata: Metadata = {
     url: "https://reosone.cloud",
     siteName: "REOS ONE",
     locale: "fr_FR",
+    images: [
+      {
+        url: "/images/features/construction.jpg",
+        width: 1200,
+        height: 630,
+        alt: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
     description:
       "REOS ONE est une plateforme SaaS tout-en-un pour la gestion immobilière et de construction : projets, chantiers, documents, budgets, CRM, abonnements CAH et tableaux de bord.",
+    images: [
+      {
+        url: "/images/features/construction.jpg",
+        alt: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -79,13 +93,29 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "REOS ONE",
+  url: "https://reosone.cloud",
+  logo: "https://reosone.cloud/favicon.ico",
+  description:
+    "REOS ONE est une plateforme SaaS tout-en-un pour la gestion immobilière et de construction : projets, chantiers, documents, budgets, CRM, abonnements CAH et tableaux de bord.",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="fr"
       className={`${lyonDisplay.variable} ${suisseIntl.variable} ${robotoMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
