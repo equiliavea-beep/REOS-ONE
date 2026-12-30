@@ -2331,3 +2331,32 @@ BEGIN
     END;
   END IF;
 END $$;
+
+-- ============================================================================
+-- COMPATIBILITY PATCH — aligns schema with application data layer
+-- Idempotent: safe to re-run.
+-- ============================================================================
+
+-- profiles.full_name is used throughout the app (embeds, auth, dashboard)
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS full_name text;
+
+UPDATE public.profiles
+SET full_name = trim(coalesce(first_name, '') || ' ' || coalesce(last_name, ''))
+WHERE full_name IS NULL;
+
+-- parcels.updated_by is written by the parcels data layer and embedded as
+-- updated_by_user:profiles!parcels_updated_by_fkey(...)
+ALTER TABLE public.parcels ADD COLUMN IF NOT EXISTS updated_by uuid;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint WHERE conname = 'parcels_updated_by_fkey'
+  ) THEN
+    ALTER TABLE public.parcels
+      ADD CONSTRAINT parcels_updated_by_fkey
+      FOREIGN KEY (updated_by) REFERENCES public.profiles(id) ON DELETE SET NULL;
+  END IF;
+END $$;
+
+NOTIFY pgrst, 'reload schema';
