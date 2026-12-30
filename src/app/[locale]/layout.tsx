@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { locales, defaultLocale } from "@/i18n";
 import { AuthProvider } from "@/context/AuthContext";
+import { ogImage } from "@/lib/seo";
 
 type Locale = (typeof locales)[number];
 
@@ -16,7 +17,10 @@ export async function generateMetadata({
   const url = `https://reosone.cloud/${locale}`;
   return {
     alternates: { canonical: url },
-    openGraph: { url },
+    openGraph: {
+      url,
+      images: [ogImage],
+    },
   };
 }
 

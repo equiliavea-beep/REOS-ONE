@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Inter, Roboto_Mono } from "next/font/google";
 import "./globals.css";
+import { ogImage } from "@/lib/seo";
 
 const lyonDisplay = DM_Serif_Display({
   variable: "--font-lyon-display",
@@ -48,26 +49,14 @@ export const metadata: Metadata = {
     url: "https://reosone.cloud",
     siteName: "REOS ONE",
     locale: "fr_FR",
-    images: [
-      {
-        url: "/images/features/construction.jpg",
-        width: 1200,
-        height: 630,
-        alt: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
-      },
-    ],
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
     description:
       "REOS ONE est une plateforme SaaS tout-en-un pour la gestion immobilière et de construction : projets, chantiers, documents, budgets, CRM, abonnements CAH et tableaux de bord.",
-    images: [
-      {
-        url: "/images/features/construction.jpg",
-        alt: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
-      },
-    ],
+    images: [ogImage],
   },
   robots: {
     index: true,
