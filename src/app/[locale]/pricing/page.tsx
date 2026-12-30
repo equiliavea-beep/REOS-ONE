@@ -20,7 +20,69 @@ import {
   formatPrice,
 } from "@/lib/billing/engine";
 
-gsap.registerPlugin(ScrollTrigger);
+// JSON-LD Schema.org FAQPage
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Quelle est la différence entre les formules Individual et Professional ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Individual est idéal pour les particuliers et petits cabinets (jusqu'à 3 projets, 5 Go de stockage). Professional est conçu pour les professionnels de l'immobilier avec jusqu'à 10 projets, 25 Go de stockage et des modules avancés."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Proposez-essai gratuit ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Oui, REOS ONE offre un essai gratuit de 72 heures sans engagement. Aucune carte bancaire n'est requise pour commencer."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Puis-je passer de mensuel à annuel plus tard ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Oui, vous pouvez changer de cycle de facturation à tout moment. L'annuel représente 10 mensualités (2 mois offerts) et vos données sont conservées intactes."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Quels modules sont inclus dans chaque formule ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Chaque formule REOS ONE inclut un jeu de modules différent. L'essai inclut les fonctionnalités de base (propriété, documents, budget, tâches). Les formules supérieures déverrouillent des modules avancés IA, BIM, CRM, et des fonctionnalités d'automatisation."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Comment se fait la migration des données ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "La migration des données est facilitée par des outils d'import CSV et des APIs d'intégration. Notre équipe support accompagne le processus de migration pour assurer la continuité de vos opérations."
+      }
+    },
+  ],
+};
+
+// JSON-LD Schema.org BillingPage
+const billingSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "REOS ONE - Gestion Immobilière et Construction",
+  applicationCategory: "RealEstateSoftware",
+  operatingSystem: "Web",
+  url: "https://reosone.cloud/fr",
+  author: {
+    "@type": "Organization",
+    name: "REOS ONE",
+  },
+  description:
+    "Plateforme SaaS de gestion immobilière et construction avec modules de foncier, finance, planning, construction, commercial, management et analytics.",
+};
 
 export default function PricingPage() {
   const t = useTranslations("billing");
@@ -46,6 +108,27 @@ export default function PricingPage() {
     }, cardsRef);
     return () => ctx.revert();
   }, []);
+
+  // Inject JSON-LD schemas into head
+  useEffect(() => {
+    // Remove existing schemas if present
+    const existingScripts = document.querySelectorAll('script[id="faq-schema"], script[id="billing-schema"]');
+    existingScripts.forEach(s => s.remove());
+
+    // Add FAQ schema
+    const faqScript = document.createElement('script');
+    faqScript.id = "faq-schema";
+    faqScript.type = "application/ld+json";
+    faqScript.text = JSON.stringify(faqSchema);
+    document.head.appendChild(faqScript);
+
+    // Add billing schema
+    const billingScript = document.createElement('script');
+    billingScript.id = "billing-schema";
+    billingScript.type = "application/ld+json";
+    billingScript.text = JSON.stringify(billingSchema);
+    document.head.appendChild(billingScript);
+  }, [faqSchema, billingSchema]);
 
   const faqItems = t.raw("faq.items") as Array<{ q: string; a: string }>;
 

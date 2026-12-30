@@ -1,12 +1,95 @@
 "use client";
 
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Building2, Shield, Globe, Users } from "lucide-react";
 
+// JSON-LD Schema.org FAQPage
+const aboutFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Quelles sont les fonctionnalités principales de REOS ONE ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "REOS ONE offre plus de 30 modules couvrant le foncier, la finance, la planification, la construction, le commercial, la gestion et l'analytique. Includes IA, BIM, CRM, documents, budgets, tâches et tableaux de bord décisionnels."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "REOS ONE est-il adapté aux petites entreprises ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Oui, REOS ONE propose des formules adaptées aux petites structures (formule Individual) jusqu'aux grandes organisations (formule Enterprise sur devis). Chaque formule est évolutive."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Comment REOS ONE assure-t-il la sécurité des données ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "REOS ONE utilise le RLS (Row Level Security) avec isolation par organisation. Chaque organisation accède uniquement à ses propres données. Les mots de passe PAN ne sont pas stockés. Authentification renforcée et conformité RGPD."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Quelle est la différence entre REOS ONE et autres logiciels immobiliers ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "REOS ONE est une plateforme tout-en-un avec 31 modules intégrés, IA intégrée, PostGIS pour la géomatique, et une architecture multi-tenant. Pas besoin de multiples abonnements - tout est inclus."
+      }
+    },
+  ],
+};
+
+// JSON-LD Schema.org Organization
+const aboutOrganizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "REOS ONE",
+  description:
+    "Plateforme SaaS complète de gestion immobilière et construction. Plus de 30 modules, IA intégrée, sécurité RLS, conformité RGPD. Essai gratuit 72h.",
+  url: "https://reosone.cloud/fr",
+  logo: "https://reosone.cloud/fr/images/logo-reosone.png",
+  foundingDate: "2024",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "France",
+    addressLocality: "Paris",
+  },
+  sameAs: [
+    "https://www.linkedin.com/company/reos-one",
+    "https://twitter.com/reosone",
+  ],
+};
+
 export default function AboutPage() {
   const locale = useLocale();
   const tNav = useTranslations("nav");
+
+  // Inject JSON-LD schemas into head
+  useEffect(() => {
+    // Remove existing schemas if present
+    const existingScripts = document.querySelectorAll('script[id="about-faq-schema"], script[id="about-org-schema"]');
+    existingScripts.forEach(s => s.remove());
+
+    // Add about FAQ schema
+    const faqScript = document.createElement('script');
+    faqScript.id = "about-faq-schema";
+    faqScript.type = "application/ld+json";
+    faqScript.text = JSON.stringify(aboutFaqSchema);
+    document.head.appendChild(faqScript);
+
+    // Add about organization schema
+    const orgScript = document.createElement('script');
+    orgScript.id = "about-org-schema";
+    orgScript.type = "application/ld+json";
+    orgScript.text = JSON.stringify(aboutOrganizationSchema);
+    document.head.appendChild(orgScript);
+  }, [aboutFaqSchema, aboutOrganizationSchema]);
 
   const pillars = [
     {

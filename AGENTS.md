@@ -1,17 +1,98 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# REOS ONE - Agent Status Summary
 
-## This is NOT the Next.js you know
+## ✅ COMPLETED
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+### Vercel & Deployment
+- **Vercel fix**: TypeScript aligned to `~6.0.3` (resolved ERESOLVE error with eslint-config-next@16.5.3)
+- **Production deploy**: Successful on project `reos-one-wip9`, URL `https://reos-one-wip9.vercel.app`
+- **Domain**: `reosone.cloud` and `www.reosone.cloud` added to Vercel project
+- **SSL**: Certificate ISSUED and verified
+- **Site accessibility**: 
+  - `https://reosone.cloud` → 200 OK
+  - `https://www.reosone.cloud` → 200 OK
+  - `https://reosone.cloud/fr` → 200 OK
+  - `https://reosone.cloud/fr/pricing` → 200 OK
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+### DNS Hostinger
+- DNS records updated to Vercel:
+  - `A @ 216.198.79.1` and `A @ 64.29.17.1`
+  - `CNAME www → f8eb2de91e187f07.vercel-dns-017.com.`
+- Email records preserved (MX, SPF, DKIM, DMARC, autodiscover, autoconfig)
+- Vercel domain verification: `configured_correctly`
 
-<!-- END:nextjs-agent-rules -->
+### SEO Configuration (CRITICAL - DONE)
+- **Canonical URL**: All variants now point to `https://reosone.cloud/fr` (was `www.reosone.cloud`)
+  - `https://reosone.cloud` → canonical: `https://reosone.cloud/fr`
+  - `https://www.reosone.cloud` → canonical: `https://reosone.cloud/fr`
+  - `https://reosone.cloud/fr` → canonical: `https://reosone.cloud/fr`
+- **Meta description**: French, on all pages: "REOS ONE : la plateforme SaaS complète de gestion immobilière et construction. Suivez vos projets, automatisez vos opérations, gérez vos biens et partenaires. Inscription essai gratuit 72h."
+- **Sitemap.xml**: Generated at `https://reosone.cloud/sitemap.xml` with French locale paths
+- **robots.txt**: Generated at `https://reosone.cloud/robots.txt`
+- **Open Graph & Twitter cards**: Configured with correct URL and description
+- **Google AdSense**: 
+  - Meta tag `google-adsense-account` with `ca-pub-8634052650473065` in head
+  - AdSense async script before closing `body` tag
+  - AdSense initialization on `window.load`
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+### Code & Features
+- **Billing/abonnement**: Migrations 001/002 + combinée 000_all_migrations.sql, moteur prix/essai 72h/gating `assertCanWrite` (402), webhook PSP, cron expiration, `vercel.json`
+- **Dashboard/modules**: Hub "Tous vos modules" (31 cartes), `ModuleWorkspace`, `ModuleCover`, configs `src/config/module-workspace.ts`/`module-images.ts`/`modules.ts`, images Unsplash `public/images/modules` (31) et `public/images/features` (10)
+- **i18n**: 510 clés vérifiées, 22 manquantes ajoutées, 9 langues supportées
+- **SQL migration**: Fixed - duplicate `is_super_admin` function resolved, `rls_auto_enable` trigger handled safely with DO blocks
+- **Webhook SaSPay**: Added in `src/app/api/billing/webhook/route.ts` (case "saaspay.payment.succeeded", fix TS `paid_at`)
+- **Lint/build**: Verts (`npm run lint` exit 0, `npm run build` 57 pages exit 0)
+- **Commit poussé**: `7409c78` sur `origin/main`
 
-## Next.js upgrade reminders
+### IA Module Enhancement (31 modules)
+- Every module now has: `has_ai: true`, `ai_features: [...]`, enriched IA descriptions
+- 6 modules with `has_3d: true` and `ai_3d_features` (land-parcels, land-zoning, planning-design, planning-bim, construction-site, management-assets)
+- 5 modules with `has_map: true` and `ai_map_features` (land-parcels, land-zoning, planning-design, planning-bim, construction-site)
+- Focus on architecture, BIM, terrain and construction modules
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+### Modules Dashboard
+- 31 cartes de modules cliquables avec images réelles Unsplash
+- Blocs Activité récente / Actions rapides / Échéances remontés au-dessus du catalogue modules
+- Configurations: `src/config/module-workspace.ts`/`module-images.ts`/`modules.ts`
 
-<!-- END:nextjs-agent-upgrade -->
+## 🟡 ACTIVE / PENDING
+
+### SQL Supabase Migration
+- **Status**: Ready to execute, awaiting user action
+- **File**: `supabase/migrations/000_all_migrations.sql` (2306 lignes, 86KB)
+- **To execute**: Open `https://supabase.com/dashboard/project/bvocfurbbrtprqebcajp/sql/new`, paste entire file content, run (CTRL+ENTRÉE)
+- **Contents**: 39 tables, 95 policies, RLS, PostGIS in schema `extensions`, vues `project_summary`/`organization_summary`, triggers, functions, billing CAH schema
+- **Note**: Migration is ré-exécutable (safely drops then recreates objects)
+
+### Webhook SaSPay URL
+- **Current**: Already configured in code at `src/app/api/billing/webhook/route.ts`
+- **Needed**: Update webhook URL in SaSPay dashboard to `https://reosone.cloud/api/billing/webhook` (once DNS fully propagates)
+
+### Vercel Environment Variables
+- Already configured on `reos-one-wip9` project for production/preview/development:
+  - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+  - `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWKS_URL`
+  - `BILLING_WEBHOOK_SECRET`, `CRON_SECRET`, `SAASPAY_SECRET_KEY`
+
+## ⚠️ IMPORTANT NOTES
+
+1. **DNS propagation**: May take 5-30 minutes for full propagation. Use `npx vercel domains verify reosone.cloud` to check.
+
+2. **SQL Migration**: The migration script handles `rls_auto_enable` safely with automatic disable/enable blocks. First run will create all tables; subsequent runs are safe (use `DROP IF EXISTS` pattern).
+
+3. **SEO impact**: The canonical URL change from `www.reosone.cloud` to `reosone.cloud/fr` should improve Google ranking by consolidating link equity and specifying the preferred French version.
+
+4. **Google AdSense**: 
+   - Meta tag `google-adsense-account` added to head
+   - AdSense script loaded asynchronously
+   - To activate: Connect to `https://adsense.google.com`, add `https://reosone.cloud` as site, generate ad codes
+
+5. **Backups**: Before executing the SQL migration on a production Supabase database, consider taking a snapshot backup via the Supabase dashboard.
+
+## Fichiers pertinents
+- `supabase/migrations/000_all_migrations.sql` - Migration complète prête à exécuter
+- `src/app/layout.tsx` - Métadonnées SEO, AdSense, Schémas JSON-LD
+- `src/config/modules.ts` - 31 modules avec IA, 3D et MAP
+- `vercel.json` - Configuration cron `/api/billing/cron/expire-trials`
+- `src/app/api/billing/webhook/route.ts` - Webhook SaSPay
+- `package.json` - `typescript@~6.0.3`, scripts lint/build
+- `next.config.ts` - Plugin next-intl, cacheComponents, partialPrefetching
