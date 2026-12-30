@@ -185,6 +185,9 @@ export const metadata: Metadata = {
   verification: {
     google: "",
   },
+  other: {
+    "google-adsense-account": "ca-pub-8634052650473065",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
