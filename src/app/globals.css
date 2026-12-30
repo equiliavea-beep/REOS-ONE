@@ -134,6 +134,15 @@
   --color-warm-parchment: #faf7f2;
   --color-walnut-shell: #2b2118;
   --color-amber-glow: #e8a93a;
+  /* REOS ONE — Aker premium palette (Tide #002934 signature) */
+  --color-tide: #002934;
+  --color-tide-deep: #04181e;
+  --color-tide-soft: #537179;
+  --color-ember: #b75928;
+  --color-pine: #193f32;
+  --color-char: #1c1c1c;
+  --color-mist: #e5e4e4;
+  --color-smoke: #8d8d8d;
   --color-surface-muted: #f1ece2;
   --color-primary: #b45309;
   --color-primary-foreground: #ffffff;

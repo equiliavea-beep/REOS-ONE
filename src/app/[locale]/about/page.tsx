@@ -52,8 +52,8 @@ const aboutOrganizationSchema = {
   name: "REOS ONE",
   description:
     "Plateforme SaaS complète de gestion immobilière et construction. Plus de 30 modules, IA intégrée, sécurité RLS, conformité RGPD. Essai gratuit 72h.",
-  url: "https://reosone.cloud/fr",
-  logo: "https://reosone.cloud/fr/images/logo-reosone.png",
+  url: "https://reosone.cloud",
+  logo: "https://reosone.cloud/images/logo-reosone.png",
   foundingDate: "2024",
   address: {
     "@type": "PostalAddress",

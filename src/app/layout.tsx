@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Inter, Roboto_Mono } from "next/font/google";
 import "./globals.css";
+import { MODULES } from "@/config/modules";
 
 const lyonDisplay = DM_Serif_Display({
   variable: "--font-lyon-display",
@@ -23,18 +24,20 @@ const robotoMono = Roboto_Mono({
   display: "swap",
 });
 
-// JSON-LD Schema.org Organization
+const SITE_URL = "https://reosone.cloud";
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "REOS ONE",
+  alternateName: "REOS ONE — Real Estate Operating System",
   description:
-    "Plateforme SaaS complète de gestion immobilière et construction. Suivez vos projets, automatisez vos opérations, gérez vos biens et partenaires. Essai gratuit 72h.",
-  url: "https://reosone.cloud/fr",
-  logo: "https://reosone.cloud/fr/images/logo-reosone.png",
+    "REOS ONE est la plateforme SaaS tout-en-un de gestion immobilière et construction : foncier, architecture BIM, chantier, finance, CRM, location et intelligence artificielle. Essai gratuit 72h.",
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/logo-reosone.png`,
   address: {
     "@type": "PostalAddress",
-    addressCountry: "France",
+    addressCountry: "FR",
     addressLocality: "Paris",
   },
   sameAs: [
@@ -43,72 +46,145 @@ const organizationJsonLd = {
   ],
 };
 
-// JSON-LD Schema.org WebSite
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "REOS ONE",
-  url: "https://reosone.cloud/fr",
+  url: SITE_URL,
+  inLanguage: "fr-FR",
   description:
-    "Plateforme SaaS complète de gestion immobilière et construction. Suivez vos projets, automatisez vos opérations, gérez vos biens et partenaires. Essai gratuit 72h.",
-  publisher: {
-    "@type": "Organization",
-    name: "REOS ONE",
+    "ONE PLATFORM. THE ENTIRE REAL ESTATE LIFECYCLE. Plateforme SaaS immobilière et construction avec IA, BIM 3D et cartographie.",
+  publisher: { "@type": "Organization", name: "REOS ONE" },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: `${SITE_URL}/fr/dashboard?search={search_term_string}`,
+    "query-input": "required name=search_term_string",
   },
 };
 
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "REOS ONE — The Complete Real Estate Operating System",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Real Estate & Construction Management Software",
+  operatingSystem: "Web, iOS, Android",
+  url: SITE_URL,
+  description:
+    "31 modules pour gérer l'intégralité du cycle de vie immobilier : foncier et acquisition, juridique, architecture et BIM 3D, matériaux, chantier, finitions, finance, patrimoine, location, CRM, marketplace et agents IA spécialisés.",
+  featureList: MODULES.map((m) => m.name).join(" ; "),
+  inLanguage: ["fr", "en"],
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Essai gratuit 72 heures",
+      price: "0",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      name: "Individual",
+      price: "19",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      name: "Professional",
+      price: "59",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      name: "Business",
+      price: "179",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+    },
+    {
+      "@type": "Offer",
+      name: "Business Plus",
+      price: "249.50",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+    },
+  ],
+  publisher: { "@type": "Organization", name: "REOS ONE" },
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
-    template: "| %s",
+    default:
+      "REOS ONE — Logiciel de Gestion Immobilière, Construction & BIM 3D | IA",
+    template: "%s | REOS ONE",
   },
   description:
-    "REOS ONE : la plateforme SaaS complète de gestion immobilière et construction. Suivez vos projets, automatisez vos opérations, gérez vos biens et partenaires. Inscription essai gratuit 72h.",
-  metadataBase: new URL("https://reosone.cloud/fr"),
+    "REOS ONE : le système d'exploitation immobilier tout-en-un. 31 modules IA : foncier, architecture BIM 3D, suivi de chantier, finance, CRM, location et marketplace. Essai gratuit 72h.",
+  keywords: [
+    "logiciel gestion immobilière",
+    "logiciel promotion immobilière",
+    "suivi de chantier",
+    "BIM 3D",
+    "gestion foncière",
+    "logiciel construction BTP",
+    "CRM immobilier",
+    "gestion locative",
+    "logiciel syndic",
+    "ERP immobilier",
+    "IA immobilière",
+    "cartographie parcellaire",
+    "devis travaux",
+    "facturation immobilière",
+    "REOS ONE",
+    "real estate operating system",
+  ],
+  applicationName: "REOS ONE",
+  category: "business",
+  authors: [{ name: "REOS ONE" }],
+  creator: "REOS ONE",
+  publisher: "REOS ONE",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
+    title: "REOS ONE — The Complete Real Estate Operating System",
     description:
-      "REOS ONE : la plateforme SaaS complète de gestion immobilière et construction. Suivez vos projets, automatisez vos opérations, gérez vos biens et partenaires.",
+      "31 modules IA pour piloter tout le cycle immobilier : foncier, BIM 3D, chantier, finance, CRM, location. ONE PLATFORM. THE ENTIRE REAL ESTATE LIFECYCLE.",
     type: "website",
     locale: "fr_FR",
+    alternateLocale: ["en_US"],
     siteName: "REOS ONE",
-    url: "https://reosone.cloud/fr",
+    url: SITE_URL,
     images: [
       {
-        url: "https://reosone.cloud/fr/images/og-image.jpg",
+        url: `${SITE_URL}/images/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "REOS ONE - Plateforme de gestion immobilière et construction",
+        alt: "REOS ONE — Plateforme de gestion immobilière et construction",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
+    title: "REOS ONE — Real Estate Operating System",
     description:
-      "REOS ONE : la plateforme SaaS complète de gestion immobilière et construction.",
-    images: ["https://reosone.cloud/fr/images/og-image.jpg"],
+      "31 modules IA : foncier, BIM 3D, chantier, finance, CRM, location. Essai gratuit 72h.",
+    images: [`${SITE_URL}/images/og-image.jpg`],
   },
-  // Google AdSense configuration
-  additionalMetadata: [
-    {
-      name: "google-adsense-account",
-      content: "ca-pub-8634052650473065",
-    },
-  ],
-  // JSON-LD structured data
-  scripts: [
-    {
-      id: "organization-schema",
-      type: "application/ld+json",
-      children: JSON.stringify(organizationJsonLd),
-    },
-    {
-      id: "website-schema",
-      type: "application/ld+json",
-      children: JSON.stringify(websiteJsonLd),
-    },
-  ],
+  verification: {
+    google: "",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -117,20 +193,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="fr"
       className={`${lyonDisplay.variable} ${suisseIntl.variable} ${robotoMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}
-        {/* Google AdSense script */}
+      <body className="min-h-full flex flex-col">
+        {/* Google Tag Manager */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=G-17Q2DNJ83G"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
+          }}
+        />
+        {/* Google AdSense */}
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8634052650473065"
-          crossorigin="anonymous"
-        >
-        </script>
-        <script>
-          // Initialize AdSense after page load
-          window.addEventListener("load", () => {
-            (adsbygoogle = window.adsbygoogle || []).push({});
-          });
-        </script>
+          crossOrigin="anonymous"
+        />
+        {/* Données structurées JSON-LD */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+        />
+        {children}
       </body>
     </html>
   );

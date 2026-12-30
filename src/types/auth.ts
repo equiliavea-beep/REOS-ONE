@@ -305,7 +305,13 @@ export interface Module {
   description?: string;
   icon: string;
   category: "land" | "finance" | "planning" | "construction" | "sales" | "management" | "analytics";
-  is_enabled: boolean;
+  is_enabled?: boolean;
   required_permissions: Permission[];
   sort_order: number;
+  has_ai?: boolean;
+  ai_features?: string[];
+  has_3d?: boolean;
+  ai_3d_features?: string[];
+  has_map?: boolean;
+  ai_map_features?: string[];
 }

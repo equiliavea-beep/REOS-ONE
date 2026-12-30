@@ -54,6 +54,7 @@ import {
   type WorkspaceModuleConfig,
 } from "@/config/module-workspace";
 import { getModuleImage } from "@/config/module-images";
+import { ModuleIntelligence } from "@/components/modules/ai/ModuleIntelligence";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -100,9 +101,9 @@ const MODULE_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
 };
 
 const PRIMARY_BTN =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-[#002934] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#063845] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002934] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
 const SECONDARY_BTN =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2";
+  "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002934] focus-visible:ring-offset-2";
 const DANGER_BTN =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2";
 
@@ -549,16 +550,16 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
   return (
     <div className="space-y-6">
       {/* Hero */}
-      <section className="relative min-h-[230px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-900">
+      <section className="relative min-h-[230px] overflow-hidden rounded-2xl border border-[#002934]/20 bg-[#002934]">
         <Image
           src={config.image}
           alt={config.title}
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 1100px"
-          className="object-cover opacity-70"
+          className="object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#04181e] via-[#002934]/85 to-[#002934]/25" />
         <div className="relative z-10 flex flex-col gap-4 p-6 sm:p-8">
           <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-300">
             <Link href={`/${locale}/dashboard`} className="transition-colors hover:text-white">
@@ -575,7 +576,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
           </nav>
 
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-amber-400 text-slate-950 shadow-lg">
+            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-[#b75928] text-white shadow-lg">
               <Icon className="h-6 w-6" aria-hidden="true" />
             </div>
             <div>
@@ -631,7 +632,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
               </p>
               <p className="mt-1 text-xs text-slate-500">Calculé sur les données actuelles</p>
             </div>
-            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[#002934]/10 text-[#002934]">
               <TrendingUp className="h-5 w-5" aria-hidden="true" />
             </div>
           </CardContent>
@@ -656,6 +657,14 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
           </CardContent>
         </Card>
       </section>
+
+      {/* Intelligence IA / 3D / Cartographie */}
+      <ModuleIntelligence
+        moduleKey={config.key}
+        moduleTitle={config.title}
+        columns={config.columns}
+        rows={rows.map((r) => r.values)}
+      />
 
       {/* Table workspace */}
       <Card className="border-slate-200">
@@ -683,7 +692,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
                     onChange={(event) => setStatusFilter(event.target.value)}
                     aria-label="Filtrer par statut"
                     data-testid="module-status-filter"
-                    className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-400 sm:w-52"
+                    className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#002934] sm:w-52"
                   >
                     <option value="all">Tous les statuts</option>
                     {statusColumn.options?.map((option) => (
@@ -746,7 +755,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
                   <tr
                     key={row.id}
                     onClick={() => openEdit(row)}
-                    className="cursor-pointer border-b border-slate-100 transition-colors last:border-b-0 hover:bg-amber-50/50"
+                    className="cursor-pointer border-b border-slate-100 transition-colors last:border-b-0 hover:bg-[#002934]/[0.04]"
                   >
                     {config.columns.map((column, index) => {
                       const rawValue = row.values[index];
@@ -885,7 +894,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
                 <Link
                   key={mod.key}
                   href={`/${locale}/dashboard/${mod.key}`}
-                  className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
+                  className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#002934]/50 hover:shadow-md"
                 >
                   <div className="relative h-28 overflow-hidden bg-slate-900">
                     <Image
@@ -896,12 +905,12 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
                       className="object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-                    <div className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg bg-amber-400 text-slate-950 shadow">
+                    <div className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#b75928] text-white shadow">
                       <RelatedIcon className="h-4 w-4" aria-hidden="true" />
                     </div>
                   </div>
                   <div className="p-4">
-                    <h3 className="text-sm font-semibold text-slate-900 group-hover:text-amber-700">
+                    <h3 className="text-sm font-semibold text-slate-900 group-hover:text-[#002934]">
                       {mod.name}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500">
@@ -935,7 +944,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
           <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
             <div className="sticky top-0 flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#002934]/10 text-[#002934]">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div>
@@ -988,7 +997,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
                               [column.key]: event.target.value,
                             }))
                           }
-                          className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                          className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#002934]"
                         >
                           {column.options?.map((option) => (
                             <option key={option} value={option}>
@@ -1111,7 +1120,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
           />
           <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#002934]/10 text-[#002934]">
                 <RefreshCw className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>

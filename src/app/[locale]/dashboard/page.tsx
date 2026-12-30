@@ -298,7 +298,7 @@ export default function DashboardPage() {
         <section aria-labelledby="all-modules-title" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#002934]/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#002934]">
                 <Layout className="h-3.5 w-3.5" aria-hidden="true" />
                 {MODULES.length} modules métiers
               </span>
@@ -380,7 +380,7 @@ export default function DashboardPage() {
                   <Link
                     key={mod.key}
                     href={`/${locale}/dashboard/${mod.key}`}
-                    className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
+                    className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#002934]/50 hover:shadow-md"
                     data-testid={`module-card-${mod.key}`}
                   >
                     <div className="relative h-28 overflow-hidden bg-slate-900">
@@ -392,7 +392,7 @@ export default function DashboardPage() {
                         className="object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-                      <div className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg bg-amber-400 text-slate-950 shadow">
+                      <div className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#b75928] text-white shadow">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
                       <span className="absolute right-3 top-3 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white backdrop-blur-sm">
@@ -400,7 +400,7 @@ export default function DashboardPage() {
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-4">
-                      <h3 className="text-sm font-semibold text-slate-900 transition-colors group-hover:text-amber-700">
+                      <h3 className="text-sm font-semibold text-slate-900 transition-colors group-hover:text-[#002934]">
                         {mod.name}
                       </h3>
                       <p className="mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-500">

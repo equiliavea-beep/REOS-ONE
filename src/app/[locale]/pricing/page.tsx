@@ -75,7 +75,7 @@ const billingSchema = {
   name: "REOS ONE - Gestion Immobilière et Construction",
   applicationCategory: "RealEstateSoftware",
   operatingSystem: "Web",
-  url: "https://reosone.cloud/fr",
+  url: "https://reosone.cloud",
   author: {
     "@type": "Organization",
     name: "REOS ONE",
