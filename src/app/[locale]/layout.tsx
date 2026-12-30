@@ -1,10 +1,24 @@
 import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { locales, defaultLocale } from "@/i18n";
 import { AuthProvider } from "@/context/AuthContext";
 
 type Locale = (typeof locales)[number];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const url = `https://reosone.cloud/${locale}`;
+  return {
+    alternates: { canonical: url },
+    openGraph: { url },
+  };
+}
 
 export default function LocaleLayout({
   children,

@@ -13,7 +13,24 @@
 -- PostGIS tables (e.g. spatial_ref_sys) owned by another role. Our migration
 -- enables RLS explicitly on every table, so disable the event trigger for
 -- this script's duration.
-ALTER EVENT TRIGGER rls_auto_enable DISABLE;
+DO $$
+DECLARE
+  v_enabled "char";
+BEGIN
+  SELECT evtenabled INTO v_enabled
+  FROM pg_event_trigger
+  WHERE evtname = 'rls_auto_enable';
+
+  IF v_enabled IS NOT NULL THEN
+    BEGIN
+      ALTER EVENT TRIGGER rls_auto_enable DISABLE;
+    EXCEPTION
+      WHEN insufficient_privilege THEN
+        RAISE NOTICE 'rls_auto_enable could not be disabled (insufficient privilege); continuing';
+    END;
+  END IF;
+END $$;
+
 -- ============================================================================
 -- EXTENSIONS
 -- ============================================================================
@@ -2302,5 +2319,15 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO anon;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO postgres, authenticated, service_role;
 GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO postgres, authenticated, service_role;
 
--- Restore Supabase auto-RLS event triggers (if any were disabled above)
-ALTER EVENT TRIGGER rls_auto_enable ENABLE;
+-- Restore Supabase auto-RLS event trigger if it exists
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_event_trigger WHERE evtname = 'rls_auto_enable') THEN
+    BEGIN
+      ALTER EVENT TRIGGER rls_auto_enable ENABLE;
+    EXCEPTION
+      WHEN insufficient_privilege THEN
+        RAISE NOTICE 'rls_auto_enable could not be enabled (insufficient privilege)';
+    END;
+  END IF;
+END $$;

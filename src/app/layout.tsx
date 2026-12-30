@@ -24,19 +24,58 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
-  description: "La plateforme SaaS tout-en-un pour la gestion de projets immobiliers, construction, et biens. Automatisez, suivez, et optimisez vos opérations.",
   metadataBase: new URL("https://reosone.cloud"),
+  title: {
+    default: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
+    template: "%s — REOS ONE",
+  },
+  description:
+    "REOS ONE est une plateforme SaaS tout-en-un pour la gestion immobilière et de construction : projets, chantiers, documents, budgets, CRM, abonnements CAH et tableaux de bord.",
+  keywords: [
+    "immobilier",
+    "construction",
+    "gestion de projets",
+    "CRM",
+    "budgets",
+    "abonnements",
+    "REOS ONE",
+  ],
   openGraph: {
     title: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
-    description: "La plateforme SaaS tout-en-un pour la gestion de projets immobiliers, construction, et biens.",
+    description:
+      "REOS ONE est une plateforme SaaS tout-en-un pour la gestion immobilière et de construction : projets, chantiers, documents, budgets, CRM, abonnements CAH et tableaux de bord.",
     type: "website",
-    locale: "fr_FR",
+    url: "https://reosone.cloud",
     siteName: "REOS ONE",
+    locale: "fr_FR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "REOS ONE — Plateforme de Gestion Immobilière & Construction",
+    description:
+      "REOS ONE est une plateforme SaaS tout-en-un pour la gestion immobilière et de construction : projets, chantiers, documents, budgets, CRM, abonnements CAH et tableaux de bord.",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
+  alternates: {
+    languages: {
+      fr: "/fr",
+      en: "/en",
+      es: "/es",
+      de: "/de",
+      it: "/it",
+      pt: "/pt",
+      nl: "/nl",
+      pl: "/pl",
+      ar: "/ar",
+    },
   },
 };
 
