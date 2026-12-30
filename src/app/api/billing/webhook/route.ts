@@ -78,6 +78,24 @@ export async function POST(request: NextRequest) {
       }
       break;
     }
+    case "saaspay.payment.succeeded": {
+      const d = event.data ?? {};
+      const paid = (d as { paid_at?: string }).paid_at;
+      await supabase.from("billing_payments").insert({
+        status: "succeeded",
+        amount: Number(d.amount ?? 0),
+        currency_code: String(d.currency ?? "EUR"),
+        provider: String(d.provider ?? "saaspay"),
+        transaction_reference: String(d.reference ?? event.id ?? ""),
+        paid_at: paid ? new Date(paid).toISOString() : new Date().toISOString(),
+        subscription_id: (d.subscription_id as string) ?? null,
+        invoice_id: (d.invoice_id as string) ?? null,
+      });
+      if (d.subscription_id) {
+        await supabase.from("billing_subscriptions").update({ status: "active" }).eq("id", d.subscription_id);
+      }
+      break;
+    }
     default:
       // unhandled event type recorded above
       break;
