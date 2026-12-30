@@ -2,12 +2,32 @@ import { createServerClient } from '@supabase/auth-helpers-nextjs';
 import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 
+/**
+ * Empêche les open-redirects : n'autorise que des chemins relatifs
+ * strictement internes (pas de `//host`, `/\host`, ou URL absolue).
+ */
+function safeNextPath(raw: string | null): string {
+  const fallback = '/dashboard';
+  if (!raw) return fallback;
+  if (!raw.startsWith('/')) return fallback;
+  if (raw.startsWith('//') || raw.startsWith('/\\')) return fallback;
+  if (/[\r\n]/.test(raw)) return fallback;
+  try {
+    // Vérifie que le chemin reste sur la même origine après normalisation.
+    const url = new URL(raw, 'https://reosone.cloud');
+    if (url.origin !== 'https://reosone.cloud') return fallback;
+    return `${url.pathname}${url.search}${url.hash}` || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
-  const next = searchParams.get('next') ?? '/dashboard';
+  const next = safeNextPath(searchParams.get('next'));
   const type = searchParams.get('type');
-  const locale = searchParams.get('locale') ?? 'fr';
+  const locale = searchParams.get('locale') === 'en' ? 'en' : 'fr';
 
   if (code) {
     const cookieStore = await cookies();
@@ -46,17 +66,9 @@ export async function GET(request: NextRequest) {
         return NextResponse.redirect(`${origin}/${locale}/auth/verify-email?verified=true`);
       }
 
-      // Default redirect to dashboard
-      const forwardedHost = request.headers.get('x-forwarded-host');
-      const isLocalEnv = process.env.NODE_ENV === 'development';
-
-      if (isLocalEnv) {
-        return NextResponse.redirect(`${origin}/${locale}${next}`);
-      } else if (forwardedHost) {
-        return NextResponse.redirect(`https://${forwardedHost}/${locale}${next}`);
-      } else {
-        return NextResponse.redirect(`${origin}/${locale}${next}`);
-      }
+      // Redirection interne unique (l'hôte est celui de la requête, jamais
+      // un en-tête x-forwarded-host contrôlable par le client).
+      return NextResponse.redirect(`${origin}/${locale}${next}`);
     }
   }
 

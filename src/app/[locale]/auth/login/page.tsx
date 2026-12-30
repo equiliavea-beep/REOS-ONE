@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
-import { Building2, Mail, Lock, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -87,11 +87,13 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-warm-parchment px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href={`/${locale}`} className="inline-flex items-center gap-2 mb-6">
-            <div className="h-10 w-10 rounded-[6px] bg-walnut-shell flex items-center justify-center">
-              <Building2 className="h-6 w-6 text-amber-glow" />
-            </div>
-            <span className="font-modernera text-2xl font-bold text-walnut-shell">REOS ONE</span>
+          <Link href={`/${locale}`} className="mb-6 inline-block" aria-label="REOS ONE — accueil">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo-reosone-h96.png"
+              alt="REOS ONE — The Complete Real Estate Operating System"
+              className="mx-auto h-16 w-auto object-contain"
+            />
           </Link>
           <h1 className="font-modernera text-3xl font-bold text-walnut-shell mb-2">{t("title")}</h1>
           <p className="text-obsidian/60">{t("subtitle")}</p>

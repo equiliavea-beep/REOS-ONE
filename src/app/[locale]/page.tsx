@@ -1143,10 +1143,10 @@ export default function LandingPage() {
             <div>
               <h4 className="font-medium text-white mb-4">{tLanding("footer.legal")}</h4>
               <ul className="space-y-3">
-                <li><Link href={`/${locale}/privacy`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.privacy")}</Link></li>
-                <li><Link href={`/${locale}/terms`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.terms")}</Link></li>
-                <li><Link href={`/${locale}/cookies`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.cookies")}</Link></li>
-                <li><Link href={`/${locale}/security`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.security")}</Link></li>
+                <li><Link href="/legal/privacy" className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.privacy")}</Link></li>
+                <li><Link href="/legal/terms" className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.terms")}</Link></li>
+                <li><Link href="/legal/privacy#cookies" className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.cookies")}</Link></li>
+                <li><Link href="/legal/privacy#securite" className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.security")}</Link></li>
               </ul>
             </div>
           </div>

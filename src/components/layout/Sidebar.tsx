@@ -151,13 +151,13 @@ export function Sidebar() {
       >
         <div className="flex h-16 items-center justify-between px-4 border-b border-obsidian/10">
           {!collapsed && (
-            <Link href={`/${locale}/dashboard`} className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-[6px] bg-walnut-shell flex items-center justify-center">
-                <Building2 className="h-5 w-5 text-amber-glow" />
-              </div>
-              <span className="font-modernera text-xl font-bold text-walnut-shell">
-                REOS ONE
-              </span>
+            <Link href={`/${locale}/dashboard`} className="flex min-w-0 items-center" aria-label="REOS ONE — tableau de bord">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/logo-reosone-h96.png"
+                alt="REOS ONE — The Complete Real Estate Operating System"
+                className="h-11 w-auto max-w-full object-contain"
+              />
             </Link>
           )}
           <button
