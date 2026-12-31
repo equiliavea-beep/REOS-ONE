@@ -69,7 +69,7 @@ export default function SecurityPage() {
         </h1>
         <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-600">
           REOS ONE héberge des données immobilières, financières et contractuelles sensibles.
-          Nous appliquons des mesures techniques et organisationnelles éprouvées pour garantir
+          Nous appliquons des mesures techniques et organisationnelles pour protéger
           la confidentialité, l&apos;intégrité et la disponibilité de vos données.
         </p>
 

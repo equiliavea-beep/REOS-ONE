@@ -37,15 +37,6 @@ const organizationJsonLd = {
     "REOS ONE est la plateforme SaaS tout-en-un de gestion immobilière et construction : foncier, architecture BIM, chantier, finance, CRM, location et intelligence artificielle. Essai gratuit 72h.",
   url: SITE_URL,
   logo: `${SITE_URL}/images/logo-reosone.png`,
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "FR",
-    addressLocality: "Paris",
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/reos-one",
-    "https://twitter.com/reosone",
-  ],
 };
 
 const websiteJsonLd = {
@@ -199,14 +190,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${lyonDisplay.variable} ${suisseIntl.variable} ${robotoMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Google Tag Manager */}
+        {/* Google Analytics (gtag.js) */}
         <script
           async
-          src="https://www.googletagmanager.com/gtm.js?id=G-17Q2DNJ83G"
+          src="https://www.googletagmanager.com/gtag/js?id=G-17Q2DNJ83G"
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: "window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
+            __html:
+              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-17Q2DNJ83G');",
           }}
         />
         {/* Google AdSense : chargé uniquement sur les pages marketing (jamais

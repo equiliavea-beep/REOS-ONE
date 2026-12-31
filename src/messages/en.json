@@ -62,8 +62,8 @@
     "hero": {
       "title_line1": "REOS ONE",
       "title_line2": "All-in-one Real Estate Platform",
-      "description": "Manage acquisition, operation and monetization of your real estate assets with unmatched efficiency",
-      "badge": "Revolutionary Real Estate",
+      "description": "Manage acquisition, operation and monetization of your real estate assets from a single platform",
+      "badge": "All-in-one real estate platform",
       "cta_primary": "Get Started Free",
       "cta_secondary": "Watch Demo",
       "trust_1": "72h free trial",
@@ -118,7 +118,7 @@
       "badge": "About REOS ONE",
       "section_title_line1": "We believe in",
       "section_title_line2": "Real Estate Innovation",
-      "description": "REOS ONE transforms real estate management through a unified platform that integrates acquisition, finance, planning, construction, marketing and property management. Our mission is to accompany real estate promoters, investors and managers towards unprecedented operational efficiency.",
+      "description": "REOS ONE transforms real estate management through a unified platform that integrates acquisition, finance, planning, construction, marketing and property management. Our mission is to accompany real estate promoters, investors and managers towards centralized operational management.",
       "benefit_1": "Integrated 31-module suite",
       "benefit_2": "All-in-one Management",
       "benefit_3": "Real-time Visibility",
@@ -347,7 +347,7 @@
       "secondary": "Request a Demo"
     },
     "footer": {
-      "description": "REOS ONE - Revolutionary Real Estate",
+      "description": "REOS ONE - Real Estate & Construction Management Platform",
       "product": "Product",
       "changelog": "Changelog",
       "roadmap": "Roadmap",

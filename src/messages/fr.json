@@ -62,8 +62,8 @@
     "hero": {
       "title_line1": "REOS ONE",
       "title_line2": "La plateforme immobilière tout-en-un",
-      "description": "Gérez l'acquisition, la gestion et la monétisation de vos actifs immobiliers avec une efficacité inégalée",
-      "badge": "Immobilier Révolutionnaire",
+      "description": "Gérez l'acquisition, la gestion et la monétisation de vos actifs immobiliers depuis une seule plateforme",
+      "badge": "Plateforme immobilière tout-en-un",
       "cta_primary": "Démarrer gratuitement",
       "cta_secondary": "Voir une démo",
       "trust_1": "Essai gratuit 72 h",
@@ -118,7 +118,7 @@
       "badge": "À propos de REOS ONE",
       "section_title_line1": "Nous croyons en",
       "section_title_line2": "L'innovation immobilière",
-      "description": "REOS ONE transforme la gestion immobilière grâce à une plateforme unifiée qui intègre l'acquisition, la finance, la planification, la construction, la commercialisation et la gestion locative. Notre mission est d'accompagner les promoteurs, investisseurs et gestionnaires immobiliers vers une efficacité opérationnelle sans précédent.",
+      "description": "REOS ONE transforme la gestion immobilière grâce à une plateforme unifiée qui intègre l'acquisition, la finance, la planification, la construction, la commercialisation et la gestion locative. Notre mission est d'accompagner les promoteurs, investisseurs et gestionnaires immobiliers vers une gestion opérationnelle centralisée.",
       "benefit_1": "Suite intégrée de 31 modules",
       "benefit_2": "Gestion tout-en-un",
       "benefit_3": "Visibilité temps réel",
@@ -347,7 +347,7 @@
       "secondary": "Demander une démo"
     },
     "footer": {
-      "description": "REOS ONE - Immobilier Révolutionnaire",
+      "description": "REOS ONE - Plateforme de gestion immobilière et construction",
       "product": "Produit",
       "changelog": "Historique des versions",
       "roadmap": "Feuille de route",
