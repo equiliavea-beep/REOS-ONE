@@ -55,6 +55,7 @@ import {
 } from "@/config/module-workspace";
 import { getModuleImage } from "@/config/module-images";
 import { ModuleIntelligence } from "@/components/modules/ai/ModuleIntelligence";
+import { ModuleFeatureSuite } from "@/components/modules/ModuleFeatureSuite";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -871,6 +872,9 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
           </div>
         </CardContent>
       </Card>
+
+      {/* Suite fonctionnelle complète (parité concurrentielle) */}
+      <ModuleFeatureSuite moduleKey={config.key} />
 
       {/* Related modules */}
       {relatedModules.length > 0 && (

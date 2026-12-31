@@ -1,5 +1,7 @@
 "use client";
 
+import { ModuleFeatureSuite } from "@/components/modules/ModuleFeatureSuite";
+
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { ModuleCover } from "@/components/modules/ModuleCover";
@@ -599,6 +601,7 @@ export default function LandAcquisitionPage() {
           </div>
         )}
       </div>
+      <ModuleFeatureSuite moduleKey="land-acquisition" />
     </DashboardLayout>
   );
 }

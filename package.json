@@ -9,6 +9,7 @@
     "lint": "tsc --noEmit",
     "lint:eslint": "eslint",
     "typecheck": "tsc --noEmit",
+    "build:html": "node scripts/build-saas-html.mjs",
     "build:cloudflare": "next build && open-next build",
     "deploy:cloudflare": "wrangler deploy --config wrangler.jsonc"
   },

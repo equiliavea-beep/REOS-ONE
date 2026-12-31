@@ -1,5 +1,7 @@
 "use client";
 
+import { ModuleFeatureSuite } from "@/components/modules/ModuleFeatureSuite";
+
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import {
@@ -359,6 +361,7 @@ export default function FinanceCashflowPage() {
           </div>
         </div>
       </div>
+      <ModuleFeatureSuite moduleKey="finance-cashflow" />
     </DashboardLayout>
   );
 }

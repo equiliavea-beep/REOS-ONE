@@ -1,5 +1,7 @@
 "use client";
 
+import { ModuleFeatureSuite } from "@/components/modules/ModuleFeatureSuite";
+
 import { useState } from "react";
 import {
   BookOpen,
@@ -418,6 +420,7 @@ export default function FinanceAccountingPage() {
           </div>
         )}
       </div>
+      <ModuleFeatureSuite moduleKey="finance-accounting" />
     </DashboardLayout>
   );
 }

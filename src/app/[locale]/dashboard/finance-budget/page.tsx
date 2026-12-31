@@ -1,5 +1,7 @@
 "use client";
 
+import { ModuleFeatureSuite } from "@/components/modules/ModuleFeatureSuite";
+
 import { useTranslations, useLocale } from "next-intl";
 import { DollarSign, Activity, Calendar, BarChart3, TrendingUp, FileText, Shield, Building2, Users, FolderOpen, HardHat, MapPin, Package, Gavel, BookOpen, Layout, Percent, FileCheck, Target, Layers, ShoppingCart, Home, Wrench, CheckCircle2, Clock, Mail, Menu, ChevronDown, CalendarDays } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -203,6 +205,7 @@ export default function FinanceBudgetPage() {
           </CardContent>
         </Card>
       </div>
+      <ModuleFeatureSuite moduleKey="finance-budget" />
     </DashboardLayout>
   );
 }

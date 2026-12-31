@@ -1,5 +1,7 @@
 "use client";
 
+import { ModuleFeatureSuite } from "@/components/modules/ModuleFeatureSuite";
+
 import { useState } from "react";
 import { Shield, Plus, Search, Filter, AlertTriangle, FileText, CheckCircle, MapPin, Building } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -195,6 +197,7 @@ export default function LandZoningPage() {
           ))}
         </div>
       </div>
+      <ModuleFeatureSuite moduleKey="land-zoning" />
     </DashboardLayout>
   );
 }
