@@ -276,30 +276,6 @@
       "scalable": "Évolutif & Performant",
       "scalable_desc": "Architecture serverless, cache distribué, CDN global, auto-scaling. Temps de réponse <100ms P95."
     },
-    "testimonials": {
-      "1": {
-        "quote": "REOS ONE a transformé notre façon de gérer les programmes immobiliers. La visibilité temps réel sur l'avancement chantier et financier est inégalée.",
-        "author": "Marie Dubois",
-        "role": "Directrice de Programmes",
-        "company": "Promoteur National"
-      },
-      "2": {
-        "quote": "L'intégration Google Maps pour le foncier et la gestion multi-devises ont été des game-changers pour notre expansion européenne.",
-        "author": "Thomas Mueller",
-        "role": "Directeur Investissements",
-        "company": "Fonds Immobilier EU"
-      },
-      "3": {
-        "quote": "Enfin une plateforme qui parle le langage de l'immobilier. Les modules s'enchaînent logiquement du foncier à la gestion locative.",
-        "author": "Sophie Laurent",
-        "role": "Asset Manager Senior",
-        "company": "SCPI Résidentielle"
-      },
-      "badge": "Témoignages",
-      "section_title_line1": "Ce que nos clients disent",
-      "section_title_line2": "Rejoignez nos utilisateurs satisfaits",
-      "section_description": "Découvrez comment REOS ONE transforme la gestion immobilière pour des promoteurs et investisseurs à travers le monde."
-    },
     "pricing": {
       "badge": "Choisissez votre plan",
       "section_title_line1": "Des formules adaptées à",

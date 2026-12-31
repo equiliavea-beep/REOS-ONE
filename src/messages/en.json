@@ -276,30 +276,6 @@
       "scalable": "Scalable & Performant",
       "scalable_desc": "Serverless architecture, distributed cache, global CDN, auto-scaling. <100ms P95 response time."
     },
-    "testimonials": {
-      "1": {
-        "quote": "REOS ONE transformed how we manage real estate programs. Real-time visibility on site and financial progress is unmatched.",
-        "author": "Marie Dubois",
-        "role": "Program Director",
-        "company": "National Developer"
-      },
-      "2": {
-        "quote": "Google Maps integration for land and multi-currency management were game-changers for our European expansion.",
-        "author": "Thomas Mueller",
-        "role": "Investment Director",
-        "company": "EU Real Estate Fund"
-      },
-      "3": {
-        "quote": "Finally a platform that speaks the language of real estate. Modules flow logically from land to property management.",
-        "author": "Sophie Laurent",
-        "role": "Senior Asset Manager",
-        "company": "Residential REIT"
-      },
-      "badge": "Testimonials",
-      "section_title_line1": "What Our Clients Say",
-      "section_title_line2": "Join Our Satisfied Users",
-      "section_description": "Discover how REOS ONE transforms real estate management for developers and investors worldwide."
-    },
     "pricing": {
       "badge": "Choose Your Plan",
       "section_title_line1": "Plans tailored to",
