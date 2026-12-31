@@ -13,7 +13,7 @@ import {
   Layout, BookOpen, Receipt, Percent, FileCheck, Triangle, Box, Gavel,
   FileSignature, Activity, ShieldCheck, Package, Megaphone, Truck,
   UserCog, Plug, Sparkles, ChevronRight, Mail, Phone,
-  Lock, Eye, Star, Clock, Plus, Minus, ChevronDown,
+  Lock, Eye, Clock, Plus, Minus, ChevronDown,
   Download, Edit, Copy, RefreshCw, Settings, Bell, Heart,
   PieChart, LineChart, BarChart2, UserPlus, Key, Wifi, Cloud, Server, Database,
   Map, Bookmark, Tag
@@ -98,7 +98,6 @@ export default function LandingPage() {
   const featureCardsRef = useRef<HTMLDivElement[]>([]);
   const moduleCardsRef = useRef<HTMLDivElement[]>([]);
   const benefitCardsRef = useRef<HTMLDivElement[]>([]);
-  const testimonialCardsRef = useRef<HTMLDivElement[]>([]);
   const pricingCardsRef = useRef<HTMLDivElement[]>([]);
   const phoneMockupRef = useRef<HTMLDivElement>(null);
   const floatingOrbsRef = useRef<HTMLDivElement[]>([]);
@@ -291,21 +290,6 @@ export default function LandingPage() {
           yoyo: true,
         });
       }
-
-      // Testimonial cards
-      gsap.utils.toArray<HTMLElement>(".testimonial-card").forEach((card, i) => {
-        gsap.from(card, {
-          opacity: 0,
-          y: 50,
-          duration: 0.7,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 85%",
-          },
-          delay: i * 0.1,
-        });
-      });
 
       // Pricing cards
       gsap.utils.toArray<HTMLElement>(".pricing-card").forEach((card, i) => {
@@ -562,10 +546,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
             {[
-              { value: 500, suffix: "+", label: tLanding("stats.projects") },
-              { value: 50, suffix: "M€", label: tLanding("stats.volume") },
-              { value: 15, suffix: "+", label: tLanding("stats.modules") },
-              { value: 99.9, suffix: "%", label: tLanding("stats.uptime") },
+              { value: 31, suffix: "", label: tLanding("stats.modules") },
+              { value: 9, suffix: "", label: tLanding("stats.languages") },
+              { value: 72, suffix: "h", label: tLanding("stats.trial") },
+              { value: 0, suffix: "€", label: tLanding("stats.price") },
             ].map((stat, i) => (
               <div
                 key={i}
@@ -907,58 +891,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="relative py-20 lg:py-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="inline-block px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 text-sm font-medium mb-6">
-              {tLanding("testimonials.badge")}
-            </span>
-            <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-              {tLanding("testimonials.section_title_line1")}
-              <br />
-              <span className="text-brand-400">{tLanding("testimonials.section_title_line2")}</span>
-            </h2>
-            <p className="text-lg text-surface-400 leading-relaxed">
-              {tLanding("testimonials.section_description")}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { quote: tLanding("testimonials.1.quote"), author: tLanding("testimonials.1.author"), role: tLanding("testimonials.1.role"), company: tLanding("testimonials.1.company"), avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" },
-              { quote: tLanding("testimonials.2.quote"), author: tLanding("testimonials.2.author"), role: tLanding("testimonials.2.role"), company: tLanding("testimonials.2.company"), avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" },
-              { quote: tLanding("testimonials.3.quote"), author: tLanding("testimonials.3.author"), role: tLanding("testimonials.3.role"), company: tLanding("testimonials.3.company"), avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" },
-            ].map((testimonial, i) => (
-              <div
-                key={i}
-                ref={(el) => { if (el) testimonialCardsRef.current[i] = el; }}
-                className="testimonial-card p-6 lg:p-8 rounded-[16px] bg-surface-900/50 border border-surface-800/50 hover:border-brand-500/30 transition-all duration-300"
-              >
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, j) => (
-                    <Star key={j} className="h-5 w-5 fill-brand-400 text-brand-400" aria-hidden="true" />
-                  ))}
-                </div>
-                <p className="text-surface-300 mb-6 leading-relaxed italic">"{testimonial.quote}"</p>
-                <div className="flex items-center gap-4">
-                  <img
-                    src={testimonial.avatar}
-                    alt=""
-                    className="h-12 w-12 rounded-full bg-surface-800"
-                    loading="lazy"
-                  />
-                  <div>
-                    <p className="font-medium text-white">{testimonial.author}</p>
-                    <p className="text-sm text-surface-500">{testimonial.role}, {testimonial.company}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Pricing Teaser */}
       <section id="pricing" className="relative py-20 lg:py-32 bg-surface-900/30">
         <div className="absolute inset-0 bg-gradient-to-r from-brand-500/5 via-transparent to-brand-600/5" aria-hidden="true" />
@@ -1078,7 +1010,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="relative border-t border-surface-800/50 bg-surface-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-12 mb-16">
             <div className="lg:col-span-2">
               <Link href={`/${locale}`} className="flex items-center gap-2 mb-6" aria-label="REOS ONE Home">
                 <div className="h-10 w-10 rounded-[6px] bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center">
@@ -1090,16 +1022,7 @@ export default function LandingPage() {
                 {tLanding("footer.description")}
               </p>
               <div className="flex items-center gap-4">
-                <a href="#" className="h-10 w-10 rounded-[8px] bg-surface-800/50 border border-surface-700/50 flex items-center justify-center text-surface-400 hover:border-brand-500 hover:text-white transition-all duration-300" aria-label="Twitter">
-                  <span className="h-5 w-5" aria-hidden="true" />
-                </a>
-                <a href="#" className="h-10 w-10 rounded-[8px] bg-surface-800/50 border border-surface-700/50 flex items-center justify-center text-surface-400 hover:border-brand-500 hover:text-white transition-all duration-300" aria-label="LinkedIn">
-                  <span className="h-5 w-5" aria-hidden="true" />
-                </a>
-                <a href="#" className="h-10 w-10 rounded-[8px] bg-surface-800/50 border border-surface-700/50 flex items-center justify-center text-surface-400 hover:border-brand-500 hover:text-white transition-all duration-300" aria-label="GitHub">
-                  <span className="h-5 w-5" aria-hidden="true" />
-                </a>
-                <a href="#" className="h-10 w-10 rounded-[8px] bg-surface-800/50 border border-surface-700/50 flex items-center justify-center text-surface-400 hover:border-brand-500 hover:text-white transition-all duration-300" aria-label="Email">
+                <a href="mailto:contact@reosone.cloud" className="h-10 w-10 rounded-[8px] bg-surface-800/50 border border-surface-700/50 flex items-center justify-center text-surface-400 hover:border-brand-500 hover:text-white transition-all duration-300" aria-label="Email">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </a>
               </div>
@@ -1112,8 +1035,7 @@ export default function LandingPage() {
                 <li><Link href={`/${locale}#modules`} className="text-surface-400 hover:text-brand-400 transition-colors">{t("nav.modules")}</Link></li>
                 <li><Link href={`/${locale}#benefits`} className="text-surface-400 hover:text-brand-400 transition-colors">{t("nav.benefits")}</Link></li>
                 <li><Link href={`/${locale}#pricing`} className="text-surface-400 hover:text-brand-400 transition-colors">{t("nav.pricing")}</Link></li>
-                <li><Link href={`/${locale}/changelog`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.changelog")}</Link></li>
-                <li><Link href={`/${locale}/roadmap`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.roadmap")}</Link></li>
+                <li><Link href={`/${locale}/services`} className="text-surface-400 hover:text-brand-400 transition-colors">{t("nav.services")}</Link></li>
                 <li><Link href={`/${locale}/pricing`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.pricing")}</Link></li>
               </ul>
             </div>
@@ -1122,21 +1044,8 @@ export default function LandingPage() {
               <h4 className="font-medium text-white mb-4">{tLanding("footer.company")}</h4>
               <ul className="space-y-3">
                 <li><Link href={`/${locale}/about`} className="text-surface-400 hover:text-brand-400 transition-colors">{t("nav.about")}</Link></li>
-                <li><Link href={`/${locale}/blog`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.blog")}</Link></li>
-                <li><Link href={`/${locale}/careers`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.careers")}</Link></li>
-                <li><Link href={`/${locale}/press`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.press")}</Link></li>
                 <li><Link href={`/${locale}/contact`} className="text-surface-400 hover:text-brand-400 transition-colors">{t("nav.contact")}</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-medium text-white mb-4">{tLanding("footer.resources")}</h4>
-              <ul className="space-y-3">
-                <li><Link href={`/${locale}/docs`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.docs")}</Link></li>
-                <li><Link href={`/${locale}/api`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.api")}</Link></li>
-                <li><Link href={`/${locale}/help`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.help")}</Link></li>
-                <li><Link href={`/${locale}/community`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.community")}</Link></li>
-                <li><Link href={`/${locale}/status`} className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.status")}</Link></li>
+                <li><Link href={`/${locale}/auth/login`} className="text-surface-400 hover:text-brand-400 transition-colors">{t("nav.login")}</Link></li>
               </ul>
             </div>
 

@@ -66,17 +66,17 @@
       "badge": "Revolutionary Real Estate",
       "cta_primary": "Get Started Free",
       "cta_secondary": "Watch Demo",
-      "trust_1": "15,000+",
-      "trust_2": "Projects Managed",
-      "trust_3": "Countries Covered",
-      "trust_4": "Languages Supported",
+      "trust_1": "72h free trial",
+      "trust_2": "No credit card required",
+      "trust_3": "9 languages available",
+      "trust_4": "Local AI assistant (GDPR)",
       "scroll_down": "Scroll Down"
     },
     "features": {
       "badge": "Why Choose REOS ONE",
       "section_title_line1": "Modules covering",
       "section_title_line2": "Every aspect of your projects",
-      "section_description": "From land acquisition to financial management and construction, REOS ONE offers a complete suite of 9 integrated modules designed for every phase.",
+      "section_description": "From land acquisition to financial management and construction, REOS ONE offers a complete suite of 31 integrated modules designed for every phase.",
       "land": {
         "title": "Land & Parcels",
         "desc": "Complete land management: acquisition, parcels, cadastre, Google Maps mapping, feasibility studies."
@@ -119,7 +119,7 @@
       "section_title_line1": "We believe in",
       "section_title_line2": "Real Estate Innovation",
       "description": "REOS ONE transforms real estate management through a unified platform that integrates acquisition, finance, planning, construction, marketing and property management. Our mission is to accompany real estate promoters, investors and managers towards unprecedented operational efficiency.",
-      "benefit_1": "Integrated 9-module suite",
+      "benefit_1": "Integrated 31-module suite",
       "benefit_2": "All-in-one Management",
       "benefit_3": "Real-time Visibility",
       "benefit_4": "Global Scalability",
@@ -133,11 +133,11 @@
       }
     },
     "modules": {
-      "badge": "Our 9 Modules",
+      "badge": "Our 31 Modules",
       "section_title_line1": "Complete Modules for",
       "section_title_line2": "Every Project Phase",
-      "section_description": "9 specialized modules covering the entire real estate lifecycle, from land to AI automation.",
-      "modules_count": "30+ Modules",
+      "section_description": "31 specialized modules covering the entire real estate lifecycle, from land to AI automation.",
+      "modules_count": "31 Modules",
       "land": {
         "landAcquisition": {
           "name": "Land Acquisition",
@@ -348,7 +348,7 @@
         "features": [
           "Full suite + priority support + dedicated training"
         ],
-        "promo": "-50% for 3 months",
+        "promo": "",
         "cta": "Subscribe"
       },
       "enterprise": {
@@ -366,7 +366,7 @@
     "cta": {
       "section_title_line1": "Ready to Transform",
       "section_title_line2": "Your Real Estate",
-      "section_description": "Join over 15,000 professionals using REOS ONE to optimize their assets",
+      "section_description": "Create your workspace in minutes and explore all 31 modules with a 72-hour free trial, no credit card required.",
       "primary": "Get Started Free",
       "secondary": "Request a Demo"
     },
@@ -395,10 +395,10 @@
       "made_with": "Made with ❤️ by the REOS ONE team"
     },
     "stats": {
-      "projects": "Projects",
-      "volume": "Volume",
-      "modules": "Modules",
-      "uptime": "Uptime"
+      "modules": "Business modules",
+      "languages": "Languages",
+      "trial": "Free trial",
+      "price": "To get started"
     }
   },
   "auth": {
@@ -777,7 +777,7 @@
     },
     "promo": {
       "badge": "-50 %",
-      "oldPrice": "Old price",
+      "oldPrice": "List price",
       "promoPrice": "Promotional price",
       "economy": "Savings"
     },

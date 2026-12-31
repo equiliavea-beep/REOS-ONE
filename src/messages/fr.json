@@ -66,17 +66,17 @@
       "badge": "Immobilier Révolutionnaire",
       "cta_primary": "Démarrer gratuitement",
       "cta_secondary": "Voir une démo",
-      "trust_1": "15 000+",
-      "trust_2": "Projets gérés",
-      "trust_3": "Pays couverts",
-      "trust_4": "Langues supportées",
+      "trust_1": "Essai gratuit 72 h",
+      "trust_2": "Sans carte bancaire",
+      "trust_3": "9 langues disponibles",
+      "trust_4": "Assistant IA local (RGPD)",
       "scroll_down": "Flèche vers le bas"
     },
     "features": {
       "badge": "Pourquoi choisir REOS ONE",
       "section_title_line1": "Des modules qui couvrent",
       "section_title_line2": "Tous les aspects de votre",
-      "section_description": "De l'acquisition foncière à la gestion financière en passant par la construction, REOS ONE offre une suite complète de 9 modules intégrés conçus pour chaque étape de votre projet immobilier.",
+      "section_description": "De l'acquisition foncière à la gestion financière en passant par la construction, REOS ONE offre une suite complète de 31 modules intégrés conçus pour chaque étape de votre projet immobilier.",
       "land": {
         "title": "Foncier & Parcelles",
         "desc": "Gestion complète du foncier : acquisition, parcellaire, cadastre, cartographie Google Maps, études de faisabilité."
@@ -119,7 +119,7 @@
       "section_title_line1": "Nous croyons en",
       "section_title_line2": "L'innovation immobilière",
       "description": "REOS ONE transforme la gestion immobilière grâce à une plateforme unifiée qui intègre l'acquisition, la finance, la planification, la construction, la commercialisation et la gestion locative. Notre mission est d'accompagner les promoteurs, investisseurs et gestionnaires immobiliers vers une efficacité opérationnelle sans précédent.",
-      "benefit_1": "Suite intégrée de 9 modules",
+      "benefit_1": "Suite intégrée de 31 modules",
       "benefit_2": "Gestion tout-en-un",
       "benefit_3": "Visibilité temps réel",
       "benefit_4": "Évolutivité mondiale",
@@ -133,11 +133,11 @@
       }
     },
     "modules": {
-      "badge": "Nos 9 modules",
+      "badge": "Nos 31 modules",
       "section_title_line1": "Modules complets pour",
       "section_title_line2": "Chaque étape du projet",
-      "section_description": "9 modules spécialisés couvrant l'ensemble du cycle de vie immobilier, du foncier à l'IA automatisée.",
-      "modules_count": "30+ modules",
+      "section_description": "31 modules spécialisés couvrant l'ensemble du cycle de vie immobilier, du foncier à l'IA automatisée.",
+      "modules_count": "31 modules",
       "land": {
         "landAcquisition": {
           "name": "Acquisition Foncière",
@@ -348,7 +348,7 @@
         "features": [
           "Module complet + priorité support + formation dédiée"
         ],
-        "promo": "-50% pendant 3 mois",
+        "promo": "",
         "cta": "Souscrire"
       },
       "enterprise": {
@@ -366,7 +366,7 @@
     "cta": {
       "section_title_line1": "Prêt à transformer",
       "section_title_line2": "Votre immobilier",
-      "section_description": "Rejoignez plus de 15 000 professionnels qui utilisent REOS ONE pour optimiser leurs actifs",
+      "section_description": "Créez votre espace en quelques minutes et explorez les 31 modules avec un essai gratuit de 72 heures, sans carte bancaire.",
       "primary": "Commencer gratuitement",
       "secondary": "Demander une démo"
     },
@@ -395,10 +395,10 @@
       "made_with": "Réalisé avec ❤️ par l'équipe REOS ONE"
     },
     "stats": {
-      "projects": "Projets",
-      "volume": "Volume",
-      "modules": "Modules",
-      "uptime": "Disponibilité"
+      "modules": "Modules métier",
+      "languages": "Langues",
+      "trial": "Essai gratuit",
+      "price": "Pour démarrer"
     }
   },
   "auth": {
@@ -1317,7 +1317,7 @@
     },
     "promo": {
       "badge": "-50 %",
-      "oldPrice": "Ancien prix",
+      "oldPrice": "Prix public",
       "promoPrice": "Prix promotionnel",
       "economy": "Économie"
     },
