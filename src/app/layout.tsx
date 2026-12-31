@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { DM_Serif_Display, Inter, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 import { MODULES } from "@/config/modules";
+import AdSenseLoader from "@/components/analytics/AdSenseLoader";
 
 const lyonDisplay = DM_Serif_Display({
   variable: "--font-lyon-display",
@@ -207,12 +209,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: "window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
           }}
         />
-        {/* Google AdSense */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8634052650473065"
-          crossOrigin="anonymous"
-        />
+        {/* Google AdSense : chargé uniquement sur les pages marketing (jamais
+            sur les écrans de connexion, le tableau de bord ou les pages légales). */}
+        <Suspense fallback={null}>
+          <AdSenseLoader />
+        </Suspense>
         {/* Données structurées JSON-LD */}
         <script
           type="application/ld+json"

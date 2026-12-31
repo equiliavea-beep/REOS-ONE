@@ -76,7 +76,7 @@ export default function SubscribePage() {
         </div>
 
         {status === "error" && msg.includes("connecter") && (
-          <Link href={`/${locale}/auth/login?next=/${locale}/subscribe?plan=${planCode}&cycle=${cycle}`} className="inline-block mt-4 text-sm underline">Se connecter</Link>
+          <Link href={`/${locale}/auth/login?callbackUrl=${encodeURIComponent(`/${locale}/subscribe?plan=${planCode}&cycle=${cycle}`)}`} className="inline-block mt-4 text-sm underline">Se connecter</Link>
         )}
       </div>
     </div>

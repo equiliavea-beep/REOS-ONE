@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
+import { safeInternalPath } from "@/lib/safe-redirect";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -35,7 +36,10 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const callbackUrl = searchParams.get("callbackUrl") || `/${locale}/dashboard`;
+  const callbackUrl = safeInternalPath(
+    searchParams.get("callbackUrl") || searchParams.get("next"),
+    `/${locale}/dashboard`
+  );
 
   const supabase = createClient();
 

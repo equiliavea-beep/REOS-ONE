@@ -1146,7 +1146,7 @@ export default function LandingPage() {
                 <li><Link href="/legal/privacy" className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.privacy")}</Link></li>
                 <li><Link href="/legal/terms" className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.terms")}</Link></li>
                 <li><Link href="/legal/privacy#cookies" className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.cookies")}</Link></li>
-                <li><Link href="/legal/privacy#securite" className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.security")}</Link></li>
+                <li><Link href="/security" className="text-surface-400 hover:text-brand-400 transition-colors">{tLanding("footer.security")}</Link></li>
               </ul>
             </div>
           </div>

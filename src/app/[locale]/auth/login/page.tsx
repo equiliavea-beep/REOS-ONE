@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
+import { safeInternalPath } from "@/lib/safe-redirect";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -28,7 +29,10 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const callbackUrl = searchParams.get("callbackUrl") || `/${locale}/dashboard`;
+  const callbackUrl = safeInternalPath(
+    searchParams.get("callbackUrl") || searchParams.get("next"),
+    `/${locale}/dashboard`
+  );
 
   const supabase = createClient();
 
@@ -267,6 +271,13 @@ export default function LoginPage() {
 
         <p className="text-center text-sm text-obsidian/50 mt-6">
           {common("copyright", { year: new Date().getFullYear() })}
+        </p>
+        <p className="mt-2 text-center text-xs text-obsidian/50">
+          <Link href="/legal/terms" className="hover:underline">Conditions générales</Link>
+          {" · "}
+          <Link href="/legal/privacy" className="hover:underline">Confidentialité</Link>
+          {" · "}
+          <Link href="/security" className="hover:underline">Sécurité</Link>
         </p>
       </div>
     </div>

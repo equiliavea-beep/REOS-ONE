@@ -15,6 +15,9 @@ const PUBLIC_PATHS = [
   "/en/about",
   "/en/services",
   "/en/contact",
+  "/legal/terms",
+  "/legal/privacy",
+  "/security",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
