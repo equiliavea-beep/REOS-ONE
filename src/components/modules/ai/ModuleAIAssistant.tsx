@@ -183,10 +183,19 @@ export function ModuleAIAssistant({ moduleKey, moduleTitle, columns, rows }: Pro
     {
       id: "welcome",
       role: "ai",
-      time: nowTime(),
+      // Horodatage renseigné après le montage pour éviter tout écart d'hydratation SSR/client.
+      time: "",
       content: `Assistant IA « ${moduleTitle} » activé. J'analyse vos ${rows.length} enregistrements pour produire des insights, détecter les anomalies et recommander des actions.`,
     },
   ]);
+
+  useEffect(() => {
+    setMessages((m) =>
+      m.map((msg) =>
+        msg.id === "welcome" && !msg.time ? { ...msg, time: nowTime() } : msg
+      )
+    );
+  }, []);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
