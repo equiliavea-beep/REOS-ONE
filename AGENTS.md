@@ -1,6 +1,19 @@
 # REOS ONE - Agent Status Summary
 
-## ✅ COMPLETED
+## 🆕 2027-01-01 — Mode démo retiré, modules 31/31, Google rétabli
+
+- **Avertissement Google LEVÉ** : Safe Browsing `sb.ssr` = `1,false` sur `reosone.cloud` et `www` ; GSC → Sécurité « Aucun problème détecté » (plus de « Pages trompeuses »).
+- **Mode démo entièrement supprimé** : plus aucune ligne/fausse stat dans les configs (`rows/kpis/alerts` vidés), clés localStorage passées en **v2** (`reos-one:module:<key>:v2`, `reos-one:html:v2`) pour ignorer les anciennes données seed, bouton « Restaurer les données de démonstration » supprimé, plus de « Mode démo » dans Sidebar/Header (bloc « Invité » + connexion), faux bureaux/téléphones/SLA/emails VIP retirés de `/contact`.
+- **Formulaire contact réel** : `mailto:` pré-rempli (aucun envoi simulé) ; FAQ corrigée (31 modules, plus de « 9 modules / 150 endpoints / ISO » non prouvés).
+- **31 modules = wrappers `<ModuleWorkspace moduleKey>`** (les 6 pages custom land/finance et les 28 pages mock parallèles ont été remplacées ; sauvegarde des anciennes pages dans `%TEMP%\opencode\reos-backup-mockpages-20270101`). Les sous-routes `finance-budget/{new,export,reports,projects}` redirigent vers le module.
+- **Bug critique corrigé** : `is_enabled` optionnel jamais défini → tous les modules étaient masqués (sidebar + grille dashboard + modules associés). Normalisation `is_enabled = true` par défaut dans `src/config/modules.ts`.
+- **Vérifié** : 31/31 routes `/fr/dashboard/<key>` → 200, 31 cartes + 7 catégories sidebar, clic carte → module, images 31/31 + 41 chemins sans fichier manquant.
+- **3D/MAP** : flags étendus — MAP : land-parcels, land-acquisition, land-zoning, planning-master, planning-permits, planning-design, planning-bim, construction-site, sales-reservations, management-assets/leases/maintenance ; 3D : land-parcels, land-zoning, planning-master, planning-design, planning-bim, construction-site, management-assets. SaaS HTML (`public/saas.html`, généré par `scripts/build-saas-html.mjs`) synchronisé.
+- **IA** : `ModuleAIAssistant` (moteur local sur vraies lignes) + suggestions par `ai_features` du module ; score IA neutre (« — ») sans données ; `ModuleFeatureSuite` (7 onglets) KPIs/alertes/journal calculés depuis les enregistrements ; journal d'audit partagé via `src/lib/workspace-storage.ts` + événement `reos-journal-update` ; dashboard (`src/lib/use-dashboard-data.ts`) agrège stats/activité/échéances réelles.
+- **SEO** : `src/app/[locale]/dashboard/layout.tsx` en `noindex,nofollow` (pages applicatives privées) ; pages marketing seules indexables (sitemap 13 URLs). Le classement 1re page Google reste non garantissable (crawl, contenu, autorité, temps).
+- **Derniers commits prod** : `0455583` (suppression démo + SaaS HTML), `221631c` (correctif is_enabled + 3D/MAP/IA + contact). Build/lint verts, `npm run start` sur http://localhost:3000.
+
+## ✅ COMPLETED (historique)
 
 ### Vercel & Deployment
 - **Vercel fix**: TypeScript aligned to `~6.0.3` (resolved ERESOLVE error with eslint-config-next@16.5.3)
