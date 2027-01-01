@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // La page d'accueil française est consolidée sur le domaine racine :
+  // /fr (accueil) redirige en 308 vers / ; les sous-pages /fr/* restent en /fr.
+  async redirects() {
+    return [{ source: "/fr", destination: "/", permanent: true }];
+  },
   // La racine du domaine (https://reosone.cloud/) sert la page d'accueil
   // française SANS redirection visible vers /fr (rewrite interne).
   // Les routes localisées /fr, /en… restent accessibles et conservent leur SEO.
