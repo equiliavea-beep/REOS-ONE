@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { safeInternalPath } from "@/lib/safe-redirect";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,6 @@ import { createClient } from "@/lib/supabase/client";
 import { useOAuthProviders } from "@/hooks/use-oauth-providers";
 
 export default function LoginPage() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const locale = useLocale();
   const t = useTranslations("auth.login");
@@ -63,8 +62,9 @@ export default function LoginPage() {
 
       if (data.user) {
         setSuccess("Connexion réussie ! Redirection...");
-        router.push(callbackUrl);
-        router.refresh();
+        // Navigation complète : garantit que les cookies de session sont
+        // envoyés au middleware avant l'accès au dashboard.
+        window.location.assign(callbackUrl);
       }
     } catch (err) {
       setError(common("error"));

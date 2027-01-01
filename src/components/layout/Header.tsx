@@ -21,18 +21,13 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { locales as supportedLocales, localeNames, localeFlags } from "@/i18n";
 
-const locales = [
-  { code: "fr", name: "Français", flag: "🇫🇷" },
-  { code: "en", name: "English", flag: "🇬🇧" },
-  { code: "es", name: "Español", flag: "🇪🇸" },
-  { code: "ar", name: "العربية", flag: "🇸🇦" },
-  { code: "pt", name: "Português", flag: "🇵🇹" },
-  { code: "de", name: "Deutsch", flag: "🇩🇪" },
-  { code: "it", name: "Italiano", flag: "🇮🇹" },
-  { code: "nl", name: "Nederlands", flag: "🇳🇱" },
-  { code: "zh", name: "中文", flag: "🇨🇳" },
-] as const;
+const locales = supportedLocales.map((code) => ({
+  code,
+  name: localeNames[code],
+  flag: localeFlags[code],
+}));
 
 export function Header() {
   const { user, profile, organization, project, signOut } = useAuth();
@@ -148,9 +143,18 @@ export function Header() {
                     key={locale.code}
                     onClick={() => {
                       setShowLanguageMenu(false);
-                      if (locale.code !== (pathname?.match(/^\/([a-z]{2})/) || [])[1]) {
-                        router.replace(pathname.replace(/^\/([a-z]{2})/, `/${locale.code}`));
-                      }
+                      const path = pathname || "/";
+                      const current = supportedLocales.find((code) =>
+                        path.startsWith(`/${code}/`) || path === `/${code}`
+                      );
+                      if (locale.code === current) return;
+                      const rest = current
+                        ? path.slice(current.length + 1) || "/"
+                        : path.startsWith("/")
+                          ? path
+                          : `/${path}`;
+                      // Navigation complète pour recharger les traductions et la direction (arabe).
+                      window.location.assign(`/${locale.code}${rest.startsWith("/") ? rest : `/${rest}`}`);
                     }}
                     className={cn(
                       "w-full flex items-center gap-2 px-3 py-2 text-sm text-left transition-colors",

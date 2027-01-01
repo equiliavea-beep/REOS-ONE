@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { safeInternalPath } from "@/lib/safe-redirect";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,6 @@ import { createClient } from "@/lib/supabase/client";
 import { useOAuthProviders } from "@/hooks/use-oauth-providers";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const locale = useLocale();
   const t = useTranslations("auth.register");
@@ -106,11 +105,17 @@ export default function RegisterPage() {
       }
 
       if (data.user) {
-        setSuccess(t("success"));
-        setTimeout(() => {
-          router.push(callbackUrl);
-          router.refresh();
-        }, 2000);
+        // Inscription avec confirmation automatique : session déjà active,
+        // accès direct au SaaS (navigation complète avec cookies de session).
+        if (data.session) {
+          setSuccess("Compte créé ! Redirection vers votre espace...");
+          window.location.assign(callbackUrl);
+        } else {
+          setSuccess(t("success"));
+          setTimeout(() => {
+            window.location.assign(`/${locale}/auth/verify-email`);
+          }, 2000);
+        }
       }
     } catch (err) {
       setError(common("error"));

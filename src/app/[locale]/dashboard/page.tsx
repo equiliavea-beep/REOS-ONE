@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
@@ -91,6 +91,11 @@ export default function DashboardPage() {
   const [moduleQuery, setModuleQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const { stats, activity, deadlines } = useDashboardData();
+
+  // Création idempotente du profil / de l'organisation au premier accès au SaaS
+  useEffect(() => {
+    void fetch("/api/org/bootstrap", { method: "POST" }).catch(() => {});
+  }, []);
 
   const statCards = [
     { label: "Enregistrements", value: String(stats.records), hint: "Tous modules confondus", icon: Database, color: "text-blue-600", bg: "bg-blue-100" },
