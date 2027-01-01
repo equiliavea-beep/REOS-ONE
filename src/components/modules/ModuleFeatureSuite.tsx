@@ -22,9 +22,19 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { getModuleCapability, type ModuleCapability } from "@/config/module-capabilities";
+import { appendSuiteJournal, readSuiteJournal, suiteBaseKey } from "@/lib/workspace-storage";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+
+export interface SuiteColumnLike {
+  key: string;
+  label: string;
+  type?: string;
+  options?: string[];
+}
+
+type SuiteCell = string | number;
 
 type SuiteTab = "features" | "workflow" | "pilotage" | "automations" | "documents" | "connectors" | "journal";
 
@@ -51,14 +61,45 @@ function writeJson(key: string, value: unknown) {
   }
 }
 
-export function ModuleFeatureSuite({ moduleKey }: { moduleKey: string }) {
-  const capability = getModuleCapability(moduleKey);
-  if (!capability) return null;
-  return <ModuleFeatureSuiteInner capability={capability} />;
+interface SuiteProps {
+  moduleKey: string;
+  columns?: SuiteColumnLike[];
+  rows?: SuiteCell[][];
 }
 
-function ModuleFeatureSuiteInner({ capability }: { capability: ModuleCapability }) {
-  const baseKey = `reos-one:suite:${capability.key}:v1`;
+export function ModuleFeatureSuite({ moduleKey, columns, rows }: SuiteProps) {
+  const capability = getModuleCapability(moduleKey);
+  if (!capability) return null;
+  return (
+    <ModuleFeatureSuiteInner
+      capability={capability}
+      columns={columns ?? []}
+      rows={rows ?? []}
+    />
+  );
+}
+
+const RISK_PATTERN = /(retard|impay|refus|critique|anomal|erreur|bloqu|annul|suspend|non conforme|dépass|expir|échue|échu|alerte|incident|défaut)/i;
+const CRITICAL_PATTERN = /(critique|impay|refus|bloqu|annul|suspend|non conforme|expir)/i;
+
+function formatSuiteNumber(value: number, label: string): string {
+  const formatted = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(value);
+  if (label.includes("€")) return `${formatted} €`;
+  if (label.includes("%")) return `${formatted} %`;
+  if (label.includes("m²")) return `${formatted} m²`;
+  return formatted;
+}
+
+function ModuleFeatureSuiteInner({
+  capability,
+  columns,
+  rows,
+}: {
+  capability: ModuleCapability;
+  columns: SuiteColumnLike[];
+  rows: SuiteCell[][];
+}) {
+  const baseKey = suiteBaseKey(capability.key);
   const [tab, setTab] = useState<SuiteTab>("features");
   const [ready, setReady] = useState(false);
   const [featureQuery, setFeatureQuery] = useState("");
@@ -72,19 +113,30 @@ function ModuleFeatureSuiteInner({ capability }: { capability: ModuleCapability 
     setDoneSteps(readJson<number[]>(`${baseKey}:steps`, []));
     setEnabledAutos(readJson<number[]>(`${baseKey}:autos`, []));
     setConnected(readJson<number[]>(`${baseKey}:connectors`, []));
-    setJournal(readJson<JournalEntry[]>(`${baseKey}:journal`, []));
+    setJournal(readSuiteJournal(capability.key));
     setFeatureQuery("");
     setTab("features");
     setReady(true);
-  }, [baseKey]);
+  }, [baseKey, capability.key]);
 
   useEffect(() => {
     if (!ready) return;
     writeJson(`${baseKey}:steps`, doneSteps);
     writeJson(`${baseKey}:autos`, enabledAutos);
     writeJson(`${baseKey}:connectors`, connected);
-    writeJson(`${baseKey}:journal`, journal);
-  }, [ready, baseKey, doneSteps, enabledAutos, connected, journal]);
+  }, [ready, baseKey, doneSteps, enabledAutos, connected]);
+
+  // Synchronise le journal avec les actions CRUD du workspace (même onglet).
+  useEffect(() => {
+    const onJournalUpdate = (event: Event) => {
+      const detail = (event as CustomEvent<{ moduleKey?: string }>).detail;
+      if (!detail?.moduleKey || detail.moduleKey === capability.key) {
+        setJournal(readSuiteJournal(capability.key));
+      }
+    };
+    window.addEventListener("reos-journal-update", onJournalUpdate);
+    return () => window.removeEventListener("reos-journal-update", onJournalUpdate);
+  }, [capability.key]);
 
   useEffect(() => {
     if (!notice) return;
@@ -93,7 +145,8 @@ function ModuleFeatureSuiteInner({ capability }: { capability: ModuleCapability 
   }, [notice]);
 
   const log = (action: string) => {
-    setJournal((prev) => [{ at: new Date().toISOString(), action }, ...prev].slice(0, 60));
+    appendSuiteJournal(capability.key, action);
+    setJournal(readSuiteJournal(capability.key));
   };
 
   const allFeatures = useMemo(
@@ -111,6 +164,94 @@ function ModuleFeatureSuiteInner({ capability }: { capability: ModuleCapability 
       }))
       .filter((group) => group.items.length > 0);
   }, [capability.features, featureQuery]);
+
+  // Indicateurs calculés UNIQUEMENT à partir des enregistrements réels du module.
+  const liveKpis = useMemo(() => {
+    const kpis: Array<{ label: string; value: string; delta: string; trend: "up" | "down" | "flat" }> = [
+      {
+        label: "Enregistrements",
+        value: String(rows.length),
+        delta: rows.length ? "Données du module" : "Aucune donnée",
+        trend: "flat",
+      },
+    ];
+
+    const numericColumns = columns
+      .map((column, index) => ({ column, index }))
+      .filter(({ column }) => column.type === "number")
+      .slice(0, 2);
+
+    numericColumns.forEach(({ column, index }) => {
+      const values = rows
+        .map((row) => Number(row[index]))
+        .filter((value) => !Number.isNaN(value));
+      if (!values.length) {
+        kpis.push({ label: column.label, value: "—", delta: "Aucune valeur", trend: "flat" });
+        return;
+      }
+      const isRate = column.label.includes("%") || /avancement/i.test(column.label);
+      const aggregate = isRate
+        ? values.reduce((sum, value) => sum + value, 0) / values.length
+        : values.reduce((sum, value) => sum + value, 0);
+      kpis.push({
+        label: isRate ? `${column.label} (moy.)` : `${column.label} (total)`,
+        value: formatSuiteNumber(aggregate, column.label),
+        delta: `${values.length} valeur(s)`,
+        trend: "flat",
+      });
+    });
+
+    const statusIndex = columns.findIndex(
+      (column) => column.type === "select" || /statut|état|priorit/i.test(column.label)
+    );
+    if (statusIndex >= 0 && rows.length > 0) {
+      const counts = new Map<string, number>();
+      rows.forEach((row) => {
+        const value = String(row[statusIndex] ?? "").trim();
+        if (value) counts.set(value, (counts.get(value) || 0) + 1);
+      });
+      const topEntry = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+      if (topEntry) {
+        kpis.push({
+          label: "Statut principal",
+          value: `${topEntry[1]} · ${topEntry[0]}`,
+          delta: `${counts.size} statut(s)`,
+          trend: "flat",
+        });
+      }
+    } else {
+      kpis.push({ label: "Statut principal", value: "—", delta: "Aucun statut", trend: "flat" });
+    }
+
+    return kpis.slice(0, 4);
+  }, [rows, columns]);
+
+  // Alertes dérivées des données réelles (cellules à risque).
+  const liveAlerts = useMemo(() => {
+    const alerts: Array<{ level: "info" | "warning" | "critical"; text: string }> = [];
+    const seen = new Set<string>();
+    rows.forEach((row) => {
+      const reference = String(row[0] ?? "").trim();
+      row.forEach((cell, index) => {
+        const text = String(cell ?? "").trim();
+        if (!text || !RISK_PATTERN.test(text)) return;
+        const columnLabel = columns[index]?.label ?? `Champ ${index + 1}`;
+        const key = `${reference}|${columnLabel}|${text}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        alerts.push({
+          level: CRITICAL_PATTERN.test(text) ? "critical" : "warning",
+          text: `${reference ? `« ${reference} » — ` : ""}${columnLabel} : ${text}`,
+        });
+      });
+    });
+    if (alerts.length === 0) {
+      return rows.length === 0
+        ? [{ level: "info" as const, text: "Aucune donnée pour le moment. Créez un enregistrement pour générer des indicateurs et des alertes." }]
+        : [{ level: "info" as const, text: "Aucune alerte détectée sur les données actuelles." }];
+    }
+    return alerts.slice(0, 8);
+  }, [rows, columns]);
 
   const toggleStep = (index: number) => {
     setDoneSteps((prev) => {
@@ -167,7 +308,7 @@ function ModuleFeatureSuiteInner({ capability }: { capability: ModuleCapability 
   const tabs: Array<{ key: SuiteTab; label: string; icon: React.ComponentType<{ className?: string }>; count?: number }> = [
     { key: "features", label: "Fonctionnalités", icon: Sparkles, count: allFeatures.length },
     { key: "workflow", label: "Workflow", icon: Workflow, count: capability.workflow.length },
-    { key: "pilotage", label: "Pilotage & alertes", icon: Bell, count: capability.alerts.length },
+    { key: "pilotage", label: "Pilotage & alertes", icon: Bell, count: liveAlerts.length },
     { key: "automations", label: "Automatisations", icon: Zap, count: capability.automations.length },
     { key: "documents", label: "Documents", icon: FileText, count: capability.documents.length },
     { key: "connectors", label: "Connecteurs", icon: Plug, count: capability.connectors.length },
@@ -336,26 +477,17 @@ function ModuleFeatureSuiteInner({ capability }: { capability: ModuleCapability 
           {tab === "pilotage" && (
             <div className="space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                {capability.kpis.map((kpi) => (
+                {liveKpis.map((kpi) => (
                   <div key={kpi.label} className="rounded-xl border border-slate-200 bg-white p-4">
                     <p className="text-xs font-medium uppercase tracking-wider text-slate-500">{kpi.label}</p>
-                    <p className="mt-1 text-2xl font-bold text-slate-900">{kpi.value}</p>
-                    <p
-                      className={cn(
-                        "mt-1 text-xs font-medium",
-                        kpi.trend === "up" && "text-emerald-600",
-                        kpi.trend === "down" && "text-red-600",
-                        kpi.trend === "flat" && "text-slate-500"
-                      )}
-                    >
-                      {kpi.delta}
-                    </p>
+                    <p className="mt-1 break-words text-2xl font-bold text-slate-900">{kpi.value}</p>
+                    <p className="mt-1 text-xs font-medium text-slate-500">{kpi.delta}</p>
                   </div>
                 ))}
               </div>
               <div className="space-y-2">
                 <h3 className="text-sm font-semibold text-[#002934]">Alertes et points de vigilance</h3>
-                {capability.alerts.map((alert) => {
+                {liveAlerts.map((alert) => {
                   const Icon = alert.level === "critical" ? AlertTriangle : alert.level === "warning" ? Bell : Info;
                   return (
                     <div

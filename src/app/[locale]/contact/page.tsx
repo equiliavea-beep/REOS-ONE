@@ -250,7 +250,7 @@ export default function ContactPage() {
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="Jean Dupont"
+                        placeholder="Votre nom et prénom"
                         className="w-full bg-surface-950/80 border border-surface-700 rounded-lg pl-10 pr-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors text-sm"
                       />
                     </div>

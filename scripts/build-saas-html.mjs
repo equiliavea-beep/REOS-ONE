@@ -57,9 +57,11 @@ const moduleOrder = Object.keys(caps);
 const modules = moduleOrder.map((key) => {
   const cap = caps[key];
   const ws = workspace[key];
-  const records = ws
-    ? { columns: ws.columns.map((c) => c.label), rows: ws.rows }
-    : cap.records || { columns: ["Référence", "Statut"], rows: [] };
+  // Aucune donnée de démonstration embarquée : le registre démarre vide,
+  // l'utilisateur crée ses enregistrements (persistés en localStorage).
+  const columns = ws
+    ? ws.columns.map((c) => c.label)
+    : cap.records?.columns || ["Référence", "Libellé", "Statut"];
   return {
     key,
     title: cap.title,
@@ -69,13 +71,11 @@ const modules = moduleOrder.map((key) => {
     competitors: cap.competitors,
     features: cap.features,
     workflow: cap.workflow,
-    kpis: cap.kpis,
-    alerts: cap.alerts,
     automations: cap.automations,
     documents: cap.documents,
     connectors: cap.connectors,
-    columns: records.columns,
-    rows: records.rows,
+    columns,
+    rows: [],
     has3d: HAS_3D.has(key),
     hasMap: HAS_MAP.has(key),
   };
@@ -242,7 +242,7 @@ const DATA = ${dataJson};
 const CATS = DATA.categories;
 const CAT_ICONS = {land:"🗺️",finance:"€",planning:"📐",construction:"🏗️",sales:"📈",management:"🏢",analytics:"📊"};
 const state = { module: null, tab: "overview", navQuery: "", modal: null };
-const KEY = "reos-one:html:v1";
+const KEY = "reos-one:html:v2";
 function loadAll(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch { return {}; } }
 function saveAll(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} }
 function modStore(key){ const all = loadAll(); if(!all[key]) all[key] = {}; return all[key]; }
@@ -257,6 +257,64 @@ function getSteps(m){ return modStore(m.key).steps || []; }
 function getAutos(m){ return modStore(m.key).autos || []; }
 function getConnectors(m){ return modStore(m.key).connectors || []; }
 function getJournal(m){ return modStore(m.key).journal || []; }
+function isNumericCol(label){ return /\\(€\\)|€|%|m²|montant|surface|budget|solde|base ht|tva|valeur|coût|prix|quantité|score|loyer|encours/i.test(String(label)); }
+function isRateCol(label){ return /%|avancement/i.test(String(label)); }
+function colNumber(v){ if(typeof v === "number") return v; const n = Number(String(v).replace(/\\s/g,"").replace(",", ".").replace(/[^0-9.\\-]/g,"")); return isNaN(n) ? null : n; }
+function computeKpis(m){
+  const rows = getRows(m);
+  const kpis = [{label:"Enregistrements", value:String(rows.length), delta: rows.length ? "Données du module" : "Aucune donnée", trend:"flat"}];
+  let added = 0;
+  m.columns.forEach(function(c, i){
+    if(added >= 2 || !isNumericCol(c)) return;
+    const vals = rows.map(function(r){ return colNumber(r[i]); }).filter(function(n){ return n !== null; });
+    const rate = isRateCol(c);
+    let value = "—", delta = "Aucune valeur";
+    if(vals.length){
+      const agg = rate ? vals.reduce(function(a,b){ return a+b; },0)/vals.length : vals.reduce(function(a,b){ return a+b; },0);
+      const suffix = String(c).includes("€") ? " €" : String(c).includes("%") ? " %" : String(c).includes("m²") ? " m²" : "";
+      value = fmtNum(agg) + suffix;
+      delta = vals.length + " valeur(s)";
+    }
+    kpis.push({label: rate ? c + " (moy.)" : c + " (total)", value: value, delta: delta, trend:"flat"});
+    added++;
+  });
+  const si = m.columns.findIndex(function(c){ return /statut|priorit|niveau|état/i.test(c); });
+  if(si >= 0 && rows.length){
+    const counts = {};
+    rows.forEach(function(r){ const v = String(r[si] == null ? "" : r[si]).trim(); if(v) counts[v] = (counts[v]||0)+1; });
+    let top = null;
+    Object.keys(counts).forEach(function(k){ if(!top || counts[k] > top.count) top = {label:k, count:counts[k]}; });
+    if(top) kpis.push({label:"Statut principal", value: top.count + " · " + top.label, delta: Object.keys(counts).length + " statut(s)", trend:"flat"});
+  } else {
+    kpis.push({label:"Statut principal", value:"—", delta:"Aucun statut", trend:"flat"});
+  }
+  return kpis.slice(0,4);
+}
+const RISK_RE = /(retard|impay|refus|critique|anomal|erreur|bloqu|annul|suspend|non conforme|dépass|expir|échue|échu|alerte|incident|défaut)/i;
+const CRIT_RE = /(critique|impay|refus|bloqu|annul|suspend|non conforme|expir)/i;
+function computeAlerts(m){
+  const rows = getRows(m);
+  const out = [];
+  const seen = {};
+  rows.forEach(function(r){
+    const ref = String(r[0] == null ? "" : r[0]).trim();
+    r.forEach(function(cell, i){
+      const text = String(cell == null ? "" : cell).trim();
+      if(!text || !RISK_RE.test(text)) return;
+      const col = m.columns[i] || ("Champ " + (i+1));
+      const key = ref + "|" + col + "|" + text;
+      if(seen[key]) return;
+      seen[key] = 1;
+      out.push({level: CRIT_RE.test(text) ? "critical" : "warning", text: (ref ? "« " + ref + " » — " : "") + col + " : " + text});
+    });
+  });
+  if(!out.length) return rows.length
+    ? [{level:"info", text:"Aucune alerte détectée sur les données actuelles."}]
+    : [{level:"info", text:"Aucune donnée pour le moment. Créez un enregistrement pour générer indicateurs et alertes."}];
+  return out.slice(0,8);
+}
+function kpiCardsHtml(kpis){ return '<div class="cards">' + kpis.map(function(k){ return '<div class="card"><h3>' + esc(k.label) + '</h3><div class="kpi">' + esc(k.value) + '</div><div class="delta ' + k.trend + '">' + esc(k.delta) + '</div></div>'; }).join("") + '</div>'; }
+function alertsHtml(alerts){ return alerts.map(function(a){ return '<div class="alert ' + a.level + '">' + (a.level === "critical" ? "⛔" : a.level === "warning" ? "⚠️" : "ℹ️") + " " + esc(a.text) + '</div>'; }).join(""); }
 function findModule(key){ return DATA.modules.find(function(m){ return m.key === key; }); }
 function toneFor(val){ const s = String(val).toLowerCase(); if(/(retard|refus|critique|erreur|impay|anomalie|alert|non conforme|bloqu|annul|dépass|suspend)/.test(s)) return "red"; if(/(pay|valid|termin|conforme|accord|livr|sold|sign|actif|ok|résolu|clôtur|connue)/.test(s)) return "green"; if(/(cours|instruction|analys|brouillon|prépar|planifi|envoy|option|réserv|essai|invit|négoci|due diligence|prospect|à )/.test(s)) return "amber"; return "sky"; }
 function navRender(){
@@ -282,7 +340,6 @@ function renderHome(){
   const totalDocs = DATA.modules.reduce(function(s,m){ return s + m.documents.length; },0);
   const c = document.getElementById("content");
   let html = '<section class="hero"><div><h1>REOS ONE — SaaS immobilier &amp; construction</h1><p>31 modules complets couvrant le cycle de vie immobilier : foncier, finance, planification, BIM, chantier, commercial, gestion locative, GED, analytics et administration. Chaque module inclut registre métier, workflow, automatisations, documents, connecteurs, IA et outils 3D/carte.</p><div class="chips"><span class="chip">31 modules</span><span class="chip">' + totalFeatures + ' fonctionnalités</span><span class="chip">' + totalAutos + ' automatisations</span><span class="chip">' + totalDocs + ' modèles de documents</span></div></div></section>';
-  html += '<div class="cards">' + DATA.modules.slice(0,4).map(function(m){ const st = modStore(m.key); return ''; }).join("") + '</div>';
   Object.keys(CATS).forEach(function(cat){
     const mods = DATA.modules.filter(function(m){ return m.category === cat; });
     if(!mods.length) return;
@@ -320,8 +377,8 @@ function renderTab(m){
   const rows = getRows(m);
   const st = modStore(m.key);
   if(state.tab === "overview"){
-    let html = '<div class="cards">' + m.kpis.map(function(k){ return '<div class="card"><h3>' + esc(k.label) + '</h3><div class="kpi">' + esc(k.value) + '</div><div class="delta ' + k.trend + '">' + esc(k.delta) + '</div></div>'; }).join("") + '</div>';
-    html += '<div style="margin-top:18px"><h2>Alertes &amp; points de vigilance</h2>' + m.alerts.map(function(a){ return '<div class="alert ' + a.level + '">' + (a.level === "critical" ? "⛔" : a.level === "warning" ? "⚠️" : "ℹ️") + ' ' + esc(a.text) + '</div>'; }).join("") + '</div>';
+    let html = kpiCardsHtml(computeKpis(m));
+    html += '<div style="margin-top:18px"><h2>Alertes &amp; points de vigilance</h2>' + alertsHtml(computeAlerts(m)) + '</div>';
     html += '<div class="feat-grid" style="margin-top:8px"><div class="feat-group"><h3>Parité fonctionnelle (références marché)</h3><ul>' + m.competitors.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div><div class="feat-group"><h3>Données du module</h3><ul><li>' + rows.length + ' enregistrements dans le registre</li><li>' + m.workflow.length + ' étapes de workflow</li><li>' + m.automations.length + ' automatisations disponibles</li><li>' + m.connectors.length + ' connecteurs d\\'intégration</li><li>' + m.documents.length + ' modèles de documents</li></ul></div></div>';
     p.innerHTML = html;
   } else if(state.tab === "registry"){
@@ -330,7 +387,7 @@ function renderTab(m){
     const statusIdx = cols.findIndex(function(c){ return /statut|priorit|niveau|état/i.test(c); });
     const statuses = statusIdx >= 0 ? Array.from(new Set(rows.map(function(r){ return r[statusIdx]; }))) : [];
     const filtered = rows.filter(function(r){ if(sf !== "all" && statusIdx >= 0 && String(r[statusIdx]) !== sf) return false; if(!q) return true; return r.some(function(v){ return String(v).toLowerCase().includes(q.toLowerCase()); }); });
-    let html = '<div class="toolbar"><div class="toolbar-left"><input class="input" id="regSearch" placeholder="Rechercher…" value="' + esc(q) + '">' + (statusIdx >= 0 ? '<select class="select" id="regStatus"><option value="all">Tous les statuts</option>' + statuses.map(function(s){ return '<option ' + (sf === String(s) ? "selected" : "") + ' value="' + esc(s) + '">' + esc(s) + '</option>'; }).join("") + '</select>' : '') + '</div><div class="toolbar-left"><button class="btn" id="btnCsv">Exporter CSV</button><button class="btn" id="btnResetMod">Réinitialiser</button><button class="btn primary" id="btnAdd">+ Nouveau</button></div></div>';
+    let html = '<div class="toolbar"><div class="toolbar-left"><input class="input" id="regSearch" placeholder="Rechercher…" value="' + esc(q) + '">' + (statusIdx >= 0 ? '<select class="select" id="regStatus"><option value="all">Tous les statuts</option>' + statuses.map(function(s){ return '<option ' + (sf === String(s) ? "selected" : "") + ' value="' + esc(s) + '">' + esc(s) + '</option>'; }).join("") + '</select>' : '') + '</div><div class="toolbar-left"><button class="btn" id="btnCsv">Exporter CSV</button><button class="btn" id="btnResetMod">Vider le registre</button><button class="btn primary" id="btnAdd">+ Nouveau</button></div></div>';
     html += '<div class="table-wrap"><table><thead><tr>' + cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join("") + '<th style="text-align:right">Actions</th></tr></thead><tbody>';
     if(!filtered.length) html += '<tr><td colspan="' + (cols.length + 1) + '"><div class="empty">Aucun enregistrement trouvé.</div></td></tr>';
     filtered.forEach(function(r){
@@ -345,7 +402,7 @@ function renderTab(m){
     if(statusEl){ statusEl.onchange = function(){ updateMod(m.key, {statusFilter: statusEl.value}); renderTab(m); }; }
     document.getElementById("btnAdd").onclick = function(){ openRowModal(m, null); };
     document.getElementById("btnCsv").onclick = function(){ exportCsv(m, filtered); };
-    document.getElementById("btnResetMod").onclick = function(){ if(confirm("Réinitialiser les données de ce module ?")){ updateMod(m.key, {rows: m.rows.map(function(r){ return r.slice(); }), journal: []}); toast("Données réinitialisées"); renderModule(m); } };
+    document.getElementById("btnResetMod").onclick = function(){ if(confirm("Vider tous les enregistrements de ce module ? Cette action est irréversible.")){ updateMod(m.key, {rows: [], journal: []}); toast("Registre vidé"); renderModule(m); } };
     p.querySelectorAll("[data-edit]").forEach(function(b){ b.onclick = function(){ openRowModal(m, Number(b.getAttribute("data-edit"))); }; });
     p.querySelectorAll("[data-del]").forEach(function(b){ b.onclick = function(){ const i = Number(b.getAttribute("data-del")); if(confirm("Supprimer cet enregistrement ?")){ const next = rows.slice(); const removed = next.splice(i,1)[0]; setRows(m, next); log(m.key, "Suppression : " + (removed ? removed[0] : "")); toast("Enregistrement supprimé"); renderModule(m); } }; });
   } else if(state.tab === "features"){
@@ -365,10 +422,11 @@ function renderTab(m){
     p.innerHTML = html;
     p.querySelectorAll("[data-step]").forEach(function(b){ b.onclick = function(){ const i = Number(b.getAttribute("data-step")); const next = done.indexOf(i) >= 0 ? done.filter(function(x){ return x !== i; }) : done.concat([i]); updateMod(m.key, {steps: next}); log(m.key, (next.indexOf(i) >= 0 ? "Étape validée : " : "Étape rouverte : ") + m.workflow[i].step); renderTab(m); }; });
   } else if(state.tab === "pilotage"){
-    let html = '<div class="cards">' + m.kpis.map(function(k){ return '<div class="card"><h3>' + esc(k.label) + '</h3><div class="kpi">' + esc(k.value) + '</div><div class="delta ' + k.trend + '">' + esc(k.delta) + '</div></div>'; }).join("") + '</div><h2 style="margin-top:18px">Alertes</h2>' + m.alerts.map(function(a){ return '<div class="alert ' + a.level + '">' + (a.level === "critical" ? "⛔" : a.level === "warning" ? "⚠️" : "ℹ️") + ' ' + esc(a.text) + '</div>'; }).join("");
+    let html = kpiCardsHtml(computeKpis(m));
+    html += '<h2 style="margin-top:18px">Alertes</h2>' + alertsHtml(computeAlerts(m));
     html += '<h2 style="margin-top:18px">Répartition par statut</h2>';
     const statusIdx = m.columns.findIndex(function(c){ return /statut|priorit|niveau|état/i.test(c); });
-    if(statusIdx >= 0){ const counts = {}; rows.forEach(function(r){ counts[r[statusIdx]] = (counts[r[statusIdx]] || 0) + 1; }); const max = Math.max.apply(null, Object.values(counts).concat([1])); html += Object.keys(counts).map(function(k){ return '<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>' + esc(k) + '</span><b>' + counts[k] + '</b></div><div style="height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden"><div style="height:100%;width:' + Math.round(counts[k]/max*100) + '%;background:#0e9aa7"></div></div></div>'; }).join(""); } else html += '<div class="empty">Pas de colonne de statut dans ce registre.</div>';
+    if(statusIdx >= 0 && rows.length){ const counts = {}; rows.forEach(function(r){ const key = String(r[statusIdx] == null ? "" : r[statusIdx]); if(key) counts[key] = (counts[key] || 0) + 1; }); const max = Math.max.apply(null, Object.values(counts).concat([1])); html += Object.keys(counts).map(function(k){ return '<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>' + esc(k) + '</span><b>' + counts[k] + '</b></div><div style="height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden"><div style="height:100%;width:' + Math.round(counts[k]/max*100) + '%;background:#0e9aa7"></div></div></div>'; }).join(""); } else html += '<div class="empty">Aucune donnée à répartir pour le moment.</div>';
     p.innerHTML = html;
   } else if(state.tab === "automations"){
     const active = getAutos(m);
@@ -407,8 +465,8 @@ function renderTab(m){
 function aiAnswer(m, q){
   const s = q.toLowerCase();
   const rows = getRows(m);
-  if(/kpi|indicateur|performance|chiffre/.test(s)) return "Indicateurs clés de " + m.title + " :\\n" + m.kpis.map(function(k){ return "• " + k.label + " : " + k.value + " (" + k.delta + ")"; }).join("\\n");
-  if(/alerte|risque|vigilance|probl/.test(s)) return "Alertes en cours :\\n" + m.alerts.map(function(a){ return "• [" + a.level + "] " + a.text; }).join("\\n");
+  if(/kpi|indicateur|performance|chiffre/.test(s)) return "Indicateurs calculés sur vos données (" + getRows(m).length + " enregistrements) :\\n" + computeKpis(m).map(function(k){ return "• " + k.label + " : " + k.value + " (" + k.delta + ")"; }).join("\\n");
+  if(/alerte|risque|vigilance|probl/.test(s)) return "Alertes détectées dans vos données :\\n" + computeAlerts(m).map(function(a){ return "• [" + a.level + "] " + a.text; }).join("\\n");
   if(/registre|enregistr|donn|combien|ligne/.test(s)){ const statusIdx = m.columns.findIndex(function(c){ return /statut|priorit|niveau|état/i.test(c); }); let t = "Le registre contient " + rows.length + " enregistrements."; if(statusIdx >= 0){ const counts = {}; rows.forEach(function(r){ counts[r[statusIdx]] = (counts[r[statusIdx]] || 0) + 1; }); t += " Répartition : " + Object.keys(counts).map(function(k){ return k + " : " + counts[k]; }).join(", ") + "."; } return t; }
   if(/fonctionnalit|feature|capacit|concurrent|parit/.test(s)){ return "Fonctionnalités couvertes (" + m.features.reduce(function(a,g){ return a + g.items.length; },0) + ") :\\n" + m.features.map(function(g){ return "• " + g.group + " — " + g.items.slice(0,3).join(", ") + (g.items.length > 3 ? "…" : ""); }).join("\\n") + "\\nRéférences marché : " + m.competitors.join(", ") + "."; }
   if(/workflow|étape|process|étapes/.test(s)) return "Workflow :\\n" + m.workflow.map(function(w, i){ return (i+1) + ". " + w.step + " (" + w.owner + ", " + w.duration + ")"; }).join("\\n");
@@ -462,7 +520,7 @@ function exportCsv(m, rows){
 function generateDoc(m, index){
   const d = m.documents[index];
   const rows = getRows(m);
-  const content = ["REOS ONE — " + m.title, "Document : " + d.name + " (" + d.format + ")", "Description : " + d.description, "Date : " + new Date().toLocaleString("fr-FR"), "", "Synthèse : " + m.subtitle, "", "Indicateurs clés :"].concat(m.kpis.map(function(k){ return "- " + k.label + " : " + k.value + " (" + k.delta + ")"; })).concat(["", "Alertes :"]).concat(m.alerts.map(function(a){ return "- [" + a.level + "] " + a.text; })).concat(["", "Registre (" + rows.length + " enregistrements) :"]).concat(rows.slice(0,20).map(function(r){ return "- " + r.join(" | "); })).join("\\n");
+  const content = ["REOS ONE — " + m.title, "Document : " + d.name + " (" + d.format + ")", "Description : " + d.description, "Date : " + new Date().toLocaleString("fr-FR"), "", "Synthèse : " + m.subtitle, "", "Indicateurs clés (données locales) :"].concat(computeKpis(m).map(function(k){ return "- " + k.label + " : " + k.value + " (" + k.delta + ")"; })).concat(["", "Alertes :"]).concat(computeAlerts(m).map(function(a){ return "- [" + a.level + "] " + a.text; })).concat(["", "Registre (" + rows.length + " enregistrements) :"]).concat(rows.slice(0,20).map(function(r){ return "- " + r.join(" | "); })).join("\\n");
   download(m.key + "-" + index + ".txt", "\\uFEFF" + content, "text/plain;charset=utf-8");
   log(m.key, "Document généré : " + d.name);
   toast("Document généré : " + d.name);
@@ -477,8 +535,11 @@ function route(){
   if(!raw){ raw = new URLSearchParams(location.search).get("module") || "home"; }
   const key = raw.split("?")[0];
   const m = key && key !== "home" ? findModule(key) : null;
+  const previousKey = state.module ? state.module.key : null;
+  state.module = m;
+  if(!m || previousKey !== m.key) state.tab = "overview";
   navRender();
-  if(m){ if(!state.module || state.module.key !== m.key){ state.tab = "overview"; } renderModule(m); } else { renderHome(); }
+  if(m){ renderModule(m); } else { renderHome(); }
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("app").classList.remove("menu-open");
 }

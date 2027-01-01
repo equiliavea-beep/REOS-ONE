@@ -5,6 +5,9 @@ import { usePathname } from "next/navigation";
 
 const ADSENSE_CLIENT = "ca-pub-8634052650473065";
 
+// All supported locales from src/i18n.ts
+const LOCALES = new Set(["fr", "en", "es", "de", "it", "pt", "nl", "pl", "ar"]);
+
 /**
  * Pages éditoriales/marketing autorisées à charger AdSense.
  * Volontairement exclu : authentification, tableau de bord, facturation
@@ -25,7 +28,8 @@ const ADSENSE_SEGMENTS = new Set([
 function isAllowedPath(pathname: string | null): boolean {
   if (!pathname) return false;
   const parts = pathname.split("/").filter(Boolean);
-  if (parts[0] === "fr" || parts[0] === "en") parts.shift();
+  // Strip any supported locale prefix
+  if (parts[0] && LOCALES.has(parts[0])) parts.shift();
   if (parts.length === 0) return true;
   return ADSENSE_SEGMENTS.has(parts[0]);
 }

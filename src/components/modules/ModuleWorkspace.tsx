@@ -33,7 +33,6 @@ import {
   Plug,
   Plus,
   Receipt,
-  RefreshCw,
   Search,
   Shield,
   ShieldCheck,
@@ -56,6 +55,7 @@ import {
 import { getModuleImage } from "@/config/module-images";
 import { ModuleIntelligence } from "@/components/modules/ai/ModuleIntelligence";
 import { ModuleFeatureSuite } from "@/components/modules/ModuleFeatureSuite";
+import { appendSuiteJournal, workspaceStorageKey } from "@/lib/workspace-storage";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -108,37 +108,29 @@ const SECONDARY_BTN =
 const DANGER_BTN =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2";
 
-function seedRows(config: WorkspaceModuleConfig): RowItem[] {
-  return config.rows.map((values, index) => ({
-    id: `${config.key}-seed-${index}`,
-    values: [...values],
-  }));
-}
-
 function readStoredRows(storageKey: string, config: WorkspaceModuleConfig): RowItem[] {
   try {
     const raw = window.localStorage.getItem(storageKey);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (
-        Array.isArray(parsed) &&
-        parsed.every(
-          (row) =>
-            row &&
-            Array.isArray(row.values) &&
-            row.values.length === config.columns.length
-        )
-      ) {
-        return parsed.map((row, index) => ({
-          id: String(row.id || `${config.key}-stored-${index}`),
-          values: row.values,
-        }));
-      }
-    }
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    // Les enregistrements dont le nombre de colonnes ne correspond pas à la
+    // version courante du module sont ignorés (pas de données de démonstration).
+    return parsed
+      .filter(
+        (row) =>
+          row &&
+          Array.isArray(row.values) &&
+          row.values.length === config.columns.length
+      )
+      .map((row, index) => ({
+        id: String(row.id || `${config.key}-stored-${index}`),
+        values: row.values,
+      }));
   } catch {
-    // Stockage indisponible ou données corrompues : on repart des données de démonstration.
+    // Stockage indisponible ou données corrompues : tableau vide.
+    return [];
   }
-  return seedRows(config);
 }
 
 function formatNumber(value: number, locale: string): string {
@@ -304,9 +296,9 @@ export function ModuleWorkspace({ moduleKey }: { moduleKey: string }) {
 function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
   const params = useParams();
   const locale = (params?.locale as string) || "fr";
-  const storageKey = `reos-one:module:${config.key}:v1`;
+  const storageKey = workspaceStorageKey(config.key);
 
-  const [rows, setRows] = useState<RowItem[]>(() => seedRows(config));
+  const [rows, setRows] = useState<RowItem[]>([]);
   const [storageReady, setStorageReady] = useState(false);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -317,7 +309,6 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
   const [formValues, setFormValues] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<RowItem | null>(null);
-  const [resetOpen, setResetOpen] = useState(false);
 
   useEffect(() => {
     setRows(readStoredRows(storageKey, config));
@@ -342,16 +333,15 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
   }, [notice]);
 
   useEffect(() => {
-    if (!formOpen && !deleteTarget && !resetOpen) return;
+    if (!formOpen && !deleteTarget) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setFormOpen(false);
       setDeleteTarget(null);
-      setResetOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [formOpen, deleteTarget, resetOpen]);
+  }, [formOpen, deleteTarget]);
 
   const statusColumn = useMemo(
     () => config.columns.find((column) => column.type === "select"),
@@ -484,10 +474,12 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
     });
 
     try {
+      const reference = String(values[0] ?? "").trim();
       if (editingId) {
         setRows((prev) =>
           prev.map((row) => (row.id === editingId ? { ...row, values } : row))
         );
+        appendSuiteJournal(config.key, `Modification : ${reference}`);
         setNotice(`${config.entityLabel.charAt(0).toUpperCase() + config.entityLabel.slice(1)} mis à jour`);
       } else {
         const newRow: RowItem = {
@@ -495,6 +487,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
           values,
         };
         setRows((prev) => [newRow, ...prev]);
+        appendSuiteJournal(config.key, `Création : ${reference}`);
         setNotice(`${config.entityLabel.charAt(0).toUpperCase() + config.entityLabel.slice(1)} ajouté`);
       }
       setFormOpen(false);
@@ -508,17 +501,11 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
 
   const confirmDelete = () => {
     if (!deleteTarget) return;
+    const reference = String(deleteTarget.values[0] ?? "").trim();
     setRows((prev) => prev.filter((row) => row.id !== deleteTarget.id));
+    appendSuiteJournal(config.key, `Suppression : ${reference}`);
     setDeleteTarget(null);
     setNotice(`${config.entityLabel.charAt(0).toUpperCase() + config.entityLabel.slice(1)} supprimé`);
-  };
-
-  const confirmReset = () => {
-    setRows(seedRows(config));
-    setResetOpen(false);
-    setSearch("");
-    setStatusFilter("all");
-    setNotice("Données de démonstration restaurées");
   };
 
   const exportCsv = () => {
@@ -597,7 +584,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Données synchronisées localement
+              Enregistrement automatique dans ce navigateur
             </span>
           </div>
         </div>
@@ -715,15 +702,6 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Exporter CSV
-              </button>
-              <button
-                type="button"
-                onClick={() => setResetOpen(true)}
-                className={SECONDARY_BTN}
-                title="Restaurer les données de démonstration"
-              >
-                <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                Réinitialiser
               </button>
               <button
                 type="button"
@@ -874,7 +852,11 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
       </Card>
 
       {/* Suite fonctionnelle complète (parité concurrentielle) */}
-      <ModuleFeatureSuite moduleKey={config.key} />
+      <ModuleFeatureSuite
+        moduleKey={config.key}
+        columns={config.columns.map((column) => ({ key: column.key, label: column.label, type: column.type, options: column.options }))}
+        rows={rows.map((row) => row.values)}
+      />
 
       {/* Related modules */}
       {relatedModules.length > 0 && (
@@ -1103,49 +1085,6 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
               >
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
                 Supprimer
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Reset confirmation */}
-      {resetOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="reset-dialog-title"
-        >
-          <div
-            className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
-            onClick={() => setResetOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#002934]/10 text-[#002934]">
-                <RefreshCw className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div>
-                <h2 id="reset-dialog-title" className="text-base font-semibold text-slate-900">
-                  Réinitialiser les données ?
-                </h2>
-                <p className="mt-1.5 text-sm text-slate-600">
-                  Vos ajouts, modifications et suppressions sur ce module seront remplacés par les données de démonstration.
-                </p>
-              </div>
-            </div>
-            <div className="mt-6 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setResetOpen(false)}
-                className={SECONDARY_BTN}
-              >
-                Annuler
-              </button>
-              <button type="button" onClick={confirmReset} className={PRIMARY_BTN}>
-                Réinitialiser
               </button>
             </div>
           </div>

@@ -178,7 +178,6 @@ export function Header() {
               aria-label={t("notifications")}
             >
               <Bell className="h-5 w-5" aria-hidden="true" />
-              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-obsidian" aria-hidden="true" />
             </button>
             {showNotifications && (
               <div
@@ -220,12 +219,12 @@ export function Header() {
                   <img src={profile.avatar_url} alt="" className="h-8 w-8 rounded-full" />
                 ) : (
                   <span className="text-walnut-shell font-medium text-sm">
-                    {profile?.full_name?.charAt(0).toUpperCase() || user?.email?.charAt(0).toUpperCase()}
+                    {profile?.full_name?.charAt(0).toUpperCase() || user?.email?.charAt(0).toUpperCase() || "I"}
                   </span>
                 )}
               </div>
               <span className="hidden md:block text-sm font-medium truncate max-w-[120px]">
-                {profile?.full_name || user?.email}
+                {profile?.full_name || user?.email || "Invité"}
               </span>
               <ChevronDown className="h-4 w-4 text-obsidian/50 hidden md:block" aria-hidden="true" />
             </button>
@@ -237,13 +236,25 @@ export function Header() {
               >
                 <div className="px-3 py-2 border-b border-obsidian/10">
                   <p className="text-sm font-medium text-walnut-shell truncate">
-                    {profile?.full_name || user?.email}
+                    {profile?.full_name || user?.email || "Invité"}
                   </p>
-                  <p className="text-xs text-obsidian/50 truncate">{organization?.name}</p>
+                  <p className="text-xs text-obsidian/50 truncate">
+                    {organization?.name || (user ? "Espace de travail" : "Non connecté")}
+                  </p>
                   {project && (
                     <p className="text-xs text-amber-glow truncate mt-1">{project.name}</p>
                   )}
                 </div>
+                {!user && (
+                  <Link
+                    href={`/${locale}/auth/login`}
+                    className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-walnut-shell hover:bg-obsidian/5"
+                    role="menuitem"
+                  >
+                    <User className="h-4 w-4" aria-hidden="true" />
+                    Se connecter / créer un compte
+                  </Link>
+                )}
                 <Link
                   href="/profile"
                   className="flex items-center gap-2 px-3 py-2 text-sm text-obsidian/70 hover:bg-obsidian/5"

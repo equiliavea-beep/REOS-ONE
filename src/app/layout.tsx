@@ -115,7 +115,7 @@ export const metadata: Metadata = {
     template: "%s | REOS ONE",
   },
   description:
-    "REOS ONE : le système d'exploitation immobilier tout-en-un. 31 modules IA : foncier, architecture BIM 3D, suivi de chantier, finance, CRM, location et marketplace. Essai gratuit 72h.",
+    "REOS ONE : la plateforme SaaS complète de gestion immobilière et construction. Suivez vos projets, automatisez vos opérations, gérez vos biens et partenaires. Essai gratuit 72h. 31 modules IA : foncier, architecture BIM 3D, chantier, finance, CRM, location et marketplace.",
   keywords: [
     "logiciel gestion immobilière",
     "logiciel promotion immobilière",
@@ -153,7 +153,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "REOS ONE — The Complete Real Estate Operating System",
     description:
-      "31 modules IA pour piloter tout le cycle immobilier : foncier, BIM 3D, chantier, finance, CRM, location. ONE PLATFORM. THE ENTIRE REAL ESTATE LIFECYCLE.",
+      "REOS ONE : la plateforme SaaS complète de gestion immobilière et construction. 31 modules IA : foncier, architecture BIM 3D, chantier, finance, CRM, location et marketplace. Essai gratuit 72h.",
     type: "website",
     locale: "fr_FR",
     alternateLocale: ["en_US"],
@@ -172,7 +172,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "REOS ONE — Real Estate Operating System",
     description:
-      "31 modules IA : foncier, BIM 3D, chantier, finance, CRM, location. Essai gratuit 72h.",
+      "REOS ONE : la plateforme SaaS complète de gestion immobilière et construction. 31 modules IA : foncier, BIM 3D, chantier, finance, CRM, location et marketplace. Essai gratuit 72h.",
     images: [`${SITE_URL}/images/og-image.jpg`],
   },
   verification: {

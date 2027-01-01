@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  Database,
   DollarSign,
   FileCheck,
   FileSignature,
@@ -47,6 +48,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { MODULES, MODULE_CATEGORIES } from "@/config/modules";
 import { getModuleImage } from "@/config/module-images";
+import { useDashboardData } from "@/lib/use-dashboard-data";
 import { cn } from "@/lib/utils";
 
 const MODULE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -83,25 +85,19 @@ const MODULE_ICONS: Record<string, React.ComponentType<{ className?: string }>> 
   "admin-integrations": Plug,
 };
 
-const stats = [
-  { label: "stats.projects", value: "12", change: "+2", trend: "up", icon: Building2, color: "text-blue-600", bg: "bg-blue-100" },
-  { label: "stats.active_sites", value: "5", change: "+1", trend: "up", icon: Activity, color: "text-orange-600", bg: "bg-orange-100" },
-  { label: "stats.team_members", value: "48", change: "+3", trend: "up", icon: Users, color: "text-green-600", bg: "bg-green-100" },
-  { label: "stats.budget", value: "2.4M€", change: "-5%", trend: "down", icon: DollarSign, color: "text-purple-600", bg: "bg-purple-100" },
-];
-
-const recentActivity = [
-  { id: 1, action: "activity.new_project", project: "Résidence Les Jardins", time: "2h", type: "create" },
-  { id: 2, action: "activity.permit_approved", project: "Bureaux Atlantis", time: "4h", type: "approve" },
-  { id: 3, action: "activity.budget_update", project: "Centre Commercial Ouest", time: "6h", type: "update" },
-  { id: 4, action: "activity.site_visit", project: "Immeuble Horizon", time: "1j", type: "visit" },
-];
-
 export default function DashboardPage() {
   const t = useTranslations("dashboard");
   const locale = useLocale();
   const [moduleQuery, setModuleQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const { stats, activity, deadlines } = useDashboardData();
+
+  const statCards = [
+    { label: "Enregistrements", value: String(stats.records), hint: "Tous modules confondus", icon: Database, color: "text-blue-600", bg: "bg-blue-100" },
+    { label: "Modules utilisés", value: `${stats.modulesUsed} / ${MODULES.length}`, hint: "Modules avec des données", icon: Layout, color: "text-orange-600", bg: "bg-orange-100" },
+    { label: "Actions au journal", value: String(stats.journalActions), hint: "Traçabilité locale", icon: Activity, color: "text-green-600", bg: "bg-green-100" },
+    { label: "Échéances à venir", value: String(stats.deadlines), hint: "Dates de vos enregistrements", icon: Clock, color: "text-purple-600", bg: "bg-purple-100" },
+  ];
 
   const quickActions = [
     { key: "new-project", label: "actions.new_project", icon: Layout, href: `/${locale}/dashboard/planning-master` },
@@ -137,7 +133,7 @@ export default function DashboardPage() {
   const exportReport = () => {
     const lines = [
       ["Indicateur", "Valeur"],
-      ...stats.map((stat) => [t(stat.label), stat.value]),
+      ...statCards.map((stat) => [stat.label, stat.value]),
     ];
     const csv = "\uFEFF" + lines.map((line) => line.map((cell) => `"${cell}"`).join(";")).join("\r\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -174,19 +170,14 @@ export default function DashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat) => (
+          {statCards.map((stat) => (
             <Card key={stat.label} className="border-slate-200 transition-colors hover:border-amber-300">
               <CardContent className="p-5">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-sm text-slate-600">{t(stat.label)}</p>
+                    <p className="text-sm text-slate-600">{stat.label}</p>
                     <p className="mt-1 text-2xl font-bold text-slate-900">{stat.value}</p>
-                    <div className="mt-2 flex items-center gap-1">
-                      <span className={cn("text-sm font-medium", stat.trend === "up" ? "text-green-600" : "text-red-600")}>
-                        {stat.change}
-                      </span>
-                      <span className="text-xs text-slate-500">vs mois dernier</span>
-                    </div>
+                    <p className="mt-2 text-xs text-slate-500">{stat.hint}</p>
                   </div>
                   <div className={cn("flex h-12 w-12 items-center justify-center rounded-lg", stat.bg)}>
                     <stat.icon className={cn("h-6 w-6", stat.color)} aria-hidden="true" />
@@ -208,25 +199,28 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-2">
-                  {recentActivity.map((activity) => (
-                    <div key={activity.id} className="flex items-start gap-4 rounded-lg p-3 transition-colors hover:bg-slate-50">
-                      <div className={cn(
-                        "flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg",
-                        activity.type === "create" && "bg-blue-100 text-blue-600",
-                        activity.type === "approve" && "bg-green-100 text-green-600",
-                        activity.type === "update" && "bg-amber-100 text-amber-600",
-                        activity.type === "visit" && "bg-purple-100 text-purple-600"
-                      )}>
-                        {activity.type === "create" && <FileText className="h-5 w-5" />}
-                        {activity.type === "approve" && <Clock className="h-5 w-5" />}
-                        {activity.type === "update" && <DollarSign className="h-5 w-5" />}
-                        {activity.type === "visit" && <MapPin className="h-5 w-5" />}
+                  {activity.length === 0 && (
+                    <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-slate-200 px-4 py-10 text-center">
+                      <Activity className="h-6 w-6 text-slate-300" aria-hidden="true" />
+                      <p className="text-sm font-medium text-slate-700">Aucune activité récente</p>
+                      <p className="max-w-sm text-xs text-slate-500">
+                        Vos actions (créations, modifications, validations) dans les modules
+                        apparaîtront ici. Ouvrez un module pour créer votre premier enregistrement.
+                      </p>
+                    </div>
+                  )}
+                  {activity.map((item, index) => (
+                    <div key={`${item.at}-${index}`} className="flex items-start gap-4 rounded-lg p-3 transition-colors hover:bg-slate-50">
+                      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+                        <Activity className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-slate-900">{t(activity.action)}</p>
-                        <p className="truncate text-sm text-slate-500">{activity.project}</p>
+                        <p className="text-sm font-medium text-slate-900">{item.action}</p>
+                        <p className="truncate text-sm text-slate-500">{item.moduleTitle}</p>
                       </div>
-                      <span className="whitespace-nowrap text-xs text-slate-400">{activity.time}</span>
+                      <span className="whitespace-nowrap text-xs text-slate-400">
+                        {new Date(item.at).toLocaleString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -264,30 +258,47 @@ export default function DashboardPage() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  {[
-                    { name: "Permis de construire - Atlantis", date: "2026-01-15", status: "warning", href: "planning-permits" },
-                    { name: "Livraison phase 1 - Les Jardins", date: "2026-01-28", status: "info", href: "sales-delivery" },
-                    { name: "Appel d'offres - Centre Ouest", date: "2026-02-05", status: "normal", href: "construction-tenders" },
-                  ].map((deadline) => (
-                    <Link
-                      key={deadline.name}
-                      href={`/${locale}/dashboard/${deadline.href}`}
-                      className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 p-3 transition-colors hover:bg-amber-50"
-                    >
-                      <div>
-                        <p className="text-sm font-medium text-slate-900">{deadline.name}</p>
-                        <p className="text-xs text-slate-500">{new Date(deadline.date).toLocaleDateString("fr-FR")}</p>
-                      </div>
-                      <span className={cn(
-                        "rounded-full px-2 py-1 text-xs",
-                        deadline.status === "warning" && "bg-amber-100 text-amber-700",
-                        deadline.status === "info" && "bg-blue-100 text-blue-700",
-                        deadline.status === "normal" && "bg-green-100 text-green-700"
-                      )}>
-                        {t(`deadline.${deadline.status}`)}
-                      </span>
-                    </Link>
-                  ))}
+                  {deadlines.length === 0 && (
+                    <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-slate-200 px-4 py-10 text-center">
+                      <Clock className="h-6 w-6 text-slate-300" aria-hidden="true" />
+                      <p className="text-sm font-medium text-slate-700">Aucune échéance planifiée</p>
+                      <p className="max-w-sm text-xs text-slate-500">
+                        Les dates futures saisies dans vos enregistrements (permis, factures,
+                        contrats, livraisons…) s&apos;afficheront ici automatiquement.
+                      </p>
+                    </div>
+                  )}
+                  {deadlines.map((deadline, index) => {
+                    const tone = /(retard|impay|refus|critique|alerte|expir)/i.test(deadline.status || "")
+                      ? "warning"
+                      : /(cours|instruction|analys|attente)/i.test(deadline.status || "")
+                        ? "info"
+                        : "normal";
+                    return (
+                      <Link
+                        key={`${deadline.moduleKey}-${deadline.date}-${index}`}
+                        href={`/${locale}/dashboard/${deadline.moduleKey}`}
+                        className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 p-3 transition-colors hover:bg-amber-50"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-slate-900">{deadline.title}</p>
+                          <p className="truncate text-xs text-slate-500">
+                            {deadline.moduleTitle} · {new Date(`${deadline.date}T00:00:00`).toLocaleDateString("fr-FR")}
+                          </p>
+                        </div>
+                        {deadline.status && (
+                          <span className={cn(
+                            "flex-shrink-0 rounded-full px-2 py-1 text-xs",
+                            tone === "warning" && "bg-amber-100 text-amber-700",
+                            tone === "info" && "bg-blue-100 text-blue-700",
+                            tone === "normal" && "bg-green-100 text-green-700"
+                          )}>
+                            {deadline.status}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
                 </div>
               </CardContent>
             </Card>

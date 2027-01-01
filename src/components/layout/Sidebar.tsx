@@ -116,8 +116,8 @@ export function Sidebar() {
     );
   };
 
-  // En mode démo (non connecté), tous les modules sont explorables.
-  // Une fois authentifié, l'accès reste filtré par les permissions RBAC.
+  // Sans session, le catalogue des modules reste visible pour exploration.
+  // Une fois authentifié, l'accès est filtré par les permissions RBAC.
   const canFilterByPermissions = Boolean(user) && permissions.length > 0;
   const filteredModules = MODULES.filter((m) =>
     m.is_enabled &&
@@ -250,25 +250,40 @@ export function Sidebar() {
 
         {!collapsed && (
           <div className="p-3 border-t border-obsidian/10">
-            <div className="flex items-center gap-3 px-3 py-2">
-              <div className="h-8 w-8 rounded-full bg-amber-glow flex items-center justify-center flex-shrink-0">
-                {profile?.avatar_url ? (
-                  <img src={profile.avatar_url} alt="" className="h-8 w-8 rounded-full" />
-                ) : (
-                  <span className="text-walnut-shell font-medium text-sm">
-                    {profile?.full_name?.charAt(0).toUpperCase() || user?.email?.charAt(0).toUpperCase() || "D"}
-                  </span>
-                )}
+            {user ? (
+              <div className="flex items-center gap-3 px-3 py-2">
+                <div className="h-8 w-8 rounded-full bg-amber-glow flex items-center justify-center flex-shrink-0">
+                  {profile?.avatar_url ? (
+                    <img src={profile.avatar_url} alt="" className="h-8 w-8 rounded-full" />
+                  ) : (
+                    <span className="text-walnut-shell font-medium text-sm">
+                      {profile?.full_name?.charAt(0).toUpperCase() || user?.email?.charAt(0).toUpperCase() || "U"}
+                    </span>
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-walnut-shell truncate">
+                    {profile?.full_name || user?.email}
+                  </p>
+                  <p className="text-xs text-obsidian/50 truncate">
+                    {organization?.name || "Espace de travail"}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-walnut-shell truncate">
-                  {profile?.full_name || user?.email || "Mode démo"}
-                </p>
-                <p className="text-xs text-obsidian/50 truncate">
-                  {organization?.name || "Tous les modules sont explorables"}
-                </p>
-              </div>
-            </div>
+            ) : (
+              <Link
+                href={`/${locale}/auth/login`}
+                className="flex items-center gap-3 rounded-[8px] px-3 py-2 transition-colors hover:bg-obsidian/5"
+              >
+                <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-obsidian/10 text-walnut-shell">
+                  <User className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-walnut-shell">Invité</p>
+                  <p className="truncate text-xs text-obsidian/50">Se connecter / créer un compte</p>
+                </div>
+              </Link>
+            )}
           </div>
         )}
       </aside>

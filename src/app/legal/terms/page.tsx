@@ -27,7 +27,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: "3. Essai gratuit de 72 heures",
     body: [
-      "Un essai gratuit de soixante-douze (72) heures est proposé sans carte bancaire. Il donne accès à un périmètre de démonstration défini dans l'interface.",
+      "Un essai gratuit de soixante-douze (72) heures est proposé sans carte bancaire. Il donne accès à l’ensemble des fonctionnalités du service, dans la limite des quotas définis lors de l’inscription.",
       "À l'issue de l'essai, la création et la modification de données peuvent être désactivées ; les données restent consultables et conservées selon la politique de conservation applicable. La souscription d'un abonnement réactive les droits d'écriture.",
     ],
   },
