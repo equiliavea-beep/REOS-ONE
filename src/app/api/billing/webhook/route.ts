@@ -1,27 +1,63 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { createHmac, timingSafeEqual } from "node:crypto";
 
 /**
- * Webhook PSP (squelette). À connecter à Stripe/ autre.
- * - Vérifier la signature du provider avant tout traitement.
+ * Vérifie une signature type Stripe : header `t=<ts>,v1=<hex>` (ou `v1=<hex>`),
+ * HMAC-SHA256 de `${t}.${rawBody}` avec BILLING_WEBHOOK_SECRET.
+ */
+function verifySignature(header: string, rawBody: string, secret: string): boolean {
+  let timestamp: string | null = null;
+  const candidates: string[] = [];
+  for (const part of header.split(",")) {
+    const trimmed = part.trim();
+    const eq = trimmed.indexOf("=");
+    if (eq === -1) continue;
+    const key = trimmed.slice(0, eq);
+    const value = trimmed.slice(eq + 1);
+    if (key === "t") timestamp = value;
+    else if (key === "v1") candidates.push(value);
+  }
+  if (!timestamp || candidates.length === 0) return false;
+  const expected = createHmac("sha256", secret).update(`${timestamp}.${rawBody}`).digest("hex");
+  for (const candidate of candidates) {
+    const hex = candidate.startsWith("sha256=") ? candidate.slice("sha256=".length) : candidate.replace(/^v1=/, "");
+    if (hex.length === expected.length && timingSafeEqual(Buffer.from(hex, "utf8"), Buffer.from(expected, "utf8"))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Webhook PSP. À connecter à Stripe/ autre.
+ * - Signature vérifiée (Stripe-compatible) avant tout traitement.
  * - Ne jamais stocker de numéro de carte.
  * - Idempotent: utiliser l'id d'événement provider comme clé.
  */
 export async function POST(request: NextRequest) {
   const secret = process.env.BILLING_WEBHOOK_SECRET;
-  const signature = request.headers.get("x-webhook-signature") || request.headers.get("stripe-signature");
-
-  // Signature verification placeholder (OBLIGATOIRE en prod)
   if (!secret) {
     return NextResponse.json({ ok: false, error: "webhook_not_configured" }, { status: 501 });
   }
+  const signature = request.headers.get("x-webhook-signature") || request.headers.get("stripe-signature");
   if (!signature) {
     return NextResponse.json({ ok: false, error: "missing_signature" }, { status: 400 });
   }
 
+  let rawBody: string;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+  }
+  if (!verifySignature(signature, rawBody, secret)) {
+    return NextResponse.json({ ok: false, error: "invalid_signature" }, { status: 400 });
+  }
+
   let event: { type?: string; data?: Record<string, unknown>; id?: string };
   try {
-    event = await request.json();
+    event = JSON.parse(rawBody);
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
