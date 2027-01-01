@@ -13,6 +13,7 @@ import {
   User,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getModuleByKey } from "@/config/modules";
 
 type Cell = string | number;
 
@@ -133,7 +134,13 @@ function buildReport(title: string, ins: ReturnType<typeof useModuleInsights>): 
   return lines.join("\n");
 }
 
-function answerFor(question: string, title: string, ins: ReturnType<typeof useModuleInsights>, rowCount: number): string {
+function answerFor(
+  question: string,
+  title: string,
+  ins: ReturnType<typeof useModuleInsights>,
+  rowCount: number,
+  aiFeatures: string[] = []
+): string {
   const q = question.toLowerCase();
   if (/(rapport|synthèse|résumé|bilan|report)/.test(q)) return buildReport(title, ins);
   if (/(risque|retard|alerte|problème|anomalie|impayé)/.test(q)) {
@@ -156,8 +163,11 @@ function answerFor(question: string, title: string, ins: ReturnType<typeof useMo
   if (/(avancement|progression|chantier|planning|délai)/.test(q)) {
     return `🏗️ Avancement : ${ins.wins.length} élément(s) terminé(s)/conforme(s) et ${ins.risks.length + ins.overdue.length} point(s) de vigilance. La méthode recommandée est le suivi par lots avec avancement physique mesuré (pas déclaratif), courbe en S et alertes de dérive de planning > 5 jours.`;
   }
-  if (/(conseil|aide|comment|optimis|amélior|best practice)/.test(q)) {
-    return `💡 Recommandations IA pour « ${title} » :\n1. Standardiser les statuts et les champs obligatoires.\n2. Automatiser les relances d'échéances et les exports hebdomadaires.\n3. Rattacher chaque ligne à un projet et un responsable.\n4. Activer les vues 3D / cartographie pour les modules terrain, conception et chantier.\n5. Conserver une piste d'audit (qui a modifié quoi, quand).`;
+  if (/(conseil|aide|comment|optimis|amélior|best practice|utiliser|fonctionnalité|feature)/.test(q)) {
+    const moduleFeatures = aiFeatures.length
+      ? `\n\nCapacités IA spécifiques à ce module :\n${aiFeatures.map((f) => `• ${f}`).join("\n")}\n\nPour les activer au mieux : renseignez les statuts, dates et montants de vos enregistrements ; l'IA calcule alors les risques, les totaux et les recommandations.`
+      : "";
+    return `💡 Recommandations IA pour « ${title} » :\n1. Standardiser les statuts et les champs obligatoires.\n2. Automatiser les relances d'échéances et les exports hebdomadaires.\n3. Rattacher chaque ligne à un projet et un responsable.\n4. Activer les vues 3D / cartographie pour les modules terrain, conception et chantier.\n5. Conserver une piste d'audit (qui a modifié quoi, quand).${moduleFeatures}`;
   }
   if (/(document|pdf|contrat|pièce)/.test(q)) {
     return "📄 Analyse documentaire : importez vos PDF (contrats, permis, factures, plans). L'IA extrait les dates clés, les parties, les montants et les clauses de résiliation, puis crée automatiquement les échéances dans le module. Les documents sensibles restent chiffrés et soumis aux permissions RLS.";
@@ -179,6 +189,9 @@ const SUGGESTIONS = [
 
 export function ModuleAIAssistant({ moduleKey, moduleTitle, columns, rows }: Props) {
   const insights = useModuleInsights(moduleKey, columns, rows);
+  const moduleMeta = getModuleByKey(moduleKey);
+  const aiFeatures = moduleMeta?.ai_features ?? [];
+  const hasData = rows.length > 0;
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -220,7 +233,7 @@ export function ModuleAIAssistant({ moduleKey, moduleTitle, columns, rows }: Pro
     setTyping(true);
     const delay = 650 + Math.min(900, text.length * 8);
     timerRef.current = setTimeout(() => {
-      const reply = answerFor(text, moduleTitle, insights, rows.length);
+      const reply = answerFor(text, moduleTitle, insights, rows.length, aiFeatures);
       setMessages((m) => [...m, { id: `a-${Date.now()}`, role: "ai", content: reply, time: nowTime() }]);
       setTyping(false);
     }, delay);
@@ -313,6 +326,18 @@ export function ModuleAIAssistant({ moduleKey, moduleTitle, columns, rows }: Pro
                 {s}
               </button>
             ))}
+            {aiFeatures.slice(0, 3).map((feature) => (
+              <button
+                key={feature}
+                type="button"
+                onClick={() => send(`Comment utiliser : ${feature} ?`)}
+                title={`Capacité IA : ${feature}`}
+                className="inline-flex items-center gap-1 rounded-full border border-[#0e9aa7]/30 bg-[#0e9aa7]/5 px-3 py-1 text-xs font-medium text-[#0b6b74] transition-colors hover:border-[#0e9aa7] hover:bg-[#0e9aa7]/10"
+              >
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                {feature}
+              </button>
+            ))}
           </div>
           <form
             onSubmit={(e) => {
@@ -346,12 +371,16 @@ export function ModuleAIAssistant({ moduleKey, moduleTitle, columns, rows }: Pro
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-semibold text-slate-900">Score IA du module</h4>
-            <span className="text-2xl font-light" style={{ color: TIDE }}>{insights.score}</span>
+            <span className="text-2xl font-light" style={{ color: TIDE }}>{hasData ? insights.score : "—"}</span>
           </div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
-            <div className="h-full rounded-full transition-all duration-700" style={{ width: `${insights.score}%`, backgroundColor: TIDE }} />
+            <div className="h-full rounded-full transition-all duration-700" style={{ width: hasData ? `${insights.score}%` : "0%", backgroundColor: TIDE }} />
           </div>
-          <p className="mt-2 text-xs text-slate-500">Indice de complétude, conformité et maîtrise des risques.</p>
+          <p className="mt-2 text-xs text-slate-500">
+            {hasData
+              ? "Indice de complétude, conformité et maîtrise des risques calculé sur vos données."
+              : "En attente de données : créez des enregistrements pour calculer le score."}
+          </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5">

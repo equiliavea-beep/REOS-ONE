@@ -40,8 +40,8 @@ const require = createRequire(import.meta.url);
 const caps = require(path.join(tmpDir, "module-capabilities.js")).MODULE_CAPABILITIES;
 const workspace = require(path.join(tmpDir, "module-workspace.js")).WORKSPACE_MODULES;
 
-const HAS_3D = new Set(["land-parcels", "land-zoning", "planning-design", "planning-bim", "construction-site", "management-assets"]);
-const HAS_MAP = new Set(["land-parcels", "land-zoning", "planning-design", "planning-bim", "construction-site"]);
+const HAS_3D = new Set(["land-parcels", "land-zoning", "planning-master", "planning-design", "planning-bim", "construction-site", "management-assets"]);
+const HAS_MAP = new Set(["land-parcels", "land-acquisition", "land-zoning", "planning-master", "planning-permits", "planning-design", "planning-bim", "construction-site", "sales-reservations", "management-assets", "management-leases", "management-maintenance"]);
 
 const CATEGORY_LABELS = {
   land: "Foncier & Terrain",

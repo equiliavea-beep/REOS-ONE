@@ -5,22 +5,15 @@ import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
 import {
   Mail,
-  Phone,
-  MapPin,
-  Clock,
   Send,
   CheckCircle2,
   Sparkles,
-  Globe,
-  Building2,
   MessageSquare,
   ShieldCheck,
   ArrowRight,
-  ChevronDown,
   User,
   Building,
   HelpCircle,
-  Headphones,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { gsap } from "gsap";
@@ -43,12 +36,13 @@ export default function ContactPage() {
     email: "",
     company: "",
     role: "Promoteur Immobilier",
-    subject: "Démo Produit",
+    subject: "Information produit",
     message: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [mailtoHref, setMailtoHref] = useState<string | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -93,90 +87,74 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
+
+    // Aucun serveur d'e-mail n'est connecté : on prépare un e-mail réel
+    // pré-rempli dans la messagerie de l'utilisateur (aucun envoi simulé).
+    const subject = `[REOS ONE] ${formData.subject} — ${formData.name}`;
+    const body = [
+      `Nom : ${formData.name}`,
+      `E-mail : ${formData.email}`,
+      formData.company ? `Société : ${formData.company}` : "",
+      `Rôle : ${formData.role}`,
+      "",
+      formData.message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const href = `mailto:contact@reos-one.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setMailtoHref(href);
+    window.location.href = href;
+
+    window.setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
-    }, 1200);
+    }, 500);
   };
 
   const contactMethods = [
     {
+      icon: MessageSquare,
+      title: "Formulaire de contact",
+      description: "Décrivez votre projet ou votre besoin : votre message est préparé puis envoyé via votre messagerie.",
+      contact: "Écrire via le formulaire",
+      action: "#contact-form",
+      badge: "Réponse par e-mail",
+    },
+    {
       icon: Mail,
-      title: "Email Direct",
-      description: "Notre équipe vous répond sous 2 heures ouvrées.",
+      title: "E-mail",
+      description: "Pour les questions générales, les partenariats et les documents.",
       contact: "contact@reos-one.com",
       action: "mailto:contact@reos-one.com",
-      badge: "Support 24/7",
+      badge: "Canal direct",
     },
     {
-      icon: Phone,
-      title: "Téléphone",
-      description: "Du lundi au vendredi, de 8h30 à 19h00 (CET).",
-      contact: "+33 1 89 45 00 00",
-      action: "tel:+33189450000",
-      badge: "Ligne dédiée",
-    },
-    {
-      icon: Building2,
-      title: "Siège Social Paris",
-      description: "142 Avenue des Champs-Élysées, 75008 Paris",
-      contact: "Sur rendez-vous uniquement",
-      action: "#offices",
-      badge: "Bureaux Paris",
-    },
-    {
-      icon: Headphones,
-      title: "Support Technique VIP",
-      description: "Pour les clients Enterprise & Grands Comptes.",
-      contact: "vip-support@reos-one.com",
-      action: "mailto:vip-support@reos-one.com",
-      badge: "SLA < 15 min",
-    },
-  ];
-
-  const offices = [
-    {
-      city: "Paris",
-      country: "France",
-      address: "142 Avenue des Champs-Élysées, 75008 Paris",
-      phone: "+33 1 89 45 00 00",
-      email: "paris@reos-one.com",
-      type: "Siège Social & R&D",
-    },
-    {
-      city: "Genève",
-      country: "Suisse",
-      address: "Rue du Rhône 42, 1204 Genève",
-      phone: "+41 22 552 00 00",
-      email: "geneva@reos-one.com",
-      type: "Direction Financière Europe",
-    },
-    {
-      city: "Londres",
-      country: "Royaume-Uni",
-      address: "30 St Mary Axe, London EC3A 8EP",
-      phone: "+44 20 7946 0000",
-      email: "london@reos-one.com",
-      type: "Hub International",
+      icon: Sparkles,
+      title: "Essai gratuit 72 h",
+      description: "Accédez aux 31 modules sans carte bancaire, avec enregistrement local de vos données.",
+      contact: "Créer mon compte",
+      action: `/${locale}/auth/register`,
+      badge: "Sans carte bancaire",
     },
   ];
 
   const faqs = [
     {
-      q: "Comment fonctionne l'essai gratuit de 3 jours ?",
-      a: "Vous bénéficiez d'un accès illimité à l'ensemble des 9 modules pendant 3 jours, sans carte bancaire requise. Nos experts vous accompagnent pour configurer votre premier projet.",
+      q: "Comment fonctionne l'essai gratuit de 72 heures ?",
+      a: "Vous créez votre compte et accédez à l'ensemble des 31 modules pendant 72 heures, sans carte bancaire. Vos enregistrements de travail sont conservés dans votre navigateur et peuvent être exportés en CSV ou JSON.",
     },
     {
-      q: "Quels sont les délais d'implémentation de REOS ONE ?",
-      a: "Pour une PME ou un cabinet indépendant, la mise en service prend moins de 24 heures. Pour un grand compte avec migration de données complexe, comptez 1 à 2 semaines avec un Customer Success Manager dédié.",
+      q: "Quels sont les délais de mise en service de REOS ONE ?",
+      a: "La prise en main des modules est immédiate après l'inscription : chaque module propose un espace de travail, des modèles de données et des assistants. La configuration complète (équipes, données historiques, intégrations) dépend du volume de vos données.",
     },
     {
-      q: "Puis-je intégrer REOS ONE avec nos logiciels existants (ERP, CRM) ?",
-      a: "Absolument. REOS ONE dispose d'une architecture API-first avec plus de 150 endpoints REST et Webhooks pour se connecter directement à Salesforce, SAP, Sage, Cegid ou vos outils sur mesure.",
+      q: "Puis-je intégrer REOS ONE avec nos logiciels existants (ERP, CRM, comptabilité) ?",
+      a: "REOS ONE prévoit une architecture API avec webhooks et des connecteurs (comptabilité, paiement, e-mail, stockage, cartographie). Les intégrations spécifiques sont configurées selon votre environnement ; la liste des connecteurs est présentée dans chaque module.",
     },
     {
-      q: "Comment la sécurité de nos données immobilières est-elle garantie ?",
-      a: "Données hébergées en Europe sur des serveurs certifiés ISO 27001 et SecNumCloud, chiffrement AES-256 au repos et TLS 1.3 en transit, avec isolation stricte multi-tenant par PostgreSQL Row-Level Security.",
+      q: "Comment la sécurité de nos données immobilières est-elle assurée ?",
+      a: "L'application utilise l'authentification Supabase, le contrôle d'accès par rôles, des politiques de sécurité au niveau des lignes (RLS) et le chiffrement des échanges en HTTPS/TLS. Les données de démonstration locale restent dans votre navigateur ; aucune donnée métier n'est envoyée sans configuration de votre espace.",
     },
   ];
 
@@ -190,7 +168,7 @@ export default function ContactPage() {
       <section className="pt-32 pb-16 px-6 lg:px-12 max-w-7xl mx-auto text-center relative z-10">
         <div className="inline-flex items-[#3b82f6] items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-sm font-medium mb-6 reveal-hero">
           <Sparkles className="w-4 h-4" />
-          <span>Contact & Support Élite</span>
+          <span>Contact & Support</span>
         </div>
 
         <h1 className="text-4xl md:text-6xl font-heading font-normal tracking-tight text-white mb-6 reveal-hero">
@@ -211,12 +189,13 @@ export default function ContactPage() {
           {/* Left Column: Form */}
           <div
             ref={formRef}
-            className="lg:col-span-7 bg-surface-900/60 border border-surface-800 backdrop-blur-xl p-8 md:p-10 rounded-2xl shadow-2xl relative"
+            id="contact-form"
+            className="lg:col-span-7 scroll-mt-24 bg-surface-900/60 border border-surface-800 backdrop-blur-xl p-8 md:p-10 rounded-2xl shadow-2xl relative"
           >
             <div className="mb-8">
-              <h2 className="text-2xl font-heading text-white font-medium mb-2">Envoyez-nous un message</h2>
+              <h2 className="text-2xl font-heading text-white font-medium mb-2">Écrivez-nous</h2>
               <p className="text-slate-400 text-sm">
-                Remplissez ce formulaire et notre équipe commerciale vous recontactera sous quelques heures.
+                Remplissez ce formulaire : votre messagerie s’ouvrira avec un e-mail pré-rempli à destination de notre équipe.
               </p>
             </div>
 
@@ -225,16 +204,29 @@ export default function ContactPage() {
                 <div className="w-16 h-16 bg-brand-500/20 text-brand-400 rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-heading text-white mb-2">Message envoyé avec succès !</h3>
+                <h3 className="text-2xl font-heading text-white mb-2">Votre message est prêt</h3>
                 <p className="text-slate-300 max-w-md mx-auto text-sm mb-6">
-                  Merci {formData.name}. Un conseiller spécialisé REOS ONE a bien reçu votre demande et vous répondra à l'adresse <span className="text-brand-400 font-medium">{formData.email}</span> dans les plus brefs délais.
+                  Merci {formData.name}. Votre messagerie devrait s’ouvrir avec le message pré-rempli à envoyer à{" "}
+                  <span className="text-brand-400 font-medium">contact@reos-one.com</span>. Si rien ne se passe,
+                  écrivez-nous directement depuis votre boîte mail.
                 </p>
-                <Button
-                  onClick={() => setSubmitted(false)}
-                  className="bg-surface-800 hover:bg-surface-700 text-white border border-surface-700"
-                >
-                  Envoyer un autre message
-                </Button>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  {mailtoHref && (
+                    <a
+                      href={mailtoHref}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-600"
+                    >
+                      <Mail className="h-4 w-4" />
+                      Ouvrir l’e-mail
+                    </a>
+                  )}
+                  <Button
+                    onClick={() => setSubmitted(false)}
+                    className="bg-surface-800 hover:bg-surface-700 text-white border border-surface-700"
+                  >
+                    Modifier le message
+                  </Button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -285,7 +277,7 @@ export default function ContactPage() {
                         type="text"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        placeholder="Nexus Real Estate"
+                        placeholder="Nom de votre société"
                         className="w-full bg-surface-950/80 border border-surface-700 rounded-lg pl-10 pr-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors text-sm"
                       />
                     </div>
@@ -319,7 +311,7 @@ export default function ContactPage() {
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     className="w-full bg-surface-950/80 border border-surface-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-colors text-sm"
                   >
-                    <option value="Démo Produit">Demande de Démo Personnalisée</option>
+                    <option value="Information produit">Présentation produit personnalisée</option>
                     <option value="Devis Enterprise">Devis Enterprise & Sur-Mesure</option>
                     <option value="Information Partenariat">Partenariat & Intégrations API</option>
                     <option value="Support Technique">Support Technique & Assistance</option>
@@ -398,51 +390,6 @@ export default function ContactPage() {
               })}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* International Offices */}
-      <section id="offices" className="py-20 px-6 lg:px-12 max-w-7xl mx-auto border-t border-surface-800/80 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-900 border border-surface-800 text-xs font-mono text-slate-400 mb-4">
-            <Globe className="w-3.5 h-3.5 text-brand-400" />
-            <span>Présence Internationale</span>
-          </div>
-          <h2 className="text-3xl font-heading text-white font-normal mb-4">Nos Bureaux en Europe</h2>
-          <p className="text-slate-400 text-sm">
-            Retrouvez nos équipes locales au cœur des grands hubs immobiliers et financiers européens.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {offices.map((office, idx) => (
-            <div
-              key={idx}
-              className="bg-surface-900/30 border border-surface-800 p-6 rounded-2xl backdrop-blur-sm hover:border-brand-500/40 transition-all"
-            >
-              <div className="text-xs font-mono text-brand-400 uppercase tracking-widest mb-2">
-                {office.type}
-              </div>
-              <h3 className="text-xl font-heading text-white mb-1">
-                {office.city}, <span className="text-slate-400 font-normal">{office.country}</span>
-              </h3>
-              <p className="text-xs text-slate-400 mb-6 flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
-                <span>{office.address}</span>
-              </p>
-
-              <div className="space-y-2 text-xs border-t border-surface-800 pt-4 text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-slate-500" />
-                  <span>{office.phone}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-slate-500" />
-                  <span>{office.email}</span>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 

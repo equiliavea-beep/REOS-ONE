@@ -26,7 +26,9 @@ export const MODULES: Module[] = [
     icon: "FileText",
     category: "land",
     has_ai: true,
+    has_map: true,
     ai_features: ["due diligence automatisée", "analyse de risque", "simulation valorisation"],
+    ai_map_features: ["cartographie des cibles foncières", "analyse de localisation et desserte", "superposition cadastre / PLU"],
     required_permissions: ["land:read", "land:write"],
     sort_order: 2,
   },
@@ -118,7 +120,11 @@ export const MODULES: Module[] = [
     icon: "Layout",
     category: "planning",
     has_ai: true,
+    has_3d: true,
+    has_map: true,
     ai_features: ["analyse d'impact environnemental", "optimisation des sols", "phasage dynamique"],
+    ai_3d_features: ["maquette volumétrique du plan masse", "simulation d'ensoleillement et de densité", "phasage 4D des constructions"],
+    ai_map_features: ["plan masse géoréférencé", "analyse du territoire et des réseaux", "superposition contraintes PLU / cadastre"],
     required_permissions: ["planning:read"],
     sort_order: 20,
   },
@@ -130,7 +136,9 @@ export const MODULES: Module[] = [
     icon: "FileCheck",
     category: "planning",
     has_ai: true,
+    has_map: true,
     ai_features: ["reconnaissance documents", "pré-validation permis", "alertes réglementaires"],
+    ai_map_features: ["localisation de la parcelle du permis", "contexte cadastral et PLU", "périmètre d'affichage et accès"],
     required_permissions: ["planning:read", "planning:write"],
     sort_order: 21,
   },
@@ -143,6 +151,7 @@ export const MODULES: Module[] = [
     category: "planning",
     has_ai: true,
     has_3d: true,
+    has_map: true,
     ai_3d_features: ["modélisation architecturale 3D", "visualisation réalité virtuelle", "estimation coût à vue"], ai_map_features: ["analyse site contexte", "integration topographique", "projection ombre-portée"], ai_features: ["génération propositions", "détection conflits", "optimisation durabilité"],
     required_permissions: ["planning:read", "planning:write"],
     sort_order: 22,
@@ -251,7 +260,9 @@ export const MODULES: Module[] = [
     icon: "ShoppingCart",
     category: "sales",
     has_ai: true,
+    has_map: true,
     ai_features: ["allocation automatique unités", "scoring conversion", "contrats personnalisés"],
+    ai_map_features: ["localisation des programmes et lots", "carte des disponibilités", "analyse du bassin d'acquéreurs"],
     required_permissions: ["sales:read", "sales:write", "sales:manage"],
     sort_order: 41,
   },
@@ -289,7 +300,9 @@ export const MODULES: Module[] = [
     icon: "Home",
     category: "management",
     has_ai: true,
+    has_map: true,
     ai_features: ["suivi échéances automatisé", "indexation intelligente", "analyse performance locataires"],
+    ai_map_features: ["carte des biens loués", "suivi des sites et agences", "analyse géographique des loyers"],
     required_permissions: ["management:read", "management:write"],
     sort_order: 50,
   },
@@ -301,7 +314,9 @@ export const MODULES: Module[] = [
     icon: "Wrench",
     category: "management",
     has_ai: true,
+    has_map: true,
     ai_features: ["priorisation tickets", "planification optimisée", "prédiction défaillances"],
+    ai_map_features: ["géolocalisation des interventions", "itinéraires techniciens", "carte des équipements et sites"],
     required_permissions: ["management:read", "management:write"],
     sort_order: 51,
   },
@@ -412,6 +427,15 @@ export const MODULES: Module[] = [
     sort_order: 82,
   },
 ];
+
+// `is_enabled` est optionnel dans le type : tout module déclaré dans le catalogue
+// est activé par défaut. Évite de masquer l'intégralité des modules quand la
+// propriété n'est pas explicitement renseignée.
+for (const moduleItem of MODULES) {
+  if (moduleItem.is_enabled === undefined) {
+    moduleItem.is_enabled = true;
+  }
+}
 
 export const MODULE_CATEGORIES = [
   { key: "land", label: "Terrain & Foncier", icon: "MapPin", color: "green" },
