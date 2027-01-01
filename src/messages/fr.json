@@ -292,7 +292,7 @@
       },
       "individual": {
         "name": "Individuel",
-        "period": "19 € / mois",
+        "period": "9,50 € / mois",
         "description": "Idéal pour les particuliers et freelances",
         "features": [
           "Accès au module land + support par email"
@@ -301,7 +301,7 @@
       },
       "professional": {
         "name": "Professional",
-        "period": "59 € / mois",
+        "period": "29,50 € / mois",
         "description": "Pour les professionnels de l'immobilier",
         "features": [
           "Tous les modules + support prioritaire"
@@ -310,7 +310,7 @@
       },
       "business": {
         "name": "Business",
-        "period": "179 € / mois",
+        "period": "89,50 € / mois",
         "description": "Pour les entreprises en croissance",
         "features": [
           "Module complet + gestion d'équipe + formations"
@@ -319,7 +319,7 @@
       },
       "businessPlus": {
         "name": "Business Plus",
-        "period": "249,50 € / mois",
+        "period": "124,75 € / mois",
         "description": "Offre premium avec tous les modules avancés",
         "features": [
           "Module complet + priorité support + formation dédiée"
@@ -1310,7 +1310,7 @@
         },
         {
           "q": "Le prix de Business Plus est-il promotionnel ?",
-          "a": "Oui, -50 % : 249,50 € au lieu de 499 €, selon la période configurée par le Super Admin."
+          "a": "Oui, -50 % : 124,75 € au lieu de 249,50 €, selon la période configurée par le Super Admin."
         }
       ]
     },

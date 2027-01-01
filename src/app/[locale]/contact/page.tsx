@@ -102,7 +102,7 @@ export default function ContactPage() {
       .filter(Boolean)
       .join("\n");
 
-    const href = `mailto:contact@reos-one.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const href = `mailto:contact@reosone.cloud?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setMailtoHref(href);
     window.location.href = href;
 
@@ -125,8 +125,8 @@ export default function ContactPage() {
       icon: Mail,
       title: "E-mail",
       description: "Pour les questions générales, les partenariats et les documents.",
-      contact: "contact@reos-one.com",
-      action: "mailto:contact@reos-one.com",
+      contact: "contact@reosone.cloud",
+      action: "mailto:contact@reosone.cloud",
       badge: "Canal direct",
     },
     {
@@ -207,7 +207,7 @@ export default function ContactPage() {
                 <h3 className="text-2xl font-heading text-white mb-2">Votre message est prêt</h3>
                 <p className="text-slate-300 max-w-md mx-auto text-sm mb-6">
                   Merci {formData.name}. Votre messagerie devrait s’ouvrir avec le message pré-rempli à envoyer à{" "}
-                  <span className="text-brand-400 font-medium">contact@reos-one.com</span>. Si rien ne se passe,
+                  <span className="text-brand-400 font-medium">contact@reosone.cloud</span>. Si rien ne se passe,
                   écrivez-nous directement depuis votre boîte mail.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

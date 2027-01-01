@@ -1,7 +1,7 @@
 /**
  * Moteur de tarification REOS ONE.
  * - Lit les offres depuis le catalogue (source: supabase/migrations/002_billing.sql).
- * - Applique les promotions configurées (Business Plus: -50 %, ancien prix 499 € barré).
+ * - Applique les promotions configurées (Business Plus: -50 %, ancien prix 249,50 € barré).
  * - Calcule les tarifs mensuels/annuels (annuel = 10 mensualités, soit 2 mois offerts).
  * - Gère l'essai gratuit de 72 heures.
  * - Vérifie les quotas (utilisateurs, projets, stockage, crédits IA).
@@ -19,13 +19,13 @@ export interface Promotion {
   endDate: Date;
 }
 
-/** Promotion commerciale Business Plus (249,50 € au lieu de 499 €, soit -50 %). */
+/** Promotion commerciale Business Plus (124,75 € au lieu de 249,50 €, soit -50 %). */
 export const PROMOTIONS: Promotion[] = [
   {
     code: "BUSINESS_PLUS_PROMO",
     planCode: "business_plus",
-    oldPrice: 499,
-    promoPrice: 249.50,
+    oldPrice: 249.5,
+    promoPrice: 124.75,
     discountPercent: 50,
     startDate: new Date("2026-01-01T00:00:00Z"),
     endDate: new Date("2027-12-31T23:59:59Z"),
@@ -65,7 +65,7 @@ export function getActivePromotionForPlan(planCode: string, date: Date = new Dat
 /**
  * Prix mensuel effectif d'une offre.
  * - trial: 0 €
- * - business_plus avec promo active: 249,50 € (au lieu de 499 €)
+ * - business_plus avec promo active: 124,75 € (au lieu de 249,50 €)
  * - sinon: prix de référence
  */
 export function getEffectiveMonthlyPrice(plan: Plan, date: Date = new Date()): number | null {
@@ -111,7 +111,7 @@ export function getTrialEndsAt(startedAt: Date): Date {
   return new Date(startedAt.getTime() + TRIAL_DURATION_HOURS * 60 * 60 * 1000);
 }
 
-/** Formate un prix en "249,50 €". */
+/** Formate un prix en "124,75 €". */
 export function formatPrice(value: number | null, currency = "EUR"): string | null {
   if (value === null || value === undefined) return null;
   return `${value.toFixed(2).replace(".", ",")} €`;

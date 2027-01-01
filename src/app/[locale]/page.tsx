@@ -476,7 +476,7 @@ export default function LandingPage() {
             </div>
 
             {/* Headline */}
-            <h1 className="hero-headline font-heading text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-white leading-[1.05] mb-8 tracking-tight">
+            <h1 className="hero-headline font-heading text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-[1.1] mb-8 tracking-tight">
               {splitHeadline(headlineText)}
             </h1>
 
@@ -912,10 +912,10 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
               { name: tLanding("pricing.trial.name"), price: "0€", period: tLanding("pricing.trial.period"), description: tLanding("pricing.trial.description"), features: tLanding.raw("pricing.trial.features"), cta: tLanding("pricing.trial.cta"), popular: false, promo: null },
-              { name: tLanding("pricing.individual.name"), price: "19€", period: tLanding("pricing.individual.period"), description: tLanding("pricing.individual.description"), features: tLanding.raw("pricing.individual.features"), cta: tLanding("pricing.individual.cta"), popular: false, promo: null },
-              { name: tLanding("pricing.professional.name"), price: "59€", period: tLanding("pricing.professional.period"), description: tLanding("pricing.professional.description"), features: tLanding.raw("pricing.professional.features"), cta: tLanding("pricing.professional.cta"), popular: true, promo: null },
-              { name: tLanding("pricing.business.name"), price: "179€", period: tLanding("pricing.business.period"), description: tLanding("pricing.business.description"), features: tLanding.raw("pricing.business.features"), cta: tLanding("pricing.business.cta"), popular: false, promo: null },
-              { name: tLanding("pricing.businessPlus.name"), price: "249,50€", period: tLanding("pricing.businessPlus.period"), description: tLanding("pricing.businessPlus.description"), features: tLanding.raw("pricing.businessPlus.features"), cta: tLanding("pricing.businessPlus.cta"), popular: false, promo: tLanding("pricing.businessPlus.promo") },
+              { name: tLanding("pricing.individual.name"), price: "9,50€", period: tLanding("pricing.individual.period"), description: tLanding("pricing.individual.description"), features: tLanding.raw("pricing.individual.features"), cta: tLanding("pricing.individual.cta"), popular: false, promo: null },
+              { name: tLanding("pricing.professional.name"), price: "29,50€", period: tLanding("pricing.professional.period"), description: tLanding("pricing.professional.description"), features: tLanding.raw("pricing.professional.features"), cta: tLanding("pricing.professional.cta"), popular: true, promo: null },
+              { name: tLanding("pricing.business.name"), price: "89,50€", period: tLanding("pricing.business.period"), description: tLanding("pricing.business.description"), features: tLanding.raw("pricing.business.features"), cta: tLanding("pricing.business.cta"), popular: false, promo: null },
+              { name: tLanding("pricing.businessPlus.name"), price: "124,75€", period: tLanding("pricing.businessPlus.period"), description: tLanding("pricing.businessPlus.description"), features: tLanding.raw("pricing.businessPlus.features"), cta: tLanding("pricing.businessPlus.cta"), popular: false, promo: tLanding("pricing.businessPlus.promo") },
               { name: tLanding("pricing.enterprise.name"), price: tLanding("pricing.enterprise.price"), period: "", description: tLanding("pricing.enterprise.description"), features: tLanding.raw("pricing.enterprise.features"), cta: tLanding("pricing.enterprise.cta"), popular: false, promo: null },
             ].map((plan, i) => (
               <div

@@ -292,7 +292,7 @@
       },
       "individual": {
         "name": "Individual",
-        "period": "19 € / month",
+        "period": "9.50 € / month",
         "description": "Ideal for individuals and freelancers",
         "features": [
           "Land module access + email support"
@@ -301,7 +301,7 @@
       },
       "professional": {
         "name": "Professional",
-        "period": "59 € / month",
+        "period": "29.50 € / month",
         "description": "For real estate professionals",
         "features": [
           "All modules + priority support"
@@ -310,7 +310,7 @@
       },
       "business": {
         "name": "Business",
-        "period": "179 € / month",
+        "period": "89.50 € / month",
         "description": "For growing companies",
         "features": [
           "Full suite + team management + training"
@@ -319,7 +319,7 @@
       },
       "businessPlus": {
         "name": "Business Plus",
-        "period": "249.50 € / month",
+        "period": "124.75 € / month",
         "description": "Premium plan with all advanced modules",
         "features": [
           "Full suite + priority support + dedicated training"
@@ -770,7 +770,7 @@
         },
         {
           "q": "Is Business Plus promo?",
-          "a": "Yes, -50%: €249.50 instead of €499, per the window configured by the Super Admin."
+          "a": "Yes, -50%: €124.75 instead of €249.50, per the window configured by the Super Admin."
         }
       ]
     },

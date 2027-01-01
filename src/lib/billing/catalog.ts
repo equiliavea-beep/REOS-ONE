@@ -23,7 +23,7 @@ export interface Plan {
   priceMonthly: number | null;
   /** Prix annuel = 10 x monthly (2 mois offerts). null pour trial et enterprise. */
   priceAnnual: number | null;
-  /** Ancien prix mensuel (barré) — Business Plus: 499.00 */
+  /** Ancien prix mensuel (barré) — Business Plus: 249.50 */
   oldPriceMonthly: number | null;
   /** Durée de l'essai en jours (trial uniquement). */
   trialDays: number | null;
@@ -58,8 +58,8 @@ export const PLANS: Plan[] = [
     name: "Individual",
     description: "Idéal pour particuliers et petits cabinets",
     billingCycle: "monthly",
-    priceMonthly: 19,
-    priceAnnual: 190,
+    priceMonthly: 9.5,
+    priceAnnual: 95,
     oldPriceMonthly: null,
     trialDays: null,
     features: [
@@ -79,8 +79,8 @@ export const PLANS: Plan[] = [
     name: "Professional",
     description: "Pour professionnels de l’immobilier",
     billingCycle: "monthly",
-    priceMonthly: 59,
-    priceAnnual: 590,
+    priceMonthly: 29.5,
+    priceAnnual: 295,
     oldPriceMonthly: null,
     trialDays: null,
     features: [
@@ -115,8 +115,8 @@ export const PLANS: Plan[] = [
     name: "Business",
     description: "Pour entreprises en croissance",
     billingCycle: "monthly",
-    priceMonthly: 179,
-    priceAnnual: 1790,
+    priceMonthly: 89.5,
+    priceAnnual: 895,
     oldPriceMonthly: null,
     trialDays: null,
     features: [
@@ -165,9 +165,9 @@ export const PLANS: Plan[] = [
     name: "Business Plus",
     description: "Offre premium avec tous les modules avancés (promotion -50 %)",
     billingCycle: "monthly",
-    priceMonthly: 249.5,
-    priceAnnual: 2495,
-    oldPriceMonthly: 499,
+    priceMonthly: 124.75,
+    priceAnnual: 1247.5,
+    oldPriceMonthly: 249.5,
     trialDays: null,
     features: [
       "Gestion des terrains et propriétés",

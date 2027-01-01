@@ -1603,10 +1603,10 @@ CREATE TABLE billing_plans (
 
 INSERT INTO billing_plans (code, name, description, billing_cycle, price_monthly, price_annual, old_price_monthly, trial_days, sort_order) VALUES
   ('trial', 'Essai gratuit', 'Accès temporaire aux fonctionnalités de découverte (72 heures)', 'trial', 0.00, NULL, NULL, 3, 0),
-  ('individual', 'Individual', 'Idéal pour particuliers et petits cabinets', 'monthly', 19.00, 190.00, NULL, NULL, 1),
-  ('professional', 'Professional', 'Pour professionnels de l’immobilier', 'monthly', 59.00, 590.00, NULL, NULL, 2),
-  ('business', 'Business', 'Pour entreprises en croissance', 'monthly', 179.00, 1790.00, NULL, NULL, 3),
-  ('business_plus', 'Business Plus', 'Offre premium avec tous les modules avancés (promotion -50 %)', 'monthly', 249.50, 2495.00, 499.00, NULL, 4),
+  ('individual', 'Individual', 'Idéal pour particuliers et petits cabinets', 'monthly', 9.50, 95.00, NULL, NULL, 1),
+  ('professional', 'Professional', 'Pour professionnels de l’immobilier', 'monthly', 29.50, 295.00, NULL, NULL, 2),
+  ('business', 'Business', 'Pour entreprises en croissance', 'monthly', 89.50, 895.00, NULL, NULL, 3),
+  ('business_plus', 'Business Plus', 'Offre premium avec tous les modules avancés (promotion -50 %)', 'monthly', 124.75, 1247.50, 249.50, NULL, 4),
   ('enterprise', 'Enterprise', 'Solution sur mesure pour grandes organisations', 'custom', NULL, NULL, NULL, NULL, 5)
 ON CONFLICT (code) DO UPDATE
   SET name = EXCLUDED.name,
@@ -1796,7 +1796,7 @@ CREATE TABLE billing_promotions (
 
 -- Promotion Business Plus : ancien prix 499 € barré, nouveau prix 249,50 € (-50 %)
 INSERT INTO billing_promotions (code, description, plan_id, old_price, promo_price, discount_percent, start_date, end_date, is_active)
-SELECT 'BUSINESS_PLUS_PROMO', 'Réduction commerciale de 50 % sur Business Plus', p.id, 499.00, 249.50, 50.00, '2026-01-01', '2027-12-31', TRUE
+SELECT 'BUSINESS_PLUS_PROMO', 'Réduction commerciale de 50 % sur Business Plus', p.id, 249.50, 124.75, 50.00, '2026-01-01', '2027-12-31', TRUE
 FROM billing_plans p
 WHERE p.code = 'business_plus';
 
