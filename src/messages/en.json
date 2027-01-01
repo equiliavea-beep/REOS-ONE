@@ -47,12 +47,12 @@
     "profile": "Profile",
     "notifications": "Notifications",
     "help": "Help",
-    "logout": "Logout",
+    "logout": "Sign out",
     "features": "Features",
     "modules": "Modules",
     "benefits": "Benefits",
     "pricing": "Pricing",
-    "login": "Sign In",
+    "login": "Sign in",
     "trial": "Free Trial",
     "about": "About",
     "services": "Services",
@@ -295,7 +295,7 @@
         "period": "9.50 € / month",
         "description": "Ideal for individuals and freelancers",
         "features": [
-          "Land module access + email support"
+          "Access to the land module + support by email"
         ],
         "cta": "Subscribe"
       },
@@ -313,7 +313,7 @@
         "period": "89.50 € / month",
         "description": "For growing companies",
         "features": [
-          "Full suite + team management + training"
+          "Complete module + team management + training"
         ],
         "cta": "Subscribe"
       },
@@ -322,7 +322,7 @@
         "period": "124.75 € / month",
         "description": "Premium plan with all advanced modules",
         "features": [
-          "Full suite + priority support + dedicated training"
+          "Complete module + support priority + dedicated training"
         ],
         "promo": "",
         "cta": "Subscribe"
@@ -332,7 +332,7 @@
         "price": "Custom Quote",
         "description": "Custom solution for large organizations",
         "features": [
-          "Full suite + dedicated support + custom SLA"
+          "Complete module + dedicated support + personalized SLA"
         ],
         "cta": "Request Quote"
       },
@@ -379,15 +379,15 @@
   },
   "auth": {
     "login": {
-      "title": "Sign In",
+      "title": "Sign in",
       "subtitle": "Access your REOS ONE workspace",
-      "email": "Work Email",
+      "email": "Work email",
       "password": "Password",
       "remember": "Remember me",
       "forgot": "Forgot password?",
-      "submit": "Sign In",
+      "submit": "Sign in",
       "no_account": "Don't have an account?",
-      "register": "Create Account",
+      "register": "Create an account",
       "sso": "Or continue with",
       "google": "Google",
       "microsoft": "Microsoft",
@@ -395,7 +395,7 @@
       "error_locked": "Account locked, contact administrator"
     },
     "register": {
-      "title": "Create Your Account",
+      "title": "Create your account",
       "subtitle": "Join REOS ONE in minutes",
       "first_name": "First Name",
       "last_name": "Last Name",
@@ -410,9 +410,9 @@
       "privacy_link": "Privacy Policy",
       "terms_part3": "",
       "marketing": "Receive product updates",
-      "submit": "Create Account",
+      "submit": "Create my account",
       "has_account": "Already have an account?",
-      "login": "Sign In",
+      "login": "Sign in",
       "sso": "Or continue with",
       "google": "Google",
       "microsoft": "Microsoft",
@@ -431,7 +431,7 @@
       "subtitle_sent": "Check your inbox",
       "email": "Work Email",
       "submit": "Send Link",
-      "back_to_login": "Back to Sign In",
+      "back_to_login": "Back to sign in",
       "success": "If the email exists, a reset link has been sent",
       "error": "Error sending link",
       "check_email": "A reset link has been sent to {email}",
@@ -454,7 +454,7 @@
       "error_password_mismatch": "Passwords do not match",
       "error_password_short": "Password must be at least 8 characters",
       "password_hint": "At least 8 characters",
-      "back_to_login": "Back to Sign In",
+      "back_to_login": "Back to sign in",
       "login": "Sign In"
     },
     "verify_email": {
@@ -579,10 +579,10 @@
     "403": "Unauthorized Access",
     "404": "Page Not Found",
     "500": "Server Error",
-    "network": "Connection Error",
-    "unknown": "Unexpected Error",
-    "go_home": "Go Home",
-    "refresh": "Refresh Page"
+    "network": "Connection error",
+    "unknown": "Unexpected error",
+    "go_home": "Return to home",
+    "refresh": "Refresh the page"
   },
   "validation": {
     "required": "This field is required",
@@ -726,6 +726,546 @@
       "residential": "Residential"
     }
   },
+  "finance": {
+    "title": "Finance & Budget",
+    "welcome": "Welcome to the Finance & Budget section",
+    "budget_overview": "Budget overview",
+    "total_budget": "Total budget",
+    "annual_projection": "Annual projection",
+    "revenue_chart": "Revenue",
+    "no_data": "No data available",
+    "recent_transactions": "Recent transactions",
+    "financial_kpis": "Key financial indicators",
+    "gross_margin": "Gross margin",
+    "burn_rate": "Burn rate",
+    "runway": "Runway",
+    "currencies_supported": "Supported currencies",
+    "stats": {
+      "budget_total": "Total budget",
+      "revenue": "Revenue",
+      "expenses": "Expenses",
+      "cash_flow": "Cash flow"
+    },
+    "actions": {
+      "new_budget": "New budget",
+      "view_reports": "View reports",
+      "manage_projects": "Manage projects",
+      "export_data": "Export data"
+    },
+    "transactions": {
+      "parcel_1": "Land purchase",
+      "rent_collect": "Rent collected",
+      "service_prov": "Service provided",
+      "grant_received": "Grant received"
+    }
+  },
+  "landAcquisition": {
+    "title": "Land Acquisition",
+    "description": "Acquisition process, due diligence, negotiation",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "landZoning": {
+    "title": "Zoning & Regulations",
+    "description": "PLU, POS, easements, regulatory constraints",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "financeAccounting": {
+    "title": "Project Accounting",
+    "description": "Cost accounting, allocations, reconciliations",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "financeCashflow": {
+    "title": "Cash Flow & Treasury",
+    "description": "Cash flows, forecasts, credit lines",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "View",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "financeInvoices": {
+    "title": "Billing & Payments",
+    "description": "Supplier/customer invoices, deadlines, payments",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "financeTax": {
+    "title": "Taxation & VAT",
+    "description": "VAT declarations, local taxation, optimization",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "planningMaster": {
+    "title": "Master Plan",
+    "description": "Mass plan, programming, overall phasing",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "planningPermits": {
+    "title": "Permits & Authorizations",
+    "description": "Building permits, declarations, authorizations",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "planningDesign": {
+    "title": "Design & Studies",
+    "description": "Technical studies, architecture, engineering",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "planningBim": {
+    "title": "BIM modeling",
+    "description": "3D models, conflict detection, coordination",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "constructionTenders": {
+    "title": "Calls for Tenders",
+    "description": "DCE, consultation, analysis of offers, attribution",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "constructionContracts": {
+    "title": "Contracts & Markets",
+    "description": "Management of markets, amendments, receptions",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "constructionSite": {
+    "title": "Site Monitoring",
+    "description": "Site logs, OPR, minutes, execution schedule",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "constructionQuality": {
+    "title": "Quality & Safety",
+    "description": "QHSE, controls, non-conformities, PPSPS",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "constructionProcurement": {
+    "title": "Purchasing & Supplies",
+    "description": "Needs, orders, receipts, stocks",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "salesMarketing": {
+    "title": "Marketing & Promotion",
+    "description": "Campaigns, leads, sales materials, events",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "salesReservations": {
+    "title": "Reservations & Sales",
+    "description": "Sales grids, reservations, reservation contracts",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "salesDelivery": {
+    "title": "Delivery & after-sales service",
+    "description": "Pre-delivery, delivery, guarantees, after-sales service",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "salesCrm": {
+    "title": "Customer CRM",
+    "description": "Customer base, history, loyalty, reminders",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "managementLeases": {
+    "title": "Leases & Rentals",
+    "description": "Management of leases, rents, indexation, renewals",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "managementMaintenance": {
+    "title": "Maintenance & Interventions",
+    "description": "Tickets, interventions, maintenance contracts",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "managementAssets": {
+    "title": "Heritage & Assets",
+    "description": "Asset inventory, valuation, disposals",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "documentsGed": {
+    "title": "GED & Documents",
+    "description": "Electronic management, versioning, sharing, signature",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "documentsCompliance": {
+    "title": "Compliance & Audits",
+    "description": "Regulations, certifications, audits, risks",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "analyticsDashboard": {
+    "title": "Dashboards",
+    "description": "KPIs, indicators, executive reporting",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "analyticsBi": {
+    "title": "Business Intelligence",
+    "description": "Advanced analytics, data mining, predictive",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "adminOrganizations": {
+    "title": "Organizations",
+    "description": "Multi-tenant, settings, billing",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "adminUsers": {
+    "title": "Users & Roles",
+    "description": "User management, RBAC/ABAC, invitations",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "adminIntegrations": {
+    "title": "Integrations & APIs",
+    "description": "Connectors, webhooks, API keys, SSO",
+    "status": {
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "validated": "Validated"
+    },
+    "actions": {
+      "new": "New",
+      "view": "See",
+      "edit": "Edit",
+      "delete": "Delete",
+      "export": "Export"
+    }
+  },
+  "sidebar": {
+    "open_menu": "Open menu",
+    "main_navigation": "Main navigation",
+    "expand_sidebar": "Expand navigation",
+    "collapse_sidebar": "Collapse navigation",
+    "modules": "Modules",
+    "general": "General",
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "account": "Account",
+    "profile": "My account",
+    "settings": "Settings",
+    "sign_out": "Sign out"
+  },
   "billing": {
     "title": "Pricing",
     "subtitle": "Six plans, a 72-hour free trial.",
@@ -761,16 +1301,16 @@
       "title": "Pricing FAQ",
       "items": [
         {
-          "q": "Is the free trial really free?",
-          "a": "Yes. The trial lasts 72 hours and charges nothing."
+          "q": "Is the free trial free?",
+          "a": "Yes. The trial lasts 72 hours and does not preload any payments."
         },
         {
-          "q": "Can I change plans?",
-          "a": "Yes. Upgrades are prorated, downgrades take effect at the next billing date."
+          "q": "Can I change the formula?",
+          "a": "Yes. Upgrades are prorated, downgrades take effect at the next due date."
         },
         {
-          "q": "Is Business Plus promo?",
-          "a": "Yes, -50%: €124.75 instead of €249.50, per the window configured by the Super Admin."
+          "q": "Is the price of Business Plus promotional?",
+          "a": "Yes, -50%: €124.75 instead of €249.50, depending on the period configured by the Super Admin."
         }
       ]
     },
@@ -789,7 +1329,7 @@
     "search_placeholder": "Search a project, a document, a module…",
     "search": "Search",
     "language": "Language",
-    "select_language": "Choose language",
+    "select_language": "Select language",
     "notifications": "Notifications",
     "mark_all_read": "Mark all as read",
     "no_notifications": "No notifications",
@@ -800,69 +1340,5 @@
     "sign_out": "Sign out",
     "light_mode": "Light mode",
     "dark_mode": "Dark mode"
-  },
-  "sidebar": {
-    "open_menu": "Open menu",
-    "main_navigation": "Main navigation",
-    "expand_sidebar": "Expand navigation",
-    "collapse_sidebar": "Collapse navigation",
-    "modules": "Modules",
-    "general": "General",
-    "dashboard": "Dashboard",
-    "projects": "Projects",
-    "account": "Account",
-    "profile": "My account",
-    "settings": "Settings",
-    "sign_out": "Sign out"
-  },
-  "finance": {
-    "title": "Finance & Budget",
-    "welcome": "Welcome to the Finance & Budget section",
-    "budget_overview": "Budget overview",
-    "total_budget": "Total budget",
-    "annual_projection": "Annual projection",
-    "revenue_chart": "Revenue",
-    "no_data": "No data available",
-    "recent_transactions": "Recent transactions",
-    "financial_kpis": "Key financial indicators",
-    "gross_margin": "Gross margin",
-    "burn_rate": "Burn rate",
-    "runway": "Runway",
-    "currencies_supported": "Supported currencies",
-    "stats": {
-      "budget_total": "Total budget",
-      "revenue": "Revenue",
-      "expenses": "Expenses",
-      "cash_flow": "Cash flow"
-    },
-    "actions": {
-      "new_budget": "New budget",
-      "view_reports": "View reports",
-      "manage_projects": "Manage projects",
-      "export_data": "Export data"
-    },
-    "transactions": {
-      "parcel_1": "Land purchase",
-      "rent_collect": "Rent collected",
-      "service_prov": "Service provided",
-      "grant_received": "Grant received"
-    }
-  },
-  "financeCashflow": {
-    "title": "Cash Flow & Treasury",
-    "description": "Cash flows, forecasts, credit lines",
-    "status": {
-      "planning": "Planning",
-      "in_progress": "In progress",
-      "completed": "Completed",
-      "validated": "Validated"
-    },
-    "actions": {
-      "new": "New",
-      "view": "View",
-      "edit": "Edit",
-      "delete": "Delete",
-      "export": "Export"
-    }
   }
 }

@@ -1,0 +1,1344 @@
+{
+  "common": {
+    "loading": "Laden...",
+    "error": "Er is een fout opgetreden",
+    "retry": "Probeer het opnieuw",
+    "save": "Opslaan",
+    "cancel": "Annuleer",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "create": "Creëer",
+    "search": "Zoeken",
+    "filter": "Filteren",
+    "sort": "Sorteren",
+    "export": "Exporteren",
+    "import": "Importeren",
+    "print": "Afdrukken",
+    "share": "Deel",
+    "download": "Downloaden",
+    "upload": "Downloaden",
+    "close": "Sluiten",
+    "open": "Openen",
+    "view": "Zie",
+    "details": "Details",
+    "back": "Keer terug",
+    "next": "Volgende",
+    "previous": "Vorige",
+    "confirm": "Bevestig",
+    "yes": "Ja",
+    "no": "Nee",
+    "ok": "Oké",
+    "copyright": "Auteursrecht © {year} REOS ONE. Alle rechten voorbehouden."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "projects": "Projecten",
+    "land": "Grond en percelen",
+    "finance": "Financiën en begroting",
+    "planning": "Planning en vergunningen",
+    "construction": "Bouw & Locatie",
+    "sales": "Marketing & Verkoop",
+    "management": "Verhuur & Vermogensbeheer",
+    "documents": "Documenten en archieven",
+    "analytics": "Analyse & BI",
+    "ai": "AI en automatisering",
+    "admin": "Administratie",
+    "settings": "Instellingen",
+    "profile": "Profiel",
+    "notifications": "Meldingen",
+    "help": "Hulp",
+    "logout": "Uitloggen",
+    "features": "Kenmerken",
+    "modules": "Modules",
+    "benefits": "Voordelen",
+    "pricing": "Prijzen",
+    "login": "Inloggen",
+    "trial": "Gratis proefperiode",
+    "about": "Over",
+    "services": "Diensten",
+    "contact": "Contacteer"
+  },
+  "landing": {
+    "hero": {
+      "title_line1": "REOS ONE",
+      "title_line2": "Het alles-in-één vastgoedplatform",
+      "description": "Beheer de aankoop, het beheer en het genereren van inkomsten met uw vastgoedactiva vanaf één platform",
+      "badge": "Alles-in-één vastgoedplatform",
+      "cta_primary": "Ga gratis aan de slag",
+      "cta_secondary": "Neem contact op met het team",
+      "trust_1": "Gratis proefperiode 72 uur",
+      "trust_2": "Zonder bankkaart",
+      "trust_3": "9 talen beschikbaar",
+      "trust_4": "Lokale AI-assistent (AVG)",
+      "scroll_down": "Pijl naar beneden"
+    },
+    "features": {
+      "badge": "Waarom kiezen voor REOS ONE",
+      "section_title_line1": "Modules die dekking bieden",
+      "section_title_line2": "Alle aspecten van jouw",
+      "section_description": "Van grondaankoop tot financieel beheer tot bouw, REOS ONE biedt een compleet pakket van 31 geïntegreerde modules, ontworpen voor elke fase van uw vastgoedproject.",
+      "land": {
+        "title": "Grond en percelen",
+        "desc": "Volledig grondbeheer: aankoop, percelen, kadaster, Google Maps-kaarten, haalbaarheidsstudies."
+      },
+      "finance": {
+        "title": "Financiën en begroting",
+        "desc": "Budgettering in meerdere valuta, kostenregistratie, cashflow, facturering, BTW, realtime financiële rapportage."
+      },
+      "planning": {
+        "title": "Planning en vergunningen",
+        "desc": "Beheer van vergunningen, autorisaties, PLU, impactstudies, regelgevingskalender, stedelijke naleving."
+      },
+      "construction": {
+        "title": "Bouw & Locatie",
+        "desc": "Voortgangsbewaking, ontvangstrapportage, batchbeheer, onderaannemers, planning, kwaliteit, VGM-veiligheid."
+      },
+      "sales": {
+        "title": "Marketing & Verkoop",
+        "desc": "Vastgoed-CRM, prijslijsten, reserveringen, notariële akten, mandaten, portaaldistributie, elektronische handtekening."
+      },
+      "management": {
+        "title": "Verhuur & Vermogensbeheer",
+        "desc": "Leaseovereenkomsten, huurprijzen, lasten, herinneringen, inventaris, onderhoud, waardering van activa, beleggersrapportage."
+      },
+      "documents": {
+        "title": "Documenten en archieven",
+        "desc": "EDM met versiebeheer, metadata, zoeken in volledige tekst, elektronische handtekening, digitale kluis, naleving van de AVG."
+      },
+      "analytics": {
+        "title": "Analyse & BI",
+        "desc": "Aanpasbare dashboards, vastgoed-KPI's, marktinformatie, AI-prognoses, geautomatiseerde exporten."
+      },
+      "ai": {
+        "title": "AI en automatisering",
+        "desc": "Automatische schatting, detectie van afwijkingen, genereren van rapporten, gespreksassistent, intelligente workflows."
+      }
+    },
+    "about": {
+      "badge": "Over REOS ONE",
+      "section_title_line1": "Wij geloven erin",
+      "section_title_line2": "Innovatie in vastgoed",
+      "description": "REOS ONE transformeert vastgoedbeheer met een uniform platform dat acquisitie, financiën, planning, bouw, marketing en verhuurbeheer integreert. Onze missie is om ontwikkelaars, investeerders en vastgoedbeheerders te ondersteunen richting een gecentraliseerde bedrijfsvoering.",
+      "benefit_1": "Geïntegreerde suite van 31 modules",
+      "benefit_2": "Alles-in-één beheer",
+      "benefit_3": "Realtime zichtbaarheid",
+      "benefit_4": "Mondiale schaalbaarheid",
+      "cta": "Ontdek het platform",
+      "dashboard": {
+        "projects": "Actieve projecten",
+        "active": "Actief",
+        "budget": "Begroting",
+        "teams": "Teams",
+        "complete": "Klaar"
+      }
+    },
+    "modules": {
+      "badge": "Onze 31 modules",
+      "section_title_line1": "Volledige modules voor",
+      "section_title_line2": "Elke fase van het project",
+      "section_description": "31 gespecialiseerde modules die de gehele levenscyclus van onroerend goed bestrijken, van land tot geautomatiseerde AI.",
+      "modules_count": "31 modulen",
+      "land": {
+        "landAcquisition": {
+          "name": "Grondverwerving",
+          "desc": "Beheer grondaankoop, due diligence en onderhandeling met volledige traceerbaarheid"
+        },
+        "landParcels": {
+          "name": "Perceelbeheer",
+          "desc": "Volg en beheer uw percelen met kadastrale kaarten en voortgangsbewaking"
+        },
+        "landZoning": {
+          "name": "Bestemmingsplannen en regelgeving",
+          "desc": "Naleving van de stedenbouwkundige regels, PLU, POS en beheer van erfdienstbaarheden"
+        }
+      },
+      "finance": {
+        "financeAccounting": {
+          "name": "Projectboekhouding",
+          "desc": "Kostenberekening, toewijzingen, projectafstemmingen"
+        },
+        "financeCashflow": {
+          "name": "Cash & Cashflow",
+          "desc": "Kasstroom-, liquiditeitsprognoses en kredietlijnbeheer"
+        },
+        "financeInvoices": {
+          "name": "Facturering en betalingen",
+          "desc": "Facturen van leveranciers/klanten, deadlines en monitoring van betalingen"
+        },
+        "financeTax": {
+          "name": "Belastingen & BTW",
+          "desc": "Btw-aangiften, lokale belastingen en belastingoptimalisatie"
+        }
+      },
+      "planning": {
+        "planningMaster": {
+          "name": "Masterplan",
+          "desc": "Masterplan, gefaseerde programmering en mondiale langetermijnstrategie"
+        },
+        "planningPermits": {
+          "name": "Vergunningen & Autorisaties",
+          "desc": "Bouwvergunningsaanvragen, verklaringen en wettelijke vergunningen"
+        },
+        "planningDesign": {
+          "name": "Ontwerp en studies",
+          "desc": "Technische studies, architectuur en detailengineering"
+        },
+        "planningBim": {
+          "name": "BIM-modellering",
+          "desc": "3D-modellering, conflictdetectie en interdisciplinaire coördinatie"
+        }
+      },
+      "sales": {
+        "salesMarketing": {
+          "name": "Verkoop en marketing",
+          "desc": "Marketingcampagnes, leadgeneratie en verkoopstrategie"
+        },
+        "salesContracts": {
+          "name": "Contractbeheer",
+          "desc": "Contractmodel, onderhandeling en monitoring van commerciële verplichtingen"
+        },
+        "salesAfterSales": {
+          "name": "Naverkoop",
+          "desc": "Klantenondersteuning, loyaliteit en after-sales relaties"
+        }
+      },
+      "management": {
+        "managementLeases": {
+          "name": "Verhuurbeheer",
+          "desc": "Compleet verhuurbeheer, huurmonitoring en communicatie met huurders"
+        },
+        "managementMaintenance": {
+          "name": "Onderhoudsbeheer",
+          "desc": "Onderhoudsplanning, technische interventies en asset monitoring"
+        },
+        "managementAssets": {
+          "name": "Vermogensbeheer",
+          "desc": "Activacatalogus, waardebepaling en afschrijving"
+        }
+      },
+      "documents": {
+        "documentsGed": {
+          "name": "GED & Archief",
+          "desc": "Elektronisch documentbeheer, indexering en veilige archivering"
+        },
+        "documentsCompliance": {
+          "name": "Documentaire naleving",
+          "desc": "Naleving van wettelijke normen en naleving van de regelgeving van documenten"
+        }
+      },
+      "analytics": {
+        "analyticsBi": {
+          "name": "Analyse & BI",
+          "desc": "Geavanceerde visualisaties, KPI-dashboards en strategische rapportage"
+        },
+        "analyticsAi": {
+          "name": "AI-analyse",
+          "desc": "Voorspellende inzichten, trendanalyse en AI-gestuurde aanbevelingen"
+        }
+      },
+      "ai": {
+        "aiAssistant": {
+          "name": "AI-assistent",
+          "desc": "Gespreksassistent om uw vragen te beantwoorden en uw acties te begeleiden"
+        },
+        "aiAutomation": {
+          "name": "AI-automatisering",
+          "desc": "Geautomatiseerde workflows, rapportage en repetitieve taken"
+        }
+      },
+      "categories": {
+        "documents": {
+          "name": "Documenten en archieven",
+          "desc": "Elektronisch documentbeheer, indexering en veilige archivering"
+        },
+        "ai": {
+          "name": "AI en automatisering",
+          "desc": "Automatische schatting, detectie van afwijkingen, rapportage, gespreksassistent, intelligente workflows"
+        }
+      },
+      "open_module": "Open module"
+    },
+    "benefits": {
+      "badge": "REOS ONE",
+      "section_title_line1": "Ontworpen voor uw succes",
+      "section_title_line2": "Oplossingen aangepast aan elke uitdaging",
+      "section_description": "Van flexibiliteit voor meerdere organisaties tot bedrijfsbeveiliging, realtime samenwerking en wereldwijde schaalbaarheid: ons platform groeit met u mee.",
+      "collaboration_desc": "Werk in realtime samen aan uw projectdocumenten met teams en partners, met gezamenlijke bewerking, discussiethreads per entiteit en realtime aanwezigheid.",
+      "multi_tenant": "Native multi-tenant",
+      "multi_tenant_desc": "Architectuur voor meerdere organisaties met strikte gegevensisolatie, flexibele hiërarchie (groep, dochteronderneming, project).",
+      "i18n": "9 talen ondersteund",
+      "i18n_desc": "FR/EN/ES/DE/IT/PT/NL/PL/AR met RTL voor Arabisch. Volledige interfacevertalingen + zakelijke inhoud.",
+      "api_first": "API-eerst & Headless",
+      "api_first_desc": "REST + GraphQL + Webhooks. Integratie van ERP, CRM, BI, portalen. TypeScript/Python SDK. OpenAPI-documentatie.",
+      "security": "Beveiliging op ondernemingsniveau",
+      "security_desc": "Opmerkingen, vermeldingen, pushmeldingen, aanwezigheid, gezamenlijk bewerken van documenten, discussiethreads per entiteit.",
+      "collaboration": "Realtime samenwerking",
+      "scalable": "Schaalbaar en efficiënt",
+      "scalable_desc": "Serverloze architectuur, gedistribueerde cache, wereldwijd CDN, automatisch schalen. Reactietijd <100 ms P95."
+    },
+    "pricing": {
+      "badge": "Kies uw abonnement",
+      "section_title_line1": "Formules aangepast aan",
+      "section_title_line2": "Elke teamgrootte",
+      "section_description": "Selecteer het plan dat bij uw behoeften past. Bij alle abonnementen is een gratis proefperiode van drie dagen inbegrepen.",
+      "trial": {
+        "name": "3 dagen op proef",
+        "period": "3 dagen",
+        "description": "Ontdek REOS ONE vrijblijvend",
+        "features": [
+          "Volledige toegang gedurende 3 dagen"
+        ],
+        "cta": "Start de proef"
+      },
+      "individual": {
+        "name": "Individueel",
+        "period": "€ 9,50/maand",
+        "description": "Ideaal voor particulieren en freelancers",
+        "features": [
+          "Toegang tot de landmodule + ondersteuning per e-mail"
+        ],
+        "cta": "Abonneer je"
+      },
+      "professional": {
+        "name": "Professioneel",
+        "period": "€ 29,50/maand",
+        "description": "Voor vastgoedprofessionals",
+        "features": [
+          "Alle modules + prioritaire ondersteuning"
+        ],
+        "cta": "Abonneer je"
+      },
+      "business": {
+        "name": "Zakelijk",
+        "period": "€ 89,50 / maand",
+        "description": "Voor groeiende bedrijven",
+        "features": [
+          "Volledige module + teammanagement + training"
+        ],
+        "cta": "Abonneer je"
+      },
+      "businessPlus": {
+        "name": "Zakelijk Plus",
+        "period": "€ 124,75 / maand",
+        "description": "Premium-aanbieding met alle geavanceerde modules",
+        "features": [
+          "Volledige module + ondersteuningsprioriteit + speciale training"
+        ],
+        "promo": "",
+        "cta": "Abonneer je"
+      },
+      "enterprise": {
+        "name": "Onderneming",
+        "price": "Op offerte",
+        "description": "Maatwerkoplossing voor grote organisaties",
+        "features": [
+          "Volledige module + toegewijde ondersteuning + gepersonaliseerde SLA"
+        ],
+        "cta": "Vraag een offerte aan"
+      },
+      "popular": "Meest populair",
+      "view_all": "Bekijk alle abonnementen"
+    },
+    "cta": {
+      "section_title_line1": "Klaar om te transformeren",
+      "section_title_line2": "Uw onroerend goed",
+      "section_description": "Creëer uw ruimte in een paar minuten en ontdek de 31 modules met een gratis proefperiode van 72 uur, zonder creditcard.",
+      "primary": "Begin gratis",
+      "secondary": "Praat met een adviseur"
+    },
+    "footer": {
+      "description": "REOS ONE - Platform voor vastgoed- en bouwbeheer",
+      "product": "Product",
+      "changelog": "Versiegeschiedenis",
+      "roadmap": "Routekaart",
+      "pricing": "Prijzen",
+      "company": "Zakelijk",
+      "blog": "Bloggen",
+      "careers": "Carrières",
+      "press": "Druk op",
+      "resources": "Hulpbronnen",
+      "docs": "Documentatie",
+      "api": "API",
+      "help": "Hulp",
+      "community": "Gemeenschap",
+      "status": "Status",
+      "legal": "Legaal",
+      "privacy": "Privacy",
+      "terms": "Gebruiksvoorwaarden",
+      "cookies": "Koekjes",
+      "security": "Beveiliging",
+      "copyright": "Auteursrecht © {year} REOS ONE. Alle rechten voorbehouden.",
+      "made_with": "Gemaakt met ❤️ door het REOS ONE"
+    },
+    "stats": {
+      "modules": "Bedrijfsmodules",
+      "languages": "Talen",
+      "trial": "Gratis proefperiode",
+      "price": "Om aan de slag te gaan"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Inloggen",
+      "subtitle": "Toegang tot uw REOS ONE",
+      "email": "Zakelijk e-mailadres",
+      "password": "Wachtwoord",
+      "remember": "Onthoud mij",
+      "forgot": "Wachtwoord vergeten?",
+      "submit": "Inloggen",
+      "no_account": "Nog geen account?",
+      "register": "Account aanmaken",
+      "sso": "Of ga verder met",
+      "google": "Googlen",
+      "microsoft": "Microsoft",
+      "error_invalid": "Onjuist e-mailadres of wachtwoord",
+      "error_locked": "Account vergrendeld, neem contact op met de beheerder"
+    },
+    "register": {
+      "title": "Maak uw account aan",
+      "subtitle": "Sluit u binnen enkele minuten aan bij REOS ONE",
+      "first_name": "Voornaam",
+      "last_name": "Naam",
+      "email": "Professionele e-mail",
+      "password": "Wachtwoord",
+      "confirm_password": "Bevestig wachtwoord",
+      "company": "Organisatie",
+      "role": "Jouw rol",
+      "terms_part1": "Ik accepteer  ",
+      "terms_link": "Gebruiksvoorwaarden",
+      "terms_part2": "  en  ",
+      "privacy_link": "Privacybeleid",
+      "terms_part3": "",
+      "marketing": "Ontvang productnieuws",
+      "submit": "Mijn account aanmaken",
+      "has_account": "Heeft u al een account?",
+      "login": "Inloggen",
+      "sso": "Of ga verder met",
+      "google": "Googlen",
+      "microsoft": "Microsoft",
+      "password_hint": "Minimaal 8 tekens",
+      "error_required": "Vul alle verplichte velden in",
+      "error_password_mismatch": "Wachtwoorden komen niet overeen",
+      "error_password_short": "Wachtwoord moet minimaal 8 tekens bevatten",
+      "error_terms": "U moet de gebruiksvoorwaarden accepteren",
+      "error_exists": "Er bestaat al een account met dit e-mailadres",
+      "error_weak_password": "Het wachtwoord moet 8 tekens, een hoofdletter, een cijfer en een symbool bevatten",
+      "success": "Account aangemaakt! Omleiding..."
+    },
+    "reset_password": {
+      "title": "Wachtwoord opnieuw instellen",
+      "subtitle": "Voer uw e-mailadres in om een resetlink te ontvangen",
+      "subtitle_sent": "Controleer je inbox",
+      "email": "Professionele e-mail",
+      "submit": "Stuur link",
+      "back_to_login": "Terug naar inloggen",
+      "success": "Als de e-mail bestaat, is er een resetlink verzonden",
+      "error": "Fout bij verzenden",
+      "check_email": "Er is een resetlink naar {email} verzonden",
+      "check_spam": "Controleer uw spam als u deze niet ziet",
+      "resend": "Link opnieuw verzenden",
+      "resent": "Link is succesvol geretourneerd",
+      "error_not_found": "Gebruiker niet gevonden.",
+      "login": "Inloggen"
+    },
+    "update_password": {
+      "title": "Nieuw wachtwoord",
+      "subtitle": "Vul hieronder uw nieuwe wachtwoord in",
+      "new_password": "Nieuw wachtwoord",
+      "confirm_password": "Bevestig wachtwoord",
+      "submit": "Wachtwoord bijwerken",
+      "success": "Wachtwoord succesvol bijgewerkt! Omleiding...",
+      "error_invalid_token": "Ongeldige of verlopen resetlink",
+      "error_missing_token": "Ontbrekende reset-token",
+      "error_required": "Vul alle velden in",
+      "error_password_mismatch": "Wachtwoorden komen niet overeen",
+      "error_password_short": "Wachtwoord moet minimaal 8 tekens bevatten",
+      "password_hint": "Minimaal 8 tekens",
+      "back_to_login": "Terug naar inloggen",
+      "login": "Inloggen"
+    },
+    "verify_email": {
+      "title": "Controleer uw e-mail",
+      "subtitle": "Wij verifiëren uw e-mailadres",
+      "subtitle_verifying": "Wacht terwijl we uw e-mail controleren",
+      "subtitle_success": "Uw e-mailadres is succesvol geverifieerd",
+      "subtitle_error": "Verificatielink is ongeldig of verlopen",
+      "subtitle_resend": "Er is een nieuwe verificatielink verzonden",
+      "verifying": "Je e-mail controleren...",
+      "verified": "E-mail succesvol geverifieerd!",
+      "failed": "Verificatie mislukt",
+      "success": "E-mail succesvol geverifieerd!",
+      "error_invalid_link": "Ongeldige verificatielink",
+      "error_expired": "Deze link is verlopen",
+      "resend_email": "Verificatie-e-mail opnieuw verzenden",
+      "resent": "Verificatie-e-mail geretourneerd",
+      "resent_message": "Er is een nieuwe verificatie-e-mail naar uw inbox verzonden",
+      "resend_again": "Opnieuw verzenden",
+      "register_again": "Registreer opnieuw",
+      "back_to_login": "Terug naar inloggen",
+      "login": "Inloggen",
+      "continue": "Ga verder naar het dashboard"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welkom bij REOS ONE",
+    "stats": {
+      "projects": "Actieve projecten",
+      "budget": "Totaal budget",
+      "spent": "Gemaakte kosten",
+      "progress": "Algemene vooruitgang",
+      "tasks": "Huidige taken",
+      "deadlines": "Vervaldata op 30 dagen",
+      "active_sites": "Actieve bouwplaatsen",
+      "team_members": "Teamleden"
+    },
+    "activity": {
+      "new_project": "Nieuw project gemaakt",
+      "permit_approved": "Vergunning verleend",
+      "budget_update": "Bijgewerkte begroting",
+      "site_visit": "Gepland plaatsbezoek"
+    },
+    "quick_actions": "Snelle acties",
+    "upcoming_deadlines": "Aankomende deadlines",
+    "no_activity": "Geen recente activiteit",
+    "no_deadlines": "Geen aanstaande deadlines",
+    "view_all": "Bekijk alles",
+    "subtitle": "Beheer uw projecten, uw grond en uw activiteiten in realtime.",
+    "export_report": "Rapport exporteren",
+    "new_project": "Nieuw project",
+    "recent_activity": "Recente activiteit",
+    "actions": {
+      "new_project": "Nieuw project",
+      "new_parcel": "Nieuw perceel",
+      "new_tender": "Nieuwe aanbesteding",
+      "new_budget": "Nieuwe begroting"
+    },
+    "deadline": {
+      "warning": "Binnenkort",
+      "info": "Binnenkort beschikbaar",
+      "normal": "Gepland"
+    }
+  },
+  "modules": {
+    "land": "Grond en percelen",
+    "finance": "Financiën en begroting",
+    "planning": "Planning en vergunningen",
+    "construction": "Bouw & Locatie",
+    "sales": "Marketing & Verkoop",
+    "management": "Verhuur & Vermogensbeheer",
+    "documents": "Documenten en archieven",
+    "analytics": "Analyse & BI",
+    "ai": "AI en automatisering",
+    "categories": {
+      "land": "Land",
+      "finance": "Financiën",
+      "planning": "Plannen",
+      "construction": "Bouw",
+      "sales": "Marketing",
+      "management": "Beheer",
+      "analytics": "Analyses"
+    }
+  },
+  "settings": {
+    "title": "Instellingen",
+    "profile": "Profiel",
+    "account": "Rekening",
+    "organization": "Organisatie",
+    "project": "Project",
+    "notifications": "Meldingen",
+    "appearance": "Uiterlijk",
+    "language": "Taal",
+    "timezone": "Tijdzone",
+    "currency": "Standaardvaluta",
+    "theme": {
+      "light": "Duidelijk",
+      "dark": "Donker",
+      "system": "Systeem"
+    },
+    "language_label": "Interfacetaal",
+    "save": "Wijzigingen opslaan",
+    "saved": "Opgeslagen wijzigingen"
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "mark_all_read": "Markeer alles als gelezen",
+    "empty": "Geen meldingen",
+    "types": {
+      "info": "Informatie",
+      "warning": "Let op",
+      "error": "Fout",
+      "success": "Succes",
+      "task": "Taak",
+      "deadline": "Deadline",
+      "mention": "Vermeld",
+      "comment": "Commentaar"
+    }
+  },
+  "errors": {
+    "403": "Toegang niet geautoriseerd",
+    "404": "Pagina niet gevonden",
+    "500": "Serverfout",
+    "network": "Verbindingsfout",
+    "unknown": "Onverwachte fout",
+    "go_home": "Terug naar home",
+    "refresh": "Vernieuw de pagina"
+  },
+  "validation": {
+    "required": "Dit veld is verplicht",
+    "email": "Ongeldig e-mailformaat",
+    "min_length": "Minimaal {count}-tekens",
+    "max_length": "Maximaal {count}-tekens",
+    "password_match": "Wachtwoorden komen niet overeen",
+    "password_strength": "Wachtwoord te zwak",
+    "unique": "Deze waarde bestaat al",
+    "date_future": "De datum moet in de toekomst liggen",
+    "date_past": "De datum moet in het verleden liggen",
+    "number_positive": "Moet een positief getal zijn",
+    "number_range": "Moet tussen {min} en {max} liggen"
+  },
+  "landParcels": {
+    "title": "Grond en percelen",
+    "subtitle": "Beheer grondverwerving, percelen en kadastrale kaarten",
+    "actions": {
+      "new_parcel": "Nieuw perceel",
+      "export": "Exporteren",
+      "settings": "Instellingen",
+      "view_on_map": "Zie op kaart",
+      "edit": "Bewerken",
+      "valuation": "Evaluatie",
+      "documents": "Documenten",
+      "undo": "Annuleer",
+      "redo": "Opnieuw uitvoeren",
+      "clear": "Duidelijk",
+      "cancel_draw": "Tekening annuleren",
+      "draw_parcel": "Teken de plot",
+      "back_to_list": "Terug naar lijst",
+      "create_parcel": "Maak het perceel",
+      "saving": "Registratie...",
+      "cancel": "Annuleer",
+      "save": "Opslaan"
+    },
+    "stats": {
+      "total_parcels": "Totaal percelen",
+      "acquired": "Verworven",
+      "in_progress": "In uitvoering",
+      "total_area": "Totale oppervlakte"
+    },
+    "filters": {
+      "title": "Filters",
+      "search": "Zoeken",
+      "search_placeholder": "Referentie, kadaster, adres...",
+      "status": "Status"
+    },
+    "status": {
+      "all": "Alle statussen",
+      "prospecting": "Prospectie",
+      "under_negotiation": "Onder onderhandeling",
+      "due_diligence": "Due diligence",
+      "acquired": "Verworven",
+      "disposed": "Afgestaan",
+      "archived": "Gearchiveerd"
+    },
+    "list": {
+      "title": "Percelen",
+      "empty": "Geen percelen gevonden",
+      "empty_description": "Creëer uw eerste plot of pas uw filters aan"
+    },
+    "map": {
+      "title": "Kaartweergave",
+      "geolocation_error": "Kan uw locatie niet herstellen",
+      "draw_instructions": "Klik op de kaart om de grenzen van het perceel te tekenen. Dubbelklik of klik op het eerste punt om de polygoon te sluiten.",
+      "draw_help_title": "Hulp bij tekenen",
+      "draw_help_1": "Klik om punten aan de polygoon toe te voegen",
+      "draw_help_2": "Dubbelklik op het laatste punt om de vorm te sluiten",
+      "draw_help_3": "Gebruik Ongedaan maken/Opnieuw om fouten te herstellen",
+      "draw_help_4": "De polygoon moet minimaal 3 punten hebben"
+    },
+    "fields": {
+      "reference": "Referentie",
+      "cadastre": "Kadastrale referentie",
+      "address": "Adres",
+      "area": "Gebied",
+      "status": "Status",
+      "acquisition_price": "Overnameprijs",
+      "current_value": "Huidige waarde",
+      "appreciation": "Toegevoegde waarde",
+      "acquisition_date": "Datum van overname",
+      "street": "Straat",
+      "street_placeholder": "Straatnummer en naam",
+      "city": "Stad",
+      "city_placeholder": "Stad",
+      "postal_code": "Postcode",
+      "postal_code_placeholder": "Postcode",
+      "country": "Land",
+      "country_placeholder": "Land",
+      "parcel_type": "Soort perceel",
+      "select_type": "Selecteer een type",
+      "select_status": "Selecteer een status",
+      "notes": "Opmerkingen",
+      "notes_placeholder": "Optionele opmerkingen...",
+      "reference_placeholder": "Bijv.: PARC-2024-001",
+      "cadastre_placeholder": "Bijvoorbeeld: 075 112 00 AB 123",
+      "price_placeholder": "Bedrag in EUR",
+      "area_sqm": "Oppervlakte (m²)",
+      "centroid": "zwaartepunt",
+      "vertices": "Topconferenties"
+    },
+    "detail": {
+      "title": "Pakketdetails",
+      "basic_info": "Algemene informatie",
+      "financial": "Financiële informatie",
+      "actions": "Acties",
+      "close": "Sluiten"
+    },
+    "form": {
+      "basic_info": "Basisinformatie",
+      "basic_info_description": "Referentie, kadaster, type en status van het perceel",
+      "address_info": "Adres",
+      "address_info_description": "Precieze locatie van het perceel",
+      "financial_info": "Financiële informatie",
+      "financial_info_description": "Aankoopprijs, actuele waarde en aanschafdatum",
+      "geometry_info": "Geometrie",
+      "geometry_info_description": "Teken de plot op de satellietkaart",
+      "new_parcel": "Nieuw perceel"
+    },
+    "preview": {
+      "title": "Overzicht",
+      "not_set": "Ongedefinieerd"
+    },
+    "validation": {
+      "reference_required": "De verwijzing is verplicht",
+      "cadastre_required": "De kadastrale referentie is verplicht",
+      "geometry_required": "De geometrie van de plot is verplicht",
+      "city_required": "De stad is vereist",
+      "postal_code_required": "Postcode is vereist",
+      "positive_price": "De prijs moet positief zijn",
+      "submit_error": "Fout bij aanmaken pakket"
+    },
+    "type": {
+      "land": "Kale grond",
+      "building": "Gebouwd",
+      "mixed": "Gemengd",
+      "agricultural": "Agrarisch",
+      "commercial": "Commercieel",
+      "industrial": "Industrieel",
+      "residential": "Residentieel"
+    }
+  },
+  "finance": {
+    "title": "Financiën en begroting",
+    "welcome": "Welkom bij de sectie Financiën en begroting",
+    "budget_overview": "Budgetoverzicht",
+    "total_budget": "Totaal budget",
+    "annual_projection": "Jaarlijkse projectie",
+    "revenue_chart": "Inkomen",
+    "no_data": "Geen gegevens beschikbaar",
+    "recent_transactions": "Recente transacties",
+    "financial_kpis": "Belangrijkste financiële indicatoren",
+    "gross_margin": "Bruto marge",
+    "burn_rate": "Verbruikspercentage",
+    "runway": "Periode van aanwezigheid",
+    "currencies_supported": "Ondersteunde valuta's",
+    "stats": {
+      "budget_total": "Totaal budget",
+      "revenue": "Inkomen",
+      "expenses": "Kosten",
+      "cash_flow": "Contant geld"
+    },
+    "actions": {
+      "new_budget": "Nieuwe begroting",
+      "view_reports": "Bekijk rapporten",
+      "manage_projects": "Beheer projecten",
+      "export_data": "Gegevens exporteren"
+    },
+    "transactions": {
+      "parcel_1": "Aankoop perceel",
+      "rent_collect": "Huur ontvangen",
+      "service_prov": "Dienst verleend",
+      "grant_received": "Subsidie ontvangen"
+    }
+  },
+  "landAcquisition": {
+    "title": "Grondverwerving",
+    "description": "Overnameproces, due diligence, onderhandeling",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "landZoning": {
+    "title": "Bestemmingsplannen en regelgeving",
+    "description": "PLU, POS, erfdienstbaarheden, wettelijke beperkingen",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "financeAccounting": {
+    "title": "Projectboekhouding",
+    "description": "Kostenberekening, toewijzingen, afstemmingen",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "financeCashflow": {
+    "title": "Cash & Cashflow",
+    "description": "Cashflow, prognoses, kredietlijnen",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "financeInvoices": {
+    "title": "Facturering en betalingen",
+    "description": "Leveranciers-/klantfacturen, deadlines, betalingen",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "financeTax": {
+    "title": "Belastingen & BTW",
+    "description": "Btw-aangiften, lokale belastingen, optimalisatie",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "planningMaster": {
+    "title": "Masterplan",
+    "description": "Massaplan, programmering, algehele fasering",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "planningPermits": {
+    "title": "Vergunningen & Autorisaties",
+    "description": "Bouwvergunningen, aangiften, vergunningen",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "planningDesign": {
+    "title": "Ontwerp en studies",
+    "description": "Technische studies, architectuur, techniek",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "planningBim": {
+    "title": "BIM-modellering",
+    "description": "3D-modellen, conflictdetectie, coördinatie",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "constructionTenders": {
+    "title": "Aanbestedingen",
+    "description": "DCE, advies, analyse van aanbiedingen, toeschrijving",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "constructionContracts": {
+    "title": "Contracten en markten",
+    "description": "Beheer van markten, amendementen, recepties",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "constructionSite": {
+    "title": "Locatiebewaking",
+    "description": "Sitelogboeken, OPR, notulen, uitvoeringsschema",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "constructionQuality": {
+    "title": "Kwaliteit & Veiligheid",
+    "description": "QHSE, controles, non-conformiteiten, PPSPS",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "constructionProcurement": {
+    "title": "Inkoop en benodigdheden",
+    "description": "Behoeften, bestellingen, ontvangstbewijzen, voorraden",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "salesMarketing": {
+    "title": "Marketing en promotie",
+    "description": "Campagnes, leads, verkoopmateriaal, evenementen",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "salesReservations": {
+    "title": "Reserveringen & Verkoop",
+    "description": "Verkooproosters, reserveringen, reserveringscontracten",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "salesDelivery": {
+    "title": "Levering en after-sales service",
+    "description": "Voorlevering, levering, garanties, after-sales service",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "salesCrm": {
+    "title": "Klant-CRM",
+    "description": "Klantenbestand, geschiedenis, loyaliteit, herinneringen",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "managementLeases": {
+    "title": "Lease en verhuur",
+    "description": "Beheer van huurcontracten, huurprijzen, indexaties, verlengingen",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "managementMaintenance": {
+    "title": "Onderhoud & Interventies",
+    "description": "Tickets, interventies, onderhoudscontracten",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "managementAssets": {
+    "title": "Erfgoed en bezittingen",
+    "description": "Inventarisatie van activa, waardering, overdrachten",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "documentsGed": {
+    "title": "GED & Documenten",
+    "description": "Elektronisch beheer, versiebeheer, delen, handtekening",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "documentsCompliance": {
+    "title": "Naleving en audits",
+    "description": "Regelgeving, certificeringen, audits, risico’s",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "analyticsDashboard": {
+    "title": "Dashboards",
+    "description": "KPI's, indicatoren, managementrapportage",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "analyticsBi": {
+    "title": "Bedrijfsinformatie",
+    "description": "Geavanceerde analyses, datamining, voorspellend",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "adminOrganizations": {
+    "title": "Organisaties",
+    "description": "Multi-tenant, instellingen, facturering",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "adminUsers": {
+    "title": "Gebruikers en rollen",
+    "description": "Gebruikersbeheer, RBAC/ABAC, uitnodigingen",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "adminIntegrations": {
+    "title": "Integraties en API's",
+    "description": "Connectors, webhooks, API-sleutels, SSO",
+    "status": {
+      "planning": "Plannen",
+      "in_progress": "In uitvoering",
+      "completed": "Klaar",
+      "validated": "Gevalideerd"
+    },
+    "actions": {
+      "new": "Nieuw",
+      "view": "Zie",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "export": "Exporteren"
+    }
+  },
+  "sidebar": {
+    "open_menu": "Menu openen",
+    "main_navigation": "Hoofdnavigatie",
+    "expand_sidebar": "Zijbalk uitvouwen",
+    "collapse_sidebar": "Minimaliseer zijbalk",
+    "modules": "Modules",
+    "general": "Algemeen",
+    "dashboard": "Dashboard",
+    "projects": "Projecten",
+    "account": "Rekening",
+    "profile": "Profiel",
+    "settings": "Instellingen",
+    "sign_out": "Uitloggen"
+  },
+  "billing": {
+    "title": "Prijzen",
+    "subtitle": "Zes abonnementen, een gratis proefperiode van 72 uur.",
+    "toggle": {
+      "monthly": "Maandelijks",
+      "annual": "Jaarlijks"
+    },
+    "trial": {
+      "cta": "Start mijn gratis proefperiode",
+      "period": "3 dagen",
+      "price": "€ 0"
+    },
+    "choose": "Kies deze formule",
+    "contactSales": "Neem contact op met Verkoop",
+    "limits": {
+      "users": "Gebruikers",
+      "projects": "Actieve projecten",
+      "storage": "Opslag (GB)"
+    },
+    "annualNote": "Betaling gelijk aan 10 maandelijkse betalingen (2 maanden gratis).",
+    "annual": {
+      "total": "Jaarlijks totaal",
+      "equivalent": "Maandelijks equivalent",
+      "savings": "Economie"
+    },
+    "promo": {
+      "badge": "-50%",
+      "oldPrice": "Publieke prijs",
+      "promoPrice": "Promotionele prijs",
+      "economy": "Economie"
+    },
+    "faq": {
+      "title": "Veelgestelde vragen over bedrijven",
+      "items": [
+        {
+          "q": "Is de gratis proefperiode gratis?",
+          "a": "Ja. De proefperiode duurt 72 uur en er worden geen betalingen vooraf geladen."
+        },
+        {
+          "q": "Kan ik de formule wijzigen?",
+          "a": "Ja. Upgrades worden pro rata berekend, downgrades worden van kracht op de eerstvolgende vervaldatum."
+        },
+        {
+          "q": "Is de prijs van Business Plus promotie?",
+          "a": "Ja, -50%: € 124,75 in plaats van € 249,50, afhankelijk van de door de Super Admin geconfigureerde periode."
+        }
+      ]
+    },
+    "conditions": {
+      "subscription": "Abonnementen worden maandelijks of jaarlijks gefactureerd (10 maandelijkse betalingen, 2 maanden gratis). De weergegeven prijzen zijn in euro's (EUR) exclusief belastingen.",
+      "cancellation": "Annulering is te allen tijde mogelijk. Gegevens worden bewaard in overeenstemming met het bewaarbeleid."
+    },
+    "limitsTitle": "Vergelijking van quota",
+    "conditionsTitle": "Abonnement- en beëindigingsvoorwaarden",
+    "customQuote": "Op offerte",
+    "perMonth": "/ maand",
+    "unlimited": "Onbeperkt?"
+  },
+  "header": {
+    "open_sidebar": "Navigatie openen",
+    "search_placeholder": "Zoek naar een project, een document, een module…",
+    "search": "Zoeken",
+    "language": "Taal",
+    "select_language": "Taal selecteren",
+    "notifications": "Meldingen",
+    "mark_all_read": "Markeer alles als gelezen",
+    "no_notifications": "Geen meldingen",
+    "view_all": "Bekijk alles",
+    "user_menu": "Gebruikersmenu",
+    "profile": "Mijn rekening",
+    "settings": "Instellingen",
+    "sign_out": "Uitloggen",
+    "light_mode": "Duidelijke modus",
+    "dark_mode": "Donkere modus"
+  }
+}

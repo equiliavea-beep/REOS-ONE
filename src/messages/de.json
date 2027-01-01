@@ -1,0 +1,1344 @@
+{
+  "common": {
+    "loading": "Laden...",
+    "error": "Es ist ein Fehler aufgetreten",
+    "retry": "Versuchen Sie es erneut",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "create": "Erstellen",
+    "search": "Suchen",
+    "filter": "Filtern",
+    "sort": "Sortieren",
+    "export": "Exportieren",
+    "import": "Importieren",
+    "print": "Drucken",
+    "share": "Teilen",
+    "download": "Herunterladen",
+    "upload": "Herunterladen",
+    "close": "Schließen",
+    "open": "Offen",
+    "view": "Siehe",
+    "details": "Details",
+    "back": "Rückkehr",
+    "next": "Als nächstes",
+    "previous": "Zurück",
+    "confirm": "Bestätigen",
+    "yes": "Ja",
+    "no": "Nein",
+    "ok": "Okay",
+    "copyright": "Copyright © {year} REOS ONE. Alle Rechte vorbehalten."
+  },
+  "nav": {
+    "dashboard": "Übersicht",
+    "projects": "Projekte",
+    "land": "Grundstücke und Grundstücke",
+    "finance": "Finanzen und Budget",
+    "planning": "Planung und Genehmigung",
+    "construction": "Bau & Baustelle",
+    "sales": "Marketing & Vertrieb",
+    "management": "Vermietung und Vermögensverwaltung",
+    "documents": "Dokumente und Archive",
+    "analytics": "Analytik und BI",
+    "ai": "KI & Automatisierung",
+    "admin": "Verwaltung",
+    "settings": "Einstellungen",
+    "profile": "Profil",
+    "notifications": "Benachrichtigungen",
+    "help": "Hilfe",
+    "logout": "Abmelden",
+    "features": "Funktionen",
+    "modules": "Module",
+    "benefits": "Vorteile",
+    "pricing": "Preise",
+    "login": "Anmelden",
+    "trial": "Kostenlose Testversion",
+    "about": "Über",
+    "services": "Dienstleistungen",
+    "contact": "Kontakt"
+  },
+  "landing": {
+    "hero": {
+      "title_line1": "REOS ONE",
+      "title_line2": "Die All-in-One-Immobilienplattform",
+      "description": "Verwalten Sie den Erwerb, die Verwaltung und die Monetarisierung Ihres Immobilienvermögens über eine einzige Plattform",
+      "badge": "All-in-One-Immobilienplattform",
+      "cta_primary": "Starten Sie kostenlos durch",
+      "cta_secondary": "Kontaktieren Sie das Team",
+      "trust_1": "Kostenlose Testversion 72 Stunden",
+      "trust_2": "Ohne Bankkarte",
+      "trust_3": "9 Sprachen verfügbar",
+      "trust_4": "Lokaler KI-Assistent (DSGVO)",
+      "scroll_down": "Pfeil nach unten"
+    },
+    "features": {
+      "badge": "Warum REOS ONE wählen?",
+      "section_title_line1": "Module, die abdecken",
+      "section_title_line2": "Alle Aspekte Ihres",
+      "section_description": "Vom Grundstückserwerb über das Finanzmanagement bis hin zum Bau bietet REOS ONE eine komplette Suite von 31 integrierten Modulen, die für jede Phase Ihres Immobilienprojekts konzipiert sind.",
+      "land": {
+        "title": "Grundstücke und Grundstücke",
+        "desc": "Komplette Grundstücksverwaltung: Erwerb, Grundstücke, Kataster, Google Maps-Kartierung, Machbarkeitsstudien."
+      },
+      "finance": {
+        "title": "Finanzen und Budget",
+        "desc": "Budgetierung in mehreren Währungen, Kostenverfolgung, Cashflow, Rechnungsstellung, Mehrwertsteuer, Finanzberichterstattung in Echtzeit."
+      },
+      "planning": {
+        "title": "Planung und Genehmigung",
+        "desc": "Verwaltung von Genehmigungen, Genehmigungen, PLU, Auswirkungsstudien, Regulierungskalender, städtische Compliance."
+      },
+      "construction": {
+        "title": "Bau & Baustelle",
+        "desc": "Fortschrittsüberwachung, Empfangsbericht, Chargenverwaltung, Subunternehmer, Planung, Qualität, HSE-Sicherheit."
+      },
+      "sales": {
+        "title": "Marketing & Vertrieb",
+        "desc": "Immobilien-CRM, Preislisten, Reservierungen, notarielle Urkunden, Mandate, Portalverteilung, elektronische Signatur."
+      },
+      "management": {
+        "title": "Vermietung und Vermögensverwaltung",
+        "desc": "Leasing, Mieten, Gebühren, Mahnungen, Inventar, Wartung, Vermögensbewertung, Anlegerberichterstattung."
+      },
+      "documents": {
+        "title": "Dokumente und Archive",
+        "desc": "EDM mit Versionierung, Metadaten, Volltextsuche, elektronische Signatur, digitaler Safe, DSGVO-Konformität."
+      },
+      "analytics": {
+        "title": "Analytik und BI",
+        "desc": "Anpassbare Dashboards, Immobilien-KPIs, Marktinformationen, KI-Prognosen, automatisierte Exporte."
+      },
+      "ai": {
+        "title": "KI & Automatisierung",
+        "desc": "Automatische Schätzung, Anomalieerkennung, Berichterstellung, Gesprächsassistent, intelligente Arbeitsabläufe."
+      }
+    },
+    "about": {
+      "badge": "Über REOS ONE",
+      "section_title_line1": "Wir glauben daran",
+      "section_title_line2": "Immobilieninnovation",
+      "description": "REOS ONE transformiert die Immobilienverwaltung mit einer einheitlichen Plattform, die Akquise, Finanzen, Planung, Bau, Marketing und Mietverwaltung integriert. Unsere Mission ist es, Entwickler, Investoren und Immobilienverwalter auf dem Weg zu einer zentralen Betriebsführung zu unterstützen.",
+      "benefit_1": "Integrierte Suite mit 31 Modulen",
+      "benefit_2": "All-in-One-Management",
+      "benefit_3": "Sichtbarkeit in Echtzeit",
+      "benefit_4": "Globale Skalierbarkeit",
+      "cta": "Entdecken Sie die Plattform",
+      "dashboard": {
+        "projects": "Aktive Projekte",
+        "active": "Aktiv",
+        "budget": "Budget",
+        "teams": "Mannschaften",
+        "complete": "Fertig"
+      }
+    },
+    "modules": {
+      "badge": "Unsere 31 Module",
+      "section_title_line1": "Komplette Module für",
+      "section_title_line2": "Jede Phase des Projekts",
+      "section_description": "31 Spezialmodule decken den gesamten Immobilienlebenszyklus ab, vom Grundstück bis zur automatisierten KI.",
+      "modules_count": "31 Module",
+      "land": {
+        "landAcquisition": {
+          "name": "Landerwerb",
+          "desc": "Verwalten Sie Grundstückskäufe, Due Diligence und Verhandlungen mit vollständiger Rückverfolgbarkeit"
+        },
+        "landParcels": {
+          "name": "Grundstücksverwaltung",
+          "desc": "Verfolgen und verwalten Sie Ihre Grundstücke mit Katasterkartierung und Fortschrittsüberwachung"
+        },
+        "landZoning": {
+          "name": "Zoneneinteilung und Vorschriften",
+          "desc": "Einhaltung von Stadtplanungsvorschriften, PLU, POS und Verwaltung von Dienstbarkeiten"
+        }
+      },
+      "finance": {
+        "financeAccounting": {
+          "name": "Projektbuchhaltung",
+          "desc": "Kostenrechnung, Zuteilungen, Projektabstimmungen"
+        },
+        "financeCashflow": {
+          "name": "Cash & Cashflow",
+          "desc": "Cashflow, Liquiditätsprognose und Kreditlinienmanagement"
+        },
+        "financeInvoices": {
+          "name": "Abrechnung und Zahlungen",
+          "desc": "Lieferanten-/Kundenrechnungen, Fristen und Zahlungsüberwachung"
+        },
+        "financeTax": {
+          "name": "Steuern und Mehrwertsteuer",
+          "desc": "Umsatzsteuererklärungen, lokale Besteuerung und Steueroptimierung"
+        }
+      },
+      "planning": {
+        "planningMaster": {
+          "name": "Masterplan",
+          "desc": "Masterplan, Phasenprogrammierung und langfristige globale Strategie"
+        },
+        "planningPermits": {
+          "name": "Genehmigungen und Genehmigungen",
+          "desc": "Baugenehmigungsanträge, Erklärungen und behördliche Genehmigungen"
+        },
+        "planningDesign": {
+          "name": "Design & Studien",
+          "desc": "Technische Studien, Architektur und detailliertes Engineering"
+        },
+        "planningBim": {
+          "name": "BIM-Modellierung",
+          "desc": "3D-Modellierung, Konflikterkennung und interdisziplinäre Koordination"
+        }
+      },
+      "sales": {
+        "salesMarketing": {
+          "name": "Vertrieb und Marketing",
+          "desc": "Marketingkampagnen, Leadgenerierung und Vertriebsstrategie"
+        },
+        "salesContracts": {
+          "name": "Vertragsmanagement",
+          "desc": "Vertragsmodell, Verhandlung und Überwachung kommerzieller Verpflichtungen"
+        },
+        "salesAfterSales": {
+          "name": "After-Sales",
+          "desc": "Kundenbetreuung, Loyalität und After-Sales-Beziehungen"
+        }
+      },
+      "management": {
+        "managementLeases": {
+          "name": "Mietverwaltung",
+          "desc": "Komplette Mietverwaltung, Mietüberwachung und Kommunikation mit den Mietern"
+        },
+        "managementMaintenance": {
+          "name": "Wartungsmanagement",
+          "desc": "Wartungsplanung, technische Eingriffe und Anlagenüberwachung"
+        },
+        "managementAssets": {
+          "name": "Vermögensverwaltung",
+          "desc": "Vermögenskatalog, Wertermittlung und Abschreibung"
+        }
+      },
+      "documents": {
+        "documentsGed": {
+          "name": "GED & Archive",
+          "desc": "Elektronische Dokumentenverwaltung, Indizierung und sichere Archivierung"
+        },
+        "documentsCompliance": {
+          "name": "Dokumentationskonformität",
+          "desc": "Einhaltung gesetzlicher Standards und regulatorischer Compliance von Dokumenten"
+        }
+      },
+      "analytics": {
+        "analyticsBi": {
+          "name": "Analytik und BI",
+          "desc": "Erweiterte Visualisierungen, KPI-Dashboards und strategisches Reporting"
+        },
+        "analyticsAi": {
+          "name": "KI-Analyse",
+          "desc": "Prädiktive Erkenntnisse, Trendanalysen und KI-gesteuerte Empfehlungen"
+        }
+      },
+      "ai": {
+        "aiAssistant": {
+          "name": "KI-Assistent",
+          "desc": "Konversationsassistent, der Ihre Fragen beantwortet und Sie bei Ihren Handlungen unterstützt"
+        },
+        "aiAutomation": {
+          "name": "KI-Automatisierung",
+          "desc": "Automatisierte Arbeitsabläufe, Berichte und sich wiederholende Aufgaben"
+        }
+      },
+      "categories": {
+        "documents": {
+          "name": "Dokumente und Archive",
+          "desc": "Elektronische Dokumentenverwaltung, Indizierung und sichere Archivierung"
+        },
+        "ai": {
+          "name": "KI & Automatisierung",
+          "desc": "Automatische Schätzung, Anomalieerkennung, Berichterstellung, Gesprächsassistent, intelligente Arbeitsabläufe"
+        }
+      },
+      "open_module": "Modul öffnen"
+    },
+    "benefits": {
+      "badge": "Vorteile von REOS ONE",
+      "section_title_line1": "Für Ihren Erfolg konzipiert",
+      "section_title_line2": "Passende Lösungen für jede Herausforderung",
+      "section_description": "Von der Flexibilität mehrerer Organisationen bis hin zu Unternehmenssicherheit, Zusammenarbeit in Echtzeit und globaler Skalierbarkeit – unsere Plattform wächst mit Ihnen.",
+      "collaboration_desc": "Arbeiten Sie in Echtzeit an Ihren Projektdokumenten mit Teams und Partnern zusammen, mit gemeinsamer Bearbeitung, Diskussionsthreads nach Entität und Echtzeitpräsenz.",
+      "multi_tenant": "Nativer Multi-Tenant",
+      "multi_tenant_desc": "Multiorganisationsarchitektur mit strikter Datenisolierung, flexibler Hierarchie (Gruppe, Tochtergesellschaft, Projekt).",
+      "i18n": "9 Sprachen unterstützt",
+      "i18n_desc": "FR/EN/ES/DE/IT/PT/NL/PL/AR mit RTL für Arabisch. Vollständige Schnittstellenübersetzungen + Geschäftsinhalte.",
+      "api_first": "API-first und Headless",
+      "api_first_desc": "REST + GraphQL + Webhooks. Integration von ERP, CRM, BI, Portalen. TypeScript/Python SDK. OpenAPI-Dokumentation.",
+      "security": "Sicherheit auf Unternehmensniveau",
+      "security_desc": "Kommentare, Erwähnungen, Push-Benachrichtigungen, Anwesenheit, gemeinsame Bearbeitung von Dokumenten, Diskussionsthreads nach Entität.",
+      "collaboration": "Zusammenarbeit in Echtzeit",
+      "scalable": "Skalierbar und effizient",
+      "scalable_desc": "Serverlose Architektur, verteilter Cache, globales CDN, automatische Skalierung. Reaktionszeit <100 ms P95."
+    },
+    "pricing": {
+      "badge": "Wählen Sie Ihren Plan",
+      "section_title_line1": "Formeln angepasst an",
+      "section_title_line2": "Jede Teamgröße",
+      "section_description": "Wählen Sie den Plan aus, der Ihren Anforderungen entspricht. Alle Pläne beinhalten eine dreitägige kostenlose Testversion.",
+      "trial": {
+        "name": "3-Tage-Testversion",
+        "period": "3 Tage",
+        "description": "Entdecken Sie REOS ONE unverbindlich",
+        "features": [
+          "Voller Zugang für 3 Tage"
+        ],
+        "cta": "Starten Sie die Testversion"
+      },
+      "individual": {
+        "name": "Individuell",
+        "period": "9,50 €/Monat",
+        "description": "Ideal für Einzelpersonen und Freiberufler",
+        "features": [
+          "Zugang zum Landmodul + Support per E-Mail"
+        ],
+        "cta": "Abonnieren"
+      },
+      "professional": {
+        "name": "Professionell",
+        "period": "29,50 €/Monat",
+        "description": "Für Immobilienprofis",
+        "features": [
+          "Alle Module + vorrangiger Support"
+        ],
+        "cta": "Abonnieren"
+      },
+      "business": {
+        "name": "Geschäft",
+        "period": "89,50 € / Monat",
+        "description": "Für wachsende Unternehmen",
+        "features": [
+          "Komplettes Modul + Teammanagement + Schulung"
+        ],
+        "cta": "Abonnieren"
+      },
+      "businessPlus": {
+        "name": "Business Plus",
+        "period": "124,75 € / Monat",
+        "description": "Premium-Angebot mit allen Aufbaumodulen",
+        "features": [
+          "Komplettes Modul + Support-Priorität + spezielle Schulung"
+        ],
+        "promo": "",
+        "cta": "Abonnieren"
+      },
+      "enterprise": {
+        "name": "Unternehmen",
+        "price": "Auf Zitat",
+        "description": "Maßgeschneiderte Lösung für große Organisationen",
+        "features": [
+          "Komplettes Modul + dedizierter Support + personalisiertes SLA"
+        ],
+        "cta": "Fordern Sie ein Angebot an"
+      },
+      "popular": "Am beliebtesten",
+      "view_all": "Alle Pläne ansehen"
+    },
+    "cta": {
+      "section_title_line1": "Bereit zur Transformation",
+      "section_title_line2": "Ihre Immobilie",
+      "section_description": "Erstellen Sie Ihren Raum in wenigen Minuten und erkunden Sie die 31 Module mit einer kostenlosen 72-Stunden-Testversion, ohne Kreditkarte.",
+      "primary": "Starten Sie kostenlos",
+      "secondary": "Sprechen Sie mit einem Berater"
+    },
+    "footer": {
+      "description": "REOS ONE – Plattform für Immobilien- und Baumanagement",
+      "product": "Produkt",
+      "changelog": "Versionsgeschichte",
+      "roadmap": "Roadmap",
+      "pricing": "Preise",
+      "company": "Geschäft",
+      "blog": "Blog",
+      "careers": "Karrieren",
+      "press": "Drücken Sie",
+      "resources": "Ressourcen",
+      "docs": "Dokumentation",
+      "api": "API",
+      "help": "Hilfe",
+      "community": "Gemeinschaft",
+      "status": "Status",
+      "legal": "Legal",
+      "privacy": "Privatsphäre",
+      "terms": "Nutzungsbedingungen",
+      "cookies": "Kekse",
+      "security": "Sicherheit",
+      "copyright": "Copyright © {year} REOS ONE. Alle Rechte vorbehalten.",
+      "made_with": "Hergestellt mit ❤️ vom REOS ONE"
+    },
+    "stats": {
+      "modules": "Business-Module",
+      "languages": "Sprachen",
+      "trial": "Kostenlose Testversion",
+      "price": "Um anzufangen"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Anmelden",
+      "subtitle": "Greifen Sie auf Ihren REOS ONE zu",
+      "email": "Geschäftliche E-Mail",
+      "password": "Passwort",
+      "remember": "Erinnere dich an mich",
+      "forgot": "Passwort vergessen?",
+      "submit": "Anmelden",
+      "no_account": "Noch kein Konto?",
+      "register": "Konto erstellen",
+      "sso": "Oder fahren Sie fort mit",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "error_invalid": "Falsche E-Mail-Adresse oder falsches Passwort",
+      "error_locked": "Konto gesperrt, wenden Sie sich an den Administrator"
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "subtitle": "Treten Sie REOS ONE in wenigen Minuten bei",
+      "first_name": "Vorname",
+      "last_name": "Name",
+      "email": "Professionelle E-Mail",
+      "password": "Passwort",
+      "confirm_password": "Passwort bestätigen",
+      "company": "Organisation",
+      "role": "Deine Rolle",
+      "terms_part1": "Ich akzeptiere  ",
+      "terms_link": "Nutzungsbedingungen",
+      "terms_part2": "  und  ",
+      "privacy_link": "Datenschutzrichtlinie",
+      "terms_part3": "",
+      "marketing": "Erhalten Sie Produktneuigkeiten",
+      "submit": "Mein Konto erstellen",
+      "has_account": "Sie haben bereits ein Konto?",
+      "login": "Anmelden",
+      "sso": "Oder fahren Sie fort mit",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "password_hint": "Mindestens 8 Zeichen",
+      "error_required": "Bitte füllen Sie alle Pflichtfelder aus",
+      "error_password_mismatch": "Passwörter stimmen nicht überein",
+      "error_password_short": "Das Passwort muss mindestens 8 Zeichen enthalten",
+      "error_terms": "Sie müssen die Nutzungsbedingungen akzeptieren",
+      "error_exists": "Es existiert bereits ein Konto mit dieser E-Mail",
+      "error_weak_password": "Das Passwort muss 8 Zeichen, einen Großbuchstaben, eine Zahl und ein Symbol enthalten",
+      "success": "Konto erfolgreich erstellt! Weiterleitung..."
+    },
+    "reset_password": {
+      "title": "Passwort zurücksetzen",
+      "subtitle": "Geben Sie Ihre E-Mail-Adresse ein, um einen Link zum Zurücksetzen zu erhalten",
+      "subtitle_sent": "Überprüfen Sie Ihren Posteingang",
+      "email": "Professionelle E-Mail",
+      "submit": "Link senden",
+      "back_to_login": "Zurück zur Anmeldung",
+      "success": "Wenn die E-Mail vorhanden ist, wurde ein Link zum Zurücksetzen gesendet",
+      "error": "Fehler beim Senden",
+      "check_email": "Ein Reset-Link wurde an {email} gesendet",
+      "check_spam": "Überprüfen Sie Ihren Spam, wenn Sie ihn nicht sehen",
+      "resend": "Link erneut senden",
+      "resent": "Der Link wurde erfolgreich zurückgegeben",
+      "error_not_found": "Benutzer nicht gefunden.",
+      "login": "Melden Sie sich an"
+    },
+    "update_password": {
+      "title": "Neues Passwort",
+      "subtitle": "Geben Sie unten Ihr neues Passwort ein",
+      "new_password": "Neues Passwort",
+      "confirm_password": "Passwort bestätigen",
+      "submit": "Passwort aktualisieren",
+      "success": "Passwort erfolgreich aktualisiert! Weiterleitung...",
+      "error_invalid_token": "Ungültiger oder abgelaufener Link zum Zurücksetzen",
+      "error_missing_token": "Fehlendes Reset-Token",
+      "error_required": "Bitte füllen Sie alle Felder aus",
+      "error_password_mismatch": "Passwörter stimmen nicht überein",
+      "error_password_short": "Das Passwort muss mindestens 8 Zeichen enthalten",
+      "password_hint": "Mindestens 8 Zeichen",
+      "back_to_login": "Zurück zur Anmeldung",
+      "login": "Melden Sie sich an"
+    },
+    "verify_email": {
+      "title": "Überprüfen Sie Ihre E-Mails",
+      "subtitle": "Wir verifizieren Ihre E-Mail-Adresse",
+      "subtitle_verifying": "Warten Sie, während wir Ihre E-Mails überprüfen",
+      "subtitle_success": "Ihre E-Mail-Adresse wurde erfolgreich bestätigt",
+      "subtitle_error": "Der Bestätigungslink ist ungültig oder abgelaufen",
+      "subtitle_resend": "Ein neuer Bestätigungslink wurde gesendet",
+      "verifying": "Ich prüfe Ihre E-Mails...",
+      "verified": "E-Mail erfolgreich bestätigt!",
+      "failed": "Die Überprüfung ist fehlgeschlagen",
+      "success": "E-Mail erfolgreich bestätigt!",
+      "error_invalid_link": "Ungültiger Bestätigungslink",
+      "error_expired": "Dieser Link ist abgelaufen",
+      "resend_email": "Bestätigungs-E-Mail erneut senden",
+      "resent": "Bestätigungs-E-Mail zurückgegeben",
+      "resent_message": "Eine neue Bestätigungs-E-Mail wurde an Ihren Posteingang gesendet",
+      "resend_again": "Nochmals senden",
+      "register_again": "Registrieren Sie sich erneut",
+      "back_to_login": "Zurück zum Login",
+      "login": "Melden Sie sich an",
+      "continue": "Weiter zum Dashboard"
+    }
+  },
+  "dashboard": {
+    "title": "Armaturenbrett",
+    "welcome": "Willkommen bei REOS ONE",
+    "stats": {
+      "projects": "Aktive Projekte",
+      "budget": "Gesamtbudget",
+      "spent": "Angefallene Kosten",
+      "progress": "Gesamtfortschritt",
+      "tasks": "Aktuelle Aufgaben",
+      "deadlines": "Fälligkeitstermine 30 Tage",
+      "active_sites": "Aktive Baustellen",
+      "team_members": "Teammitglieder"
+    },
+    "activity": {
+      "new_project": "Neues Projekt erstellt",
+      "permit_approved": "Genehmigung erteilt",
+      "budget_update": "Aktualisiertes Budget",
+      "site_visit": "Geplanter Besuch vor Ort"
+    },
+    "quick_actions": "Schnelle Aktionen",
+    "upcoming_deadlines": "Kommende Fristen",
+    "no_activity": "Keine aktuelle Aktivität",
+    "no_deadlines": "Keine bevorstehenden Fristen",
+    "view_all": "Alle anzeigen",
+    "subtitle": "Verwalten Sie Ihre Projekte, Ihr Land und Ihren Betrieb in Echtzeit.",
+    "export_report": "Bericht exportieren",
+    "new_project": "Neues Projekt",
+    "recent_activity": "Aktuelle Aktivität",
+    "actions": {
+      "new_project": "Neues Projekt",
+      "new_parcel": "Neue Handlung",
+      "new_tender": "Neue Ausschreibung",
+      "new_budget": "Neues Budget"
+    },
+    "deadline": {
+      "warning": "Bald",
+      "info": "Kommt bald",
+      "normal": "Geplant"
+    }
+  },
+  "modules": {
+    "land": "Grundstücke und Grundstücke",
+    "finance": "Finanzen und Budget",
+    "planning": "Planung und Genehmigung",
+    "construction": "Bau & Baustelle",
+    "sales": "Marketing & Vertrieb",
+    "management": "Vermietung und Vermögensverwaltung",
+    "documents": "Dokumente und Archive",
+    "analytics": "Analytik und BI",
+    "ai": "KI & Automatisierung",
+    "categories": {
+      "land": "Land",
+      "finance": "Finanzen",
+      "planning": "Planung",
+      "construction": "Bau",
+      "sales": "Marketing",
+      "management": "Management",
+      "analytics": "Analytik"
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "profile": "Profil",
+    "account": "Konto",
+    "organization": "Organisation",
+    "project": "Projekt",
+    "notifications": "Benachrichtigungen",
+    "appearance": "Aussehen",
+    "language": "Sprache",
+    "timezone": "Zeitzone",
+    "currency": "Standardwährung",
+    "theme": {
+      "light": "Klar",
+      "dark": "Dunkel",
+      "system": "System"
+    },
+    "language_label": "Schnittstellensprache",
+    "save": "Änderungen speichern",
+    "saved": "Gespeicherte Änderungen"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "mark_all_read": "Alle als gelesen markieren",
+    "empty": "Keine Benachrichtigungen",
+    "types": {
+      "info": "Informationen",
+      "warning": "Achtung",
+      "error": "Fehler",
+      "success": "Erfolg",
+      "task": "Aufgabe",
+      "deadline": "Frist",
+      "mention": "Erwähnung",
+      "comment": "Kommentar"
+    }
+  },
+  "errors": {
+    "403": "Zugriff nicht autorisiert",
+    "404": "Seite nicht gefunden",
+    "500": "Serverfehler",
+    "network": "Verbindungsfehler",
+    "unknown": "Unbekannter Fehler",
+    "go_home": "Zurück zur Startseite",
+    "refresh": "Seite aktualisieren"
+  },
+  "validation": {
+    "required": "Dieses Feld ist erforderlich",
+    "email": "Ungültiges E-Mail-Format",
+    "min_length": "Mindestens {count} Zeichen",
+    "max_length": "Maximale {count}-Zeichen",
+    "password_match": "Passwörter stimmen nicht überein",
+    "password_strength": "Passwort zu schwach",
+    "unique": "Dieser Wert existiert bereits",
+    "date_future": "Das Datum muss in der Zukunft liegen",
+    "date_past": "Das Datum muss in der Vergangenheit liegen",
+    "number_positive": "Muss eine positive Zahl sein",
+    "number_range": "Muss zwischen {min} und {max} liegen"
+  },
+  "landParcels": {
+    "title": "Grundstücke und Grundstücke",
+    "subtitle": "Verwalten Sie Landerwerb, Grundstücke und Katasterkartierung",
+    "actions": {
+      "new_parcel": "Neue Handlung",
+      "export": "Exportieren",
+      "settings": "Einstellungen",
+      "view_on_map": "Siehe auf der Karte",
+      "edit": "Bearbeiten",
+      "valuation": "Bewertung",
+      "documents": "Dokumente",
+      "undo": "Abbrechen",
+      "redo": "Wiederholen",
+      "clear": "Klar",
+      "cancel_draw": "Zeichnung abbrechen",
+      "draw_parcel": "Zeichnen Sie die Handlung",
+      "back_to_list": "Zurück zur Liste",
+      "create_parcel": "Erstellen Sie die Handlung",
+      "saving": "Anmeldung...",
+      "cancel": "Abbrechen",
+      "save": "Speichern"
+    },
+    "stats": {
+      "total_parcels": "Gesamtparzellen",
+      "acquired": "Erworben",
+      "in_progress": "In Bearbeitung",
+      "total_area": "Gesamtfläche"
+    },
+    "filters": {
+      "title": "Filter",
+      "search": "Suchen",
+      "search_placeholder": "Referenz, Grundbuch, Adresse...",
+      "status": "Status"
+    },
+    "status": {
+      "all": "Alle Status",
+      "prospecting": "Prospektion",
+      "under_negotiation": "In Verhandlung",
+      "due_diligence": "Due Diligence",
+      "acquired": "Erworben",
+      "disposed": "Abgetreten",
+      "archived": "Archiviert"
+    },
+    "list": {
+      "title": "Grundstücke",
+      "empty": "Keine Grundstücke gefunden",
+      "empty_description": "Erstellen Sie Ihren ersten Plot oder passen Sie Ihre Filter an"
+    },
+    "map": {
+      "title": "Kartenansicht",
+      "geolocation_error": "Ihr Standort kann nicht wiederhergestellt werden",
+      "draw_instructions": "Klicken Sie auf die Karte, um die Grenzen der Parzelle zu zeichnen. Doppelklicken oder klicken Sie auf den ersten Punkt, um das Polygon zu schließen.",
+      "draw_help_title": "Zeichenhilfe",
+      "draw_help_1": "Klicken Sie, um dem Polygon Punkte hinzuzufügen",
+      "draw_help_2": "Doppelklicken Sie auf den letzten Punkt, um die Form zu schließen",
+      "draw_help_3": "Verwenden Sie Rückgängig/Wiederholen, um Fehler zu beheben",
+      "draw_help_4": "Das Polygon muss mindestens 3 Punkte haben"
+    },
+    "fields": {
+      "reference": "Referenz",
+      "cadastre": "Katasterreferenz",
+      "address": "Adresse",
+      "area": "Bereich",
+      "status": "Status",
+      "acquisition_price": "Anschaffungspreis",
+      "current_value": "Aktueller Wert",
+      "appreciation": "Mehrwert",
+      "acquisition_date": "Erwerbsdatum",
+      "street": "Straße",
+      "street_placeholder": "Hausnummer und Name",
+      "city": "Stadt",
+      "city_placeholder": "Stadt",
+      "postal_code": "Postleitzahl",
+      "postal_code_placeholder": "Postleitzahl",
+      "country": "Land",
+      "country_placeholder": "Land",
+      "parcel_type": "Art der Handlung",
+      "select_type": "Wählen Sie einen Typ aus",
+      "select_status": "Wählen Sie einen Status aus",
+      "notes": "Notizen",
+      "notes_placeholder": "Optionale Notizen...",
+      "reference_placeholder": "Beispiel: PARC-2024-001",
+      "cadastre_placeholder": "Bsp.: 075 112 00 AB 123",
+      "price_placeholder": "Betrag in EUR",
+      "area_sqm": "Fläche (m²)",
+      "centroid": "Schwerpunkt",
+      "vertices": "Gipfel"
+    },
+    "detail": {
+      "title": "Paketdetails",
+      "basic_info": "Allgemeine Informationen",
+      "financial": "Finanzielle Informationen",
+      "actions": "Aktionen",
+      "close": "Schließen"
+    },
+    "form": {
+      "basic_info": "Grundlegende Informationen",
+      "basic_info_description": "Referenz, Grundbuch, Art und Zustand des Grundstücks",
+      "address_info": "Adresse",
+      "address_info_description": "Genaue Lage des Grundstücks",
+      "financial_info": "Finanzielle Informationen",
+      "financial_info_description": "Anschaffungspreis, aktueller Wert und Anschaffungsdatum",
+      "geometry_info": "Geometrie",
+      "geometry_info_description": "Zeichnen Sie das Grundstück auf der Satellitenkarte ein",
+      "new_parcel": "Neue Handlung"
+    },
+    "preview": {
+      "title": "Übersicht",
+      "not_set": "Undefiniert"
+    },
+    "validation": {
+      "reference_required": "Der Hinweis ist obligatorisch",
+      "cadastre_required": "Die Katasterreferenz ist obligatorisch",
+      "geometry_required": "Die Geometrie des Grundstücks ist obligatorisch",
+      "city_required": "Die Stadt ist gefragt",
+      "postal_code_required": "Postleitzahl ist erforderlich",
+      "positive_price": "Der Preis muss positiv sein",
+      "submit_error": "Fehler beim Erstellen des Pakets"
+    },
+    "type": {
+      "land": "Kahles Land",
+      "building": "Gebaut",
+      "mixed": "Gemischt",
+      "agricultural": "Landwirtschaft",
+      "commercial": "Kommerziell",
+      "industrial": "Industriell",
+      "residential": "Wohnen"
+    }
+  },
+  "finance": {
+    "title": "Finanzen und Budget",
+    "welcome": "Willkommen im Bereich Finanzen & Budget",
+    "budget_overview": "Budgetübersicht",
+    "total_budget": "Gesamtbudget",
+    "annual_projection": "Jahresprognose",
+    "revenue_chart": "Einkommen",
+    "no_data": "Keine Daten verfügbar",
+    "recent_transactions": "Letzte Transaktionen",
+    "financial_kpis": "Wichtige Finanzindikatoren",
+    "gross_margin": "Bruttomarge",
+    "burn_rate": "Verbrauchsrate",
+    "runway": "Zeitraum der Anwesenheit",
+    "currencies_supported": "Unterstützte Währungen",
+    "stats": {
+      "budget_total": "Gesamtbudget",
+      "revenue": "Einkommen",
+      "expenses": "Ausgaben",
+      "cash_flow": "Bargeld"
+    },
+    "actions": {
+      "new_budget": "Neues Budget",
+      "view_reports": "Berichte anzeigen",
+      "manage_projects": "Projekte verwalten",
+      "export_data": "Daten exportieren"
+    },
+    "transactions": {
+      "parcel_1": "Grundstück kaufen",
+      "rent_collect": "Miete erhalten",
+      "service_prov": "Service bereitgestellt",
+      "grant_received": "Zuschuss erhalten"
+    }
+  },
+  "landAcquisition": {
+    "title": "Landerwerb",
+    "description": "Akquisitionsprozess, Due Diligence, Verhandlung",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "landZoning": {
+    "title": "Zoneneinteilung und Vorschriften",
+    "description": "PLU, POS, Dienstbarkeiten, behördliche Beschränkungen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "financeAccounting": {
+    "title": "Projektbuchhaltung",
+    "description": "Kostenrechnung, Umlagen, Abstimmungen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "financeCashflow": {
+    "title": "Cash & Cashflow",
+    "description": "Cashflow, Prognosen, Kreditlinien",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "financeInvoices": {
+    "title": "Abrechnung und Zahlungen",
+    "description": "Lieferanten-/Kundenrechnungen, Fristen, Zahlungen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "financeTax": {
+    "title": "Steuern und Mehrwertsteuer",
+    "description": "Mehrwertsteuererklärungen, lokale Besteuerung, Optimierung",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "planningMaster": {
+    "title": "Masterplan",
+    "description": "Massenplan, Programmierung, allgemeine Phaseneinteilung",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "planningPermits": {
+    "title": "Genehmigungen und Genehmigungen",
+    "description": "Baugenehmigungen, Erklärungen, Genehmigungen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "planningDesign": {
+    "title": "Design & Studien",
+    "description": "Technisches Studium, Architektur, Ingenieurwesen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "planningBim": {
+    "title": "BIM-Modellierung",
+    "description": "3D-Modelle, Konflikterkennung, Koordination",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "constructionTenders": {
+    "title": "Ausschreibungen",
+    "description": "DCE, Beratung, Angebotsanalyse, Zuordnung",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "constructionContracts": {
+    "title": "Verträge und Märkte",
+    "description": "Verwaltung von Märkten, Änderungen, Empfängen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "constructionSite": {
+    "title": "Standortüberwachung",
+    "description": "Site-Protokolle, OPR, Protokolle, Ausführungsplan",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "constructionQuality": {
+    "title": "Qualität und Sicherheit",
+    "description": "QHSE, Kontrollen, Nichtkonformitäten, PPSPS",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "constructionProcurement": {
+    "title": "Einkauf & Lieferungen",
+    "description": "Bedarfe, Bestellungen, Quittungen, Vorräte",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "salesMarketing": {
+    "title": "Marketing und Werbung",
+    "description": "Kampagnen, Leads, Verkaufsmaterialien, Events",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "salesReservations": {
+    "title": "Reservierungen und Verkäufe",
+    "description": "Vertriebsnetze, Reservierungen, Reservierungsverträge",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "salesDelivery": {
+    "title": "Lieferung und Kundendienst",
+    "description": "Vorlieferung, Lieferung, Garantien, Kundendienst",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "salesCrm": {
+    "title": "Kunden-CRM",
+    "description": "Kundenstamm, Historie, Loyalität, Erinnerungen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "managementLeases": {
+    "title": "Leasing und Vermietung",
+    "description": "Verwaltung von Mietverträgen, Mieten, Indexierung, Verlängerungen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "managementMaintenance": {
+    "title": "Wartung und Eingriffe",
+    "description": "Tickets, Eingriffe, Wartungsverträge",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "managementAssets": {
+    "title": "Erbe und Vermögenswerte",
+    "description": "Vermögensinventur, Bewertung, Übertragungen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "documentsGed": {
+    "title": "GED & Dokumente",
+    "description": "Elektronische Verwaltung, Versionierung, Freigabe, Signatur",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "documentsCompliance": {
+    "title": "Compliance und Audits",
+    "description": "Vorschriften, Zertifizierungen, Audits, Risiken",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "analyticsDashboard": {
+    "title": "Dashboards",
+    "description": "KPIs, Indikatoren, Executive Reporting",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "analyticsBi": {
+    "title": "Business Intelligence",
+    "description": "Erweiterte Analysen, Data Mining, Vorhersage",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "adminOrganizations": {
+    "title": "Organisationen",
+    "description": "Mandantenfähig, Einstellungen, Abrechnung",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "adminUsers": {
+    "title": "Benutzer und Rollen",
+    "description": "Benutzerverwaltung, RBAC/ABAC, Einladungen",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "adminIntegrations": {
+    "title": "Integrationen und APIs",
+    "description": "Konnektoren, Webhooks, API-Schlüssel, SSO",
+    "status": {
+      "planning": "Planung",
+      "in_progress": "In Bearbeitung",
+      "completed": "Fertig",
+      "validated": "Validiert"
+    },
+    "actions": {
+      "new": "Neu",
+      "view": "Siehe",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "export": "Exportieren"
+    }
+  },
+  "sidebar": {
+    "open_menu": "Menü öffnen",
+    "main_navigation": "Hauptnavigation",
+    "expand_sidebar": "Seitenleiste erweitern",
+    "collapse_sidebar": "Seitenleiste minimieren",
+    "modules": "Module",
+    "general": "Allgemein",
+    "dashboard": "Übersicht",
+    "projects": "Projekte",
+    "account": "Konto",
+    "profile": "Profil",
+    "settings": "Einstellungen",
+    "sign_out": "Abmelden"
+  },
+  "billing": {
+    "title": "Preise",
+    "subtitle": "Sechs Pläne, eine 72-stündige kostenlose Testversion.",
+    "toggle": {
+      "monthly": "Monatlich",
+      "annual": "Jährlich"
+    },
+    "trial": {
+      "cta": "Starten Sie meine kostenlose Testversion",
+      "period": "3 Tage",
+      "price": "0 €"
+    },
+    "choose": "Wählen Sie diese Formel",
+    "contactSales": "Kontaktieren Sie den Vertrieb",
+    "limits": {
+      "users": "Benutzer",
+      "projects": "Aktive Projekte",
+      "storage": "Speicher (GB)"
+    },
+    "annualNote": "Zahlung entsprechend 10 Monatsraten (2 Monate kostenlos).",
+    "annual": {
+      "total": "Jährliche Gesamtsumme",
+      "equivalent": "Monatsäquivalent",
+      "savings": "Wirtschaft"
+    },
+    "promo": {
+      "badge": "-50%",
+      "oldPrice": "Öffentlicher Preis",
+      "promoPrice": "Aktionspreis",
+      "economy": "Wirtschaft"
+    },
+    "faq": {
+      "title": "Häufig gestellte Fragen zu Unternehmen",
+      "items": [
+        {
+          "q": "Ist die kostenlose Testversion kostenlos?",
+          "a": "Ja. Die Testversion dauert 72 Stunden und erfordert keine Vorabzahlungen."
+        },
+        {
+          "q": "Kann ich die Formel ändern?",
+          "a": "Ja. Upgrades werden anteilig berechnet, Downgrades werden zum nächsten Fälligkeitsdatum wirksam."
+        },
+        {
+          "q": "Ist der Preis von Business Plus ein Aktionspreis?",
+          "a": "Ja, -50 %: 124,75 € statt 249,50 €, abhängig vom vom Super Admin konfigurierten Zeitraum."
+        }
+      ]
+    },
+    "conditions": {
+      "subscription": "Abonnements werden monatlich oder jährlich in Rechnung gestellt (10 monatliche Zahlungen, 2 Monate kostenlos). Die angezeigten Preise verstehen sich in Euro (EUR) ohne Steuern.",
+      "cancellation": "Stornierung jederzeit möglich. Die Daten werden gemäß der Aufbewahrungsrichtlinie aufbewahrt."
+    },
+    "limitsTitle": "Quotenvergleich",
+    "conditionsTitle": "Abonnement- und Kündigungsbedingungen",
+    "customQuote": "Auf Zitat",
+    "perMonth": "/ Monat",
+    "unlimited": "Unbegrenzt?"
+  },
+  "header": {
+    "open_sidebar": "Navigation öffnen",
+    "search_placeholder": "Suchen Sie nach einem Projekt, einem Dokument, einem Modul ...",
+    "search": "Suchen",
+    "language": "Sprache",
+    "select_language": "Sprache auswählen",
+    "notifications": "Benachrichtigungen",
+    "mark_all_read": "Alle als gelesen markieren",
+    "no_notifications": "Keine Benachrichtigungen",
+    "view_all": "Alle anzeigen",
+    "user_menu": "Benutzermenü",
+    "profile": "Mein Konto",
+    "settings": "Einstellungen",
+    "sign_out": "Abmelden",
+    "light_mode": "Clear-Modus",
+    "dark_mode": "Dunkler Modus"
+  }
+}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { locales, defaultLocale } from "@/i18n";
 import { AuthProvider } from "@/context/AuthContext";
+import { HtmlDir } from "@/components/layout/HtmlDir";
 
 type Locale = (typeof locales)[number];
 
@@ -38,6 +39,7 @@ async function LocaleProvider({
   return (
     <AuthProvider>
       <NextIntlClientProvider locale={locale} messages={messages}>
+        <HtmlDir locale={locale as Locale} />
         {children}
       </NextIntlClientProvider>
     </AuthProvider>

@@ -1,0 +1,1344 @@
+{
+  "common": {
+    "loading": "Carregando...",
+    "error": "Ocorreu um erro",
+    "retry": "Tente novamente",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "create": "Criar",
+    "search": "Pesquisar",
+    "filter": "Filtro",
+    "sort": "Classificar",
+    "export": "Exportar",
+    "import": "Importar",
+    "print": "Imprimir",
+    "share": "Compartilhar",
+    "download": "Baixar",
+    "upload": "Baixar",
+    "close": "Fechar",
+    "open": "Abrir",
+    "view": "Veja",
+    "details": "Detalhes",
+    "back": "Retorno",
+    "next": "Próximo",
+    "previous": "Anterior",
+    "confirm": "Confirmar",
+    "yes": "Sim",
+    "no": "Não",
+    "ok": "Ok",
+    "copyright": "Direitos autorais © {year} REOS ONE. Todos os direitos reservados."
+  },
+  "nav": {
+    "dashboard": "Painel",
+    "projects": "Projetos",
+    "land": "Terrenos e lotes",
+    "finance": "Finanças e Orçamento",
+    "planning": "Planejamento e Permissão",
+    "construction": "Construção e local",
+    "sales": "Marketing e Vendas",
+    "management": "Aluguel e gerenciamento de ativos",
+    "documents": "Documentos e Arquivos",
+    "analytics": "Análise e BI",
+    "ai": "IA e automação",
+    "admin": "Administração",
+    "settings": "Configurações",
+    "profile": "Perfil",
+    "notifications": "Notificações",
+    "help": "Ajuda",
+    "logout": "Terminar sessão",
+    "features": "Recursos",
+    "modules": "Módulos",
+    "benefits": "Vantagens",
+    "pricing": "Preços",
+    "login": "Entrar",
+    "trial": "Teste grátis",
+    "about": "Sobre",
+    "services": "Serviços",
+    "contact": "Contato"
+  },
+  "landing": {
+    "hero": {
+      "title_line1": "REOS ONE",
+      "title_line2": "A plataforma imobiliária completa",
+      "description": "Faça a gestão da aquisição, gestão e rentabilização dos seus ativos imobiliários a partir de uma única plataforma",
+      "badge": "Plataforma imobiliária completa",
+      "cta_primary": "Comece gratuitamente",
+      "cta_secondary": "Entre em contato com a equipe",
+      "trust_1": "Teste grátis 72 horas",
+      "trust_2": "Sem cartão bancário",
+      "trust_3": "9 idiomas disponíveis",
+      "trust_4": "Assistente local de IA (GDPR)",
+      "scroll_down": "Seta para baixo"
+    },
+    "features": {
+      "badge": "Por que escolher REOS ONE",
+      "section_title_line1": "Módulos que cobrem",
+      "section_title_line2": "Todos os aspectos do seu",
+      "section_description": "Da aquisição de terrenos à gestão financeira e à construção, o REOS ONE oferece um conjunto completo de 31 módulos integrados projetados para cada etapa do seu projeto imobiliário.",
+      "land": {
+        "title": "Terrenos e lotes",
+        "desc": "Gestão completa de terrenos: aquisição, lotes, cadastro, mapeamento Google Maps, estudos de viabilidade."
+      },
+      "finance": {
+        "title": "Finanças e Orçamento",
+        "desc": "Orçamento em várias moedas, rastreamento de custos, fluxo de caixa, faturamento, IVA, relatórios financeiros em tempo real."
+      },
+      "planning": {
+        "title": "Planejamento e Permissão",
+        "desc": "Gestão de alvarás, autorizações, PLU, estudos de impacto, calendário regulatório, compliance urbanístico."
+      },
+      "construction": {
+        "title": "Construção e local",
+        "desc": "Monitoramento de progresso, relatório de recebimento, gerenciamento de lotes, subcontratados, planejamento, qualidade, segurança de SMS."
+      },
+      "sales": {
+        "title": "Marketing e Vendas",
+        "desc": "CRM imobiliário, tabelas de preços, reservas, escrituras notariais, mandatos, distribuição de portais, assinatura eletrónica."
+      },
+      "management": {
+        "title": "Aluguel e gerenciamento de ativos",
+        "desc": "Locações, aluguéis, encargos, lembretes, inventário, manutenção, avaliação de ativos, relatórios para investidores."
+      },
+      "documents": {
+        "title": "Documentos e Arquivos",
+        "desc": "EDM com controle de versão, metadados, pesquisa de texto completo, assinatura eletrônica, cofre digital, conformidade com GDPR."
+      },
+      "analytics": {
+        "title": "Análise e BI",
+        "desc": "Painéis personalizáveis, KPIs imobiliários, inteligência de mercado, previsões de IA, exportações automatizadas."
+      },
+      "ai": {
+        "title": "IA e automação",
+        "desc": "Estimativa automática, detecção de anomalias, geração de relatórios, assistente de conversação, fluxos de trabalho inteligentes."
+      }
+    },
+    "about": {
+      "badge": "Sobre REOS ONE",
+      "section_title_line1": "Nós acreditamos em",
+      "section_title_line2": "Inovação imobiliária",
+      "description": "REOS ONE transforma a gestão imobiliária com uma plataforma unificada que integra aquisição, finanças, planejamento, construção, marketing e gestão de aluguel. Nossa missão é apoiar incorporadores, investidores e gestores imobiliários na gestão operacional centralizada.",
+      "benefit_1": "Conjunto integrado de 31 módulos",
+      "benefit_2": "Gerenciamento tudo-em-um",
+      "benefit_3": "Visibilidade em tempo real",
+      "benefit_4": "Escalabilidade global",
+      "cta": "Conheça a plataforma",
+      "dashboard": {
+        "projects": "Projetos ativos",
+        "active": "Ativo",
+        "budget": "Orçamento",
+        "teams": "Equipes",
+        "complete": "Concluído"
+      }
+    },
+    "modules": {
+      "badge": "Nossos 31 módulos",
+      "section_title_line1": "Módulos completos para",
+      "section_title_line2": "Cada etapa do projeto",
+      "section_description": "31 módulos especializados que cobrem todo o ciclo de vida imobiliário, desde terrenos até IA automatizada.",
+      "modules_count": "31 módulos",
+      "land": {
+        "landAcquisition": {
+          "name": "Aquisição de Terras",
+          "desc": "Gerencie a compra de terrenos, due diligence e negociação com total rastreabilidade"
+        },
+        "landParcels": {
+          "name": "Gerenciamento de parcelas",
+          "desc": "Rastreie e gerencie seus terrenos com mapeamento cadastral e monitoramento de progresso"
+        },
+        "landZoning": {
+          "name": "Zoneamento e Regulamentos",
+          "desc": "Cumprimento das normas urbanísticas, PLU, POS e gestão de servidões"
+        }
+      },
+      "finance": {
+        "financeAccounting": {
+          "name": "Contabilidade do Projeto",
+          "desc": "Contabilidade de custos, alocações, reconciliações de projetos"
+        },
+        "financeCashflow": {
+          "name": "Caixa e fluxo de caixa",
+          "desc": "Fluxo de caixa, previsão de liquidez e gestão de linhas de crédito"
+        },
+        "financeInvoices": {
+          "name": "Faturamento e pagamentos",
+          "desc": "Faturas de fornecedores/clientes, prazos e monitoramento de pagamentos"
+        },
+        "financeTax": {
+          "name": "Tributação e IVA",
+          "desc": "Declarações de IVA, tributação local e otimização fiscal"
+        }
+      },
+      "planning": {
+        "planningMaster": {
+          "name": "Plano Diretor",
+          "desc": "Plano diretor, programação faseada e estratégia global de longo prazo"
+        },
+        "planningPermits": {
+          "name": "Licenças e Autorizações",
+          "desc": "Pedidos de licença de construção, declarações e autorizações regulamentares"
+        },
+        "planningDesign": {
+          "name": "Design e Estudos",
+          "desc": "Estudos técnicos, arquitetura e engenharia de detalhe"
+        },
+        "planningBim": {
+          "name": "Modelagem BIM",
+          "desc": "Modelagem 3D, detecção de conflitos e coordenação interdisciplinar"
+        }
+      },
+      "sales": {
+        "salesMarketing": {
+          "name": "Vendas e marketing",
+          "desc": "Campanhas de marketing, geração de leads e estratégia de vendas"
+        },
+        "salesContracts": {
+          "name": "Gestão de Contratos",
+          "desc": "Modelo de contrato, negociação e acompanhamento de compromissos comerciais"
+        },
+        "salesAfterSales": {
+          "name": "Pós-venda",
+          "desc": "Apoio ao cliente, fidelização e relacionamento pós-venda"
+        }
+      },
+      "management": {
+        "managementLeases": {
+          "name": "Gestão de Aluguel",
+          "desc": "Gestão completa de aluguel, monitoramento de aluguel e comunicação com inquilinos"
+        },
+        "managementMaintenance": {
+          "name": "Gestão de Manutenção",
+          "desc": "Planejamento de manutenção, intervenções técnicas e monitoramento de ativos"
+        },
+        "managementAssets": {
+          "name": "Gestão de Ativos",
+          "desc": "Catálogo de ativos, avaliação de valor e depreciação"
+        }
+      },
+      "documents": {
+        "documentsGed": {
+          "name": "GED e arquivos",
+          "desc": "Gerenciamento eletrônico de documentos, indexação e arquivamento seguro"
+        },
+        "documentsCompliance": {
+          "name": "Conformidade Documental",
+          "desc": "Conformidade com normas legais e conformidade regulatória de documentos"
+        }
+      },
+      "analytics": {
+        "analyticsBi": {
+          "name": "Análise e BI",
+          "desc": "Visualizações avançadas, painéis de KPI e relatórios estratégicos"
+        },
+        "analyticsAi": {
+          "name": "Análise de IA",
+          "desc": "Insights preditivos, análise de tendências e recomendações baseadas em IA"
+        }
+      },
+      "ai": {
+        "aiAssistant": {
+          "name": "Assistente de IA",
+          "desc": "Assistente de conversação para tirar suas dúvidas e orientar suas ações"
+        },
+        "aiAutomation": {
+          "name": "Automação de IA",
+          "desc": "Fluxos de trabalho automatizados, relatórios e tarefas repetitivas"
+        }
+      },
+      "categories": {
+        "documents": {
+          "name": "Documentos e Arquivos",
+          "desc": "Gerenciamento eletrônico de documentos, indexação e arquivamento seguro"
+        },
+        "ai": {
+          "name": "IA e automação",
+          "desc": "Estimativa automática, detecção de anomalias, relatórios, assistente de conversação, fluxos de trabalho inteligentes"
+        }
+      },
+      "open_module": "Módulo aberto"
+    },
+    "benefits": {
+      "badge": "Vantagens do REOS ONE",
+      "section_title_line1": "Projetado para o seu sucesso",
+      "section_title_line2": "Soluções adaptadas a cada desafio",
+      "section_description": "Da flexibilidade multiorganizacional à segurança empresarial, colaboração em tempo real e escalabilidade global, nossa plataforma cresce com você.",
+      "collaboration_desc": "Colabore em tempo real nos documentos do seu projeto com equipes e parceiros, com edição colaborativa, tópicos de discussão por entidade e presença em tempo real.",
+      "multi_tenant": "Multilocatário nativo",
+      "multi_tenant_desc": "Arquitetura multiorganizacional com estrito isolamento de dados, hierarquia flexível (grupo, subsidiária, projeto).",
+      "i18n": "9 idiomas suportados",
+      "i18n_desc": "FR/EN/ES/DE/IT/PT/NL/PL/AR com RTL para árabe. Traduções completas de interface + conteúdo comercial.",
+      "api_first": "API primeiro e sem cabeça",
+      "api_first_desc": "REST + GraphQL + Webhooks. Integração de ERP, CRM, BI, portais. SDK TypeScript/Python. Documentação OpenAPI.",
+      "security": "Segurança de nível empresarial",
+      "security_desc": "Comentários, menções, notificações push, presença, edição colaborativa de documentos, tópicos de discussão por entidade.",
+      "collaboration": "Colaboração em tempo real",
+      "scalable": "Escalável e Eficiente",
+      "scalable_desc": "Arquitetura sem servidor, cache distribuído, CDN global, escalonamento automático. Tempo de resposta <100ms P95."
+    },
+    "pricing": {
+      "badge": "Escolha seu plano",
+      "section_title_line1": "Fórmulas adaptadas para",
+      "section_title_line2": "Cada tamanho de equipe",
+      "section_description": "Selecione o plano que atenda às suas necessidades. Todos os planos incluem um teste gratuito de 3 dias.",
+      "trial": {
+        "name": "Teste de 3 dias",
+        "period": "3 dias",
+        "description": "Descubra REOS ONE sem compromisso",
+        "features": [
+          "Acesso total por 3 dias"
+        ],
+        "cta": "Inicie o teste"
+      },
+      "individual": {
+        "name": "Individual",
+        "period": "9,50€/mês",
+        "description": "Ideal para indivíduos e freelancers",
+        "features": [
+          "Acesso ao módulo terreno + suporte por email"
+        ],
+        "cta": "Inscrever-se"
+      },
+      "professional": {
+        "name": "Profissional",
+        "period": "29,50€/mês",
+        "description": "Para profissionais do setor imobiliário",
+        "features": [
+          "Todos os módulos + suporte prioritário"
+        ],
+        "cta": "Inscrever-se"
+      },
+      "business": {
+        "name": "Negócios",
+        "period": "89,50€/mês",
+        "description": "Para empresas em crescimento",
+        "features": [
+          "Módulo completo + gestão de equipe + treinamento"
+        ],
+        "cta": "Inscrever-se"
+      },
+      "businessPlus": {
+        "name": "Negócios Plus",
+        "period": "124,75€/mês",
+        "description": "Oferta premium com todos os módulos avançados",
+        "features": [
+          "Módulo completo + prioridade de suporte + treinamento dedicado"
+        ],
+        "promo": "",
+        "cta": "Inscrever-se"
+      },
+      "enterprise": {
+        "name": "Empresa",
+        "price": "Na cotação",
+        "description": "Solução sob medida para grandes organizações",
+        "features": [
+          "Módulo completo + suporte dedicado + SLA personalizado"
+        ],
+        "cta": "Solicite um orçamento"
+      },
+      "popular": "Mais popular",
+      "view_all": "Ver todos os planos"
+    },
+    "cta": {
+      "section_title_line1": "Pronto para transformar",
+      "section_title_line2": "Seu imóvel",
+      "section_description": "Crie seu espaço em poucos minutos e explore os 31 módulos com um teste gratuito de 72 horas, sem cartão de crédito.",
+      "primary": "Comece de graça",
+      "secondary": "Fale com um consultor"
+    },
+    "footer": {
+      "description": "REOS ONE - Plataforma de gestão imobiliária e construção",
+      "product": "Produto",
+      "changelog": "Histórico de versões",
+      "roadmap": "Roteiro",
+      "pricing": "Preços",
+      "company": "Negócios",
+      "blog": "Blogue",
+      "careers": "Carreiras",
+      "press": "Pressione",
+      "resources": "Recursos",
+      "docs": "Documentação",
+      "api": "API",
+      "help": "Ajuda",
+      "community": "Comunidade",
+      "status": "Estado",
+      "legal": "Jurídico",
+      "privacy": "Privacidade",
+      "terms": "Termos de Uso",
+      "cookies": "Biscoitos",
+      "security": "Segurança",
+      "copyright": "Direitos autorais © {year} REOS ONE. Todos os direitos reservados.",
+      "made_with": "Feito com ❤️ pela equipe REOS ONE"
+    },
+    "stats": {
+      "modules": "Módulos de negócios",
+      "languages": "Idiomas",
+      "trial": "Teste grátis",
+      "price": "Para começar"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Entrar",
+      "subtitle": "Acesse seu espaço REOS ONE",
+      "email": "Email profissional",
+      "password": "Senha",
+      "remember": "Lembre-se de mim",
+      "forgot": "Esqueceu a palavra-passe?",
+      "submit": "Entrar",
+      "no_account": "Ainda não tem conta?",
+      "register": "Criar uma conta",
+      "sso": "Ou continue com",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "error_invalid": "E-mail ou senha incorretos",
+      "error_locked": "Conta bloqueada, entre em contato com o administrador"
+    },
+    "register": {
+      "title": "Crie a sua conta",
+      "subtitle": "Junte-se ao REOS ONE em minutos",
+      "first_name": "Primeiro nome",
+      "last_name": "Nome",
+      "email": "E-mail profissional",
+      "password": "Senha",
+      "confirm_password": "Confirmar senha",
+      "company": "Organização",
+      "role": "Seu papel",
+      "terms_part1": "Eu aceito  ",
+      "terms_link": "Termos de Uso",
+      "terms_part2": "  e  ",
+      "privacy_link": "Política de Privacidade",
+      "terms_part3": "",
+      "marketing": "Receba novidades sobre produtos",
+      "submit": "Criar a minha conta",
+      "has_account": "Já tem uma conta?",
+      "login": "Entrar",
+      "sso": "Ou continue com",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "password_hint": "Pelo menos 8 caracteres",
+      "error_required": "Por favor preencha todos os campos obrigatórios",
+      "error_password_mismatch": "As senhas não coincidem",
+      "error_password_short": "A senha deve conter pelo menos 8 caracteres",
+      "error_terms": "Você deve aceitar os termos de uso",
+      "error_exists": "Já existe uma conta com este e-mail",
+      "error_weak_password": "A senha deve conter 8 caracteres, uma letra maiúscula, um número e um símbolo",
+      "success": "Conta criada com sucesso! Redirecionamento..."
+    },
+    "reset_password": {
+      "title": "Redefinir senha",
+      "subtitle": "Digite seu e-mail para receber um link de redefinição",
+      "subtitle_sent": "Verifique sua caixa de entrada",
+      "email": "E-mail profissional",
+      "submit": "Enviar link",
+      "back_to_login": "Voltar ao início de sessão",
+      "success": "Se o e-mail existir, um link de redefinição foi enviado",
+      "error": "Erro ao enviar",
+      "check_email": "Um link de redefinição foi enviado para {email}",
+      "check_spam": "Verifique seu spam se você não o encontrar",
+      "resend": "Reenviar link",
+      "resent": "Link retornado com sucesso",
+      "error_not_found": "Usuário não encontrado.",
+      "login": "Faça login"
+    },
+    "update_password": {
+      "title": "Nova senha",
+      "subtitle": "Digite sua nova senha abaixo",
+      "new_password": "Nova senha",
+      "confirm_password": "Confirmar senha",
+      "submit": "Atualizar senha",
+      "success": "Senha atualizada com sucesso! Redirecionamento...",
+      "error_invalid_token": "Link de redefinição inválido ou expirado",
+      "error_missing_token": "Token de redefinição ausente",
+      "error_required": "Por favor preencha todos os campos",
+      "error_password_mismatch": "As senhas não coincidem",
+      "error_password_short": "A senha deve conter pelo menos 8 caracteres",
+      "password_hint": "Pelo menos 8 caracteres",
+      "back_to_login": "Voltar ao início de sessão",
+      "login": "Faça login"
+    },
+    "verify_email": {
+      "title": "Verifique seu e-mail",
+      "subtitle": "Verificamos seu endereço de e-mail",
+      "subtitle_verifying": "Aguarde enquanto verificamos seu e-mail",
+      "subtitle_success": "Seu e-mail foi verificado com sucesso",
+      "subtitle_error": "O link de verificação é inválido ou expirou",
+      "subtitle_resend": "Um novo link de verificação foi enviado",
+      "verifying": "Verificando seu e-mail...",
+      "verified": "E-mail verificado com sucesso!",
+      "failed": "Falha na verificação",
+      "success": "E-mail verificado com sucesso!",
+      "error_invalid_link": "Link de verificação inválido",
+      "error_expired": "Este link expirou",
+      "resend_email": "Reenviar e-mail de verificação",
+      "resent": "E-mail de verificação retornado",
+      "resent_message": "Um novo e-mail de verificação foi enviado para sua caixa de entrada",
+      "resend_again": "Reenviar novamente",
+      "register_again": "Registre-se novamente",
+      "back_to_login": "Voltar ao login",
+      "login": "Faça login",
+      "continue": "Continuar para o painel"
+    }
+  },
+  "dashboard": {
+    "title": "Painel",
+    "welcome": "Bem-vindo ao REOS ONE",
+    "stats": {
+      "projects": "Projetos ativos",
+      "budget": "Orçamento total",
+      "spent": "Despesas incorridas",
+      "progress": "Progresso geral",
+      "tasks": "Tarefas atuais",
+      "deadlines": "Prazos de vencimento em 30 dias",
+      "active_sites": "Canteiros de obras ativos",
+      "team_members": "Membros da equipe"
+    },
+    "activity": {
+      "new_project": "Novo projeto criado",
+      "permit_approved": "Permissão concedida",
+      "budget_update": "Orçamento atualizado",
+      "site_visit": "Visita planejada ao local"
+    },
+    "quick_actions": "Ações rápidas",
+    "upcoming_deadlines": "Próximos prazos",
+    "no_activity": "Nenhuma atividade recente",
+    "no_deadlines": "Sem prazos futuros",
+    "view_all": "Ver tudo",
+    "subtitle": "Gerencie seus projetos, seus terrenos e suas operações em tempo real.",
+    "export_report": "Exportar relatório",
+    "new_project": "Novo projeto",
+    "recent_activity": "Atividade recente",
+    "actions": {
+      "new_project": "Novo projeto",
+      "new_parcel": "Novo enredo",
+      "new_tender": "Novo edital",
+      "new_budget": "Novo orçamento"
+    },
+    "deadline": {
+      "warning": "Em breve",
+      "info": "Em breve",
+      "normal": "Planejado"
+    }
+  },
+  "modules": {
+    "land": "Terrenos e lotes",
+    "finance": "Finanças e Orçamento",
+    "planning": "Planejamento e Permissão",
+    "construction": "Construção e local",
+    "sales": "Marketing e Vendas",
+    "management": "Aluguel e gerenciamento de ativos",
+    "documents": "Documentos e Arquivos",
+    "analytics": "Análise e BI",
+    "ai": "IA e automação",
+    "categories": {
+      "land": "Terreno",
+      "finance": "Finanças",
+      "planning": "Planejamento",
+      "construction": "Construção",
+      "sales": "Comercialização",
+      "management": "Gestão",
+      "analytics": "Análise"
+    }
+  },
+  "settings": {
+    "title": "Configurações",
+    "profile": "Perfil",
+    "account": "Conta",
+    "organization": "Organização",
+    "project": "Projeto",
+    "notifications": "Notificações",
+    "appearance": "Aparência",
+    "language": "Idioma",
+    "timezone": "Fuso horário",
+    "currency": "Moeda padrão",
+    "theme": {
+      "light": "Limpar",
+      "dark": "Escuro",
+      "system": "Sistema"
+    },
+    "language_label": "Idioma da interface",
+    "save": "Salvar alterações",
+    "saved": "Alterações salvas"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "mark_all_read": "Marcar tudo como lido",
+    "empty": "Sem notificações",
+    "types": {
+      "info": "Informação",
+      "warning": "Cuidado",
+      "error": "Erro",
+      "success": "Sucesso",
+      "task": "Tarefa",
+      "deadline": "Prazo",
+      "mention": "Mencionar",
+      "comment": "Comentário"
+    }
+  },
+  "errors": {
+    "403": "Acesso não autorizado",
+    "404": "Página não encontrada",
+    "500": "Erro do servidor",
+    "network": "Erro de ligação",
+    "unknown": "Erro inesperado",
+    "go_home": "Voltar à página inicial",
+    "refresh": "Atualizar a página"
+  },
+  "validation": {
+    "required": "Este campo é obrigatório",
+    "email": "Formato de e-mail inválido",
+    "min_length": "Caracteres {count} mínimos",
+    "max_length": "Máximo de caracteres {count}",
+    "password_match": "As senhas não coincidem",
+    "password_strength": "Senha muito fraca",
+    "unique": "Este valor já existe",
+    "date_future": "A data deve estar no futuro",
+    "date_past": "A data deve estar no passado",
+    "number_positive": "Deve ser um número positivo",
+    "number_range": "Deve estar entre {min} e {max}"
+  },
+  "landParcels": {
+    "title": "Terrenos e lotes",
+    "subtitle": "Gerenciar aquisição de terrenos, lotes e mapeamento cadastral",
+    "actions": {
+      "new_parcel": "Novo enredo",
+      "export": "Exportar",
+      "settings": "Configurações",
+      "view_on_map": "Veja no mapa",
+      "edit": "Editar",
+      "valuation": "Avaliação",
+      "documents": "Documentos",
+      "undo": "Cancelar",
+      "redo": "Refazer",
+      "clear": "Limpar",
+      "cancel_draw": "Cancelar desenho",
+      "draw_parcel": "Desenhe o enredo",
+      "back_to_list": "Voltar à lista",
+      "create_parcel": "Crie o enredo",
+      "saving": "Registro...",
+      "cancel": "Cancelar",
+      "save": "Salvar"
+    },
+    "stats": {
+      "total_parcels": "Total de parcelas",
+      "acquired": "Adquirido",
+      "in_progress": "Em andamento",
+      "total_area": "Área total"
+    },
+    "filters": {
+      "title": "Filtros",
+      "search": "Pesquisar",
+      "search_placeholder": "Referência, registo predial, morada...",
+      "status": "Estado"
+    },
+    "status": {
+      "all": "Todos os status",
+      "prospecting": "Prospecção",
+      "under_negotiation": "Em negociação",
+      "due_diligence": "Devida diligência",
+      "acquired": "Adquirido",
+      "disposed": "Cedido",
+      "archived": "Arquivado"
+    },
+    "list": {
+      "title": "Parcelas",
+      "empty": "Nenhum lote encontrado",
+      "empty_description": "Crie seu primeiro gráfico ou ajuste seus filtros"
+    },
+    "map": {
+      "title": "Visualização do mapa",
+      "geolocation_error": "Não foi possível recuperar sua localização",
+      "draw_instructions": "Clique no mapa para traçar os limites do lote. Clique duas vezes ou clique no primeiro ponto para fechar o polígono.",
+      "draw_help_title": "Ajuda para desenhar",
+      "draw_help_1": "Clique para adicionar pontos ao polígono",
+      "draw_help_2": "Clique duas vezes no último ponto para fechar a forma",
+      "draw_help_3": "Use Desfazer/Refazer para corrigir erros",
+      "draw_help_4": "O polígono deve ter pelo menos 3 pontos"
+    },
+    "fields": {
+      "reference": "Referência",
+      "cadastre": "Referência cadastral",
+      "address": "Endereço",
+      "area": "Área",
+      "status": "Estado",
+      "acquisition_price": "Preço de aquisição",
+      "current_value": "Valor atual",
+      "appreciation": "Valor agregado",
+      "acquisition_date": "Data de aquisição",
+      "street": "Rua",
+      "street_placeholder": "Número e nome da rua",
+      "city": "Cidade",
+      "city_placeholder": "Cidade",
+      "postal_code": "Código postal",
+      "postal_code_placeholder": "Código postal",
+      "country": "País",
+      "country_placeholder": "País",
+      "parcel_type": "Tipo de enredo",
+      "select_type": "Selecione um tipo",
+      "select_status": "Selecione um status",
+      "notes": "Notas",
+      "notes_placeholder": "Notas opcionais...",
+      "reference_placeholder": "Ex: PARC-2024-001",
+      "cadastre_placeholder": "Ex: 075 112 00 AB 123",
+      "price_placeholder": "Montante em euros",
+      "area_sqm": "Área (m²)",
+      "centroid": "Centróide",
+      "vertices": "Cúpulas"
+    },
+    "detail": {
+      "title": "Detalhes do pacote",
+      "basic_info": "Informações gerais",
+      "financial": "Informações financeiras",
+      "actions": "Ações",
+      "close": "Fechar"
+    },
+    "form": {
+      "basic_info": "Informações básicas",
+      "basic_info_description": "Referência, registo predial, tipo e situação do lote",
+      "address_info": "Endereço",
+      "address_info_description": "Localização precisa do terreno",
+      "financial_info": "Informações financeiras",
+      "financial_info_description": "Preço de aquisição, valor atual e data de aquisição",
+      "geometry_info": "Geometria",
+      "geometry_info_description": "Desenhe o gráfico no mapa de satélite",
+      "new_parcel": "Novo enredo"
+    },
+    "preview": {
+      "title": "Visão geral",
+      "not_set": "Indefinido"
+    },
+    "validation": {
+      "reference_required": "A referência é obrigatória",
+      "cadastre_required": "A referência cadastral é obrigatória",
+      "geometry_required": "A geometria do terreno é obrigatória",
+      "city_required": "A cidade é necessária",
+      "postal_code_required": "O código postal é obrigatório",
+      "positive_price": "O preço deve ser positivo",
+      "submit_error": "Erro ao criar lote"
+    },
+    "type": {
+      "land": "Terra nua",
+      "building": "Construído",
+      "mixed": "Misto",
+      "agricultural": "Agrícola",
+      "commercial": "Comercial",
+      "industrial": "Industriais",
+      "residential": "Residencial"
+    }
+  },
+  "finance": {
+    "title": "Finanças e Orçamento",
+    "welcome": "Bem-vindo à seção Finanças e Orçamento",
+    "budget_overview": "Visão geral do orçamento",
+    "total_budget": "Orçamento total",
+    "annual_projection": "Projeção anual",
+    "revenue_chart": "Renda",
+    "no_data": "Não há dados disponíveis",
+    "recent_transactions": "Transações recentes",
+    "financial_kpis": "Principais indicadores financeiros",
+    "gross_margin": "Margem bruta",
+    "burn_rate": "Taxa de consumo",
+    "runway": "Período de presença",
+    "currencies_supported": "Moedas suportadas",
+    "stats": {
+      "budget_total": "Orçamento total",
+      "revenue": "Renda",
+      "expenses": "Despesas",
+      "cash_flow": "Dinheiro"
+    },
+    "actions": {
+      "new_budget": "Novo orçamento",
+      "view_reports": "Ver relatórios",
+      "manage_projects": "Gerenciar projetos",
+      "export_data": "Exportar dados"
+    },
+    "transactions": {
+      "parcel_1": "Parcela de compra",
+      "rent_collect": "Aluguel recebido",
+      "service_prov": "Serviço prestado",
+      "grant_received": "Subsídio recebido"
+    }
+  },
+  "landAcquisition": {
+    "title": "Aquisição de Terras",
+    "description": "Processo de aquisição, due diligence, negociação",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "landZoning": {
+    "title": "Zoneamento e Regulamentos",
+    "description": "PLU, POS, servidões, restrições regulatórias",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "financeAccounting": {
+    "title": "Contabilidade do Projeto",
+    "description": "Contabilidade de custos, alocações, reconciliações",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "financeCashflow": {
+    "title": "Caixa e fluxo de caixa",
+    "description": "Fluxo de caixa, previsões, linhas de crédito",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "financeInvoices": {
+    "title": "Faturamento e pagamentos",
+    "description": "Faturas de fornecedores/clientes, prazos, pagamentos",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "financeTax": {
+    "title": "Tributação e IVA",
+    "description": "Declarações de IVA, tributação local, otimização",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "planningMaster": {
+    "title": "Plano Diretor",
+    "description": "Plano de massa, programação, faseamento geral",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "planningPermits": {
+    "title": "Licenças e Autorizações",
+    "description": "Licenças de construção, declarações, autorizações",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "planningDesign": {
+    "title": "Design e Estudos",
+    "description": "Estudos técnicos, arquitetura, engenharia",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "planningBim": {
+    "title": "Modelagem BIM",
+    "description": "Modelos 3D, detecção de conflitos, coordenação",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "constructionTenders": {
+    "title": "Chamadas para licitações",
+    "description": "DCE, consulta, análise de ofertas, atribuição",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "constructionContracts": {
+    "title": "Contratos e Mercados",
+    "description": "Gestão de mercados, alterações, recepções",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "constructionSite": {
+    "title": "Monitoramento de locais",
+    "description": "Logs do site, OPR, minutos, cronograma de execução",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "constructionQuality": {
+    "title": "Qualidade e Segurança",
+    "description": "QHSE, controles, não conformidades, PPSPS",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "constructionProcurement": {
+    "title": "Compras e Suprimentos",
+    "description": "Necessidades, pedidos, recebimentos, estoques",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "salesMarketing": {
+    "title": "Marketing e Promoção",
+    "description": "Campanhas, leads, materiais de vendas, eventos",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "salesReservations": {
+    "title": "Reservas e Vendas",
+    "description": "Grades de vendas, reservas, contratos de reserva",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "salesDelivery": {
+    "title": "Entrega e serviço pós-venda",
+    "description": "Pré-entrega, entrega, garantias, serviço pós-venda",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "salesCrm": {
+    "title": "CRM do cliente",
+    "description": "Base de clientes, histórico, fidelidade, lembretes",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "managementLeases": {
+    "title": "Locações e aluguéis",
+    "description": "Gestão de arrendamentos, aluguéis, indexações, renovações",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "managementMaintenance": {
+    "title": "Manutenção e Intervenções",
+    "description": "Ingressos, intervenções, contratos de manutenção",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "managementAssets": {
+    "title": "Patrimônio e ativos",
+    "description": "Inventário de ativos, avaliação, transferências",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "documentsGed": {
+    "title": "GED e documentos",
+    "description": "Gerenciamento eletrônico, versionamento, compartilhamento, assinatura",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "documentsCompliance": {
+    "title": "Conformidade e Auditorias",
+    "description": "Regulamentos, certificações, auditorias, riscos",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "analyticsDashboard": {
+    "title": "Painéis",
+    "description": "KPIs, indicadores, relatórios executivos",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "analyticsBi": {
+    "title": "Inteligência Empresarial",
+    "description": "Análise avançada, mineração de dados, preditiva",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "adminOrganizations": {
+    "title": "Organizações",
+    "description": "Multilocatário, configurações, cobrança",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "adminUsers": {
+    "title": "Usuários e funções",
+    "description": "Gerenciamento de usuários, RBAC/ABAC, convites",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "adminIntegrations": {
+    "title": "Integrações e APIs",
+    "description": "Conectores, webhooks, chaves de API, SSO",
+    "status": {
+      "planning": "Planejamento",
+      "in_progress": "Em andamento",
+      "completed": "Concluído",
+      "validated": "Validado"
+    },
+    "actions": {
+      "new": "Novo",
+      "view": "Veja",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "export": "Exportar"
+    }
+  },
+  "sidebar": {
+    "open_menu": "Abrir menu",
+    "main_navigation": "Navegação principal",
+    "expand_sidebar": "Expandir barra lateral",
+    "collapse_sidebar": "Minimizar barra lateral",
+    "modules": "Módulos",
+    "general": "Geral",
+    "dashboard": "Painel",
+    "projects": "Projetos",
+    "account": "Conta",
+    "profile": "Perfil",
+    "settings": "Configurações",
+    "sign_out": "Terminar sessão"
+  },
+  "billing": {
+    "title": "Preços",
+    "subtitle": "Seis planos, um teste gratuito de 72 horas.",
+    "toggle": {
+      "monthly": "Mensalmente",
+      "annual": "Anual"
+    },
+    "trial": {
+      "cta": "Iniciar meu teste gratuito",
+      "period": "3 dias",
+      "price": "0€"
+    },
+    "choose": "Escolha esta fórmula",
+    "contactSales": "Entre em contato com vendas",
+    "limits": {
+      "users": "Usuários",
+      "projects": "Projetos ativos",
+      "storage": "Armazenamento (GB)"
+    },
+    "annualNote": "Pagamento equivalente a 10 mensalidades (2 meses grátis).",
+    "annual": {
+      "total": "Total anual",
+      "equivalent": "Equivalente mensal",
+      "savings": "Economia"
+    },
+    "promo": {
+      "badge": "-50%",
+      "oldPrice": "Preço público",
+      "promoPrice": "Preço promocional",
+      "economy": "Economia"
+    },
+    "faq": {
+      "title": "Perguntas frequentes sobre negócios",
+      "items": [
+        {
+          "q": "O teste gratuito é gratuito?",
+          "a": "Sim. A avaliação dura 72 horas e não pré-carrega nenhum pagamento."
+        },
+        {
+          "q": "Posso mudar a fórmula?",
+          "a": "Sim. Os upgrades são rateados e os downgrades entram em vigor na próxima data de vencimento."
+        },
+        {
+          "q": "O preço do Business Plus é promocional?",
+          "a": "Sim, -50%: 124,75€ em vez de 249,50€, dependendo do período configurado pelo Super Admin."
+        }
+      ]
+    },
+    "conditions": {
+      "subscription": "As assinaturas são cobradas mensalmente ou anualmente (10 pagamentos mensais, 2 meses grátis). Os preços apresentados são em euros (EUR) sem impostos.",
+      "cancellation": "Cancelamento possível a qualquer momento. Os dados são retidos de acordo com a política de retenção."
+    },
+    "limitsTitle": "Comparação de cotas",
+    "conditionsTitle": "Condições de assinatura e rescisão",
+    "customQuote": "Na cotação",
+    "perMonth": "/mês",
+    "unlimited": "Ilimitado?"
+  },
+  "header": {
+    "open_sidebar": "Abrir navegação",
+    "search_placeholder": "Procure um projeto, um documento, um módulo…",
+    "search": "Pesquisar",
+    "language": "Idioma",
+    "select_language": "Selecionar idioma",
+    "notifications": "Notificações",
+    "mark_all_read": "Marcar tudo como lido",
+    "no_notifications": "Sem notificações",
+    "view_all": "Ver tudo",
+    "user_menu": "Menu do usuário",
+    "profile": "Minha conta",
+    "settings": "Configurações",
+    "sign_out": "Terminar sessão",
+    "light_mode": "Modo claro",
+    "dark_mode": "Modo escuro"
+  }
+}
