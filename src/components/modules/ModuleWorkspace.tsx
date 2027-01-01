@@ -55,7 +55,8 @@ import {
 import { getModuleImage } from "@/config/module-images";
 import { ModuleIntelligence } from "@/components/modules/ai/ModuleIntelligence";
 import { ModuleFeatureSuite } from "@/components/modules/ModuleFeatureSuite";
-import { appendSuiteJournal, workspaceStorageKey } from "@/lib/workspace-storage";
+import { appendSuiteJournal } from "@/lib/workspace-storage";
+import { useModuleRecords } from "@/hooks/useModuleRecords";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -107,31 +108,6 @@ const SECONDARY_BTN =
   "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002934] focus-visible:ring-offset-2";
 const DANGER_BTN =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2";
-
-function readStoredRows(storageKey: string, config: WorkspaceModuleConfig): RowItem[] {
-  try {
-    const raw = window.localStorage.getItem(storageKey);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    // Les enregistrements dont le nombre de colonnes ne correspond pas à la
-    // version courante du module sont ignorés (pas de données de démonstration).
-    return parsed
-      .filter(
-        (row) =>
-          row &&
-          Array.isArray(row.values) &&
-          row.values.length === config.columns.length
-      )
-      .map((row, index) => ({
-        id: String(row.id || `${config.key}-stored-${index}`),
-        values: row.values,
-      }));
-  } catch {
-    // Stockage indisponible ou données corrompues : tableau vide.
-    return [];
-  }
-}
 
 function formatNumber(value: number, locale: string): string {
   try {
@@ -296,10 +272,16 @@ export function ModuleWorkspace({ moduleKey }: { moduleKey: string }) {
 function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
   const params = useParams();
   const locale = (params?.locale as string) || "fr";
-  const storageKey = workspaceStorageKey(config.key);
 
-  const [rows, setRows] = useState<RowItem[]>([]);
-  const [storageReady, setStorageReady] = useState(false);
+  const {
+    rows,
+    source,
+    banner: syncBanner,
+    saving,
+    createRow,
+    updateRow,
+    removeRow,
+  } = useModuleRecords(config.key, config.columns.length);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [notice, setNotice] = useState<string | null>(null);
@@ -311,20 +293,9 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
   const [deleteTarget, setDeleteTarget] = useState<RowItem | null>(null);
 
   useEffect(() => {
-    setRows(readStoredRows(storageKey, config));
-    setStorageReady(true);
     setSearch("");
     setStatusFilter("all");
-  }, [storageKey, config]);
-
-  useEffect(() => {
-    if (!storageReady) return;
-    try {
-      window.localStorage.setItem(storageKey, JSON.stringify(rows));
-    } catch {
-      // Ignore les erreurs de quota / navigation privée.
-    }
-  }, [rows, storageKey, storageReady]);
+  }, [config.key]);
 
   useEffect(() => {
     if (!notice) return;
@@ -453,7 +424,7 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
     setFormOpen(true);
   };
 
-  const saveForm = (event: React.FormEvent) => {
+  const saveForm = async (event: React.FormEvent) => {
     event.preventDefault();
     const firstColumn = config.columns[0];
     const firstValue = (formValues[firstColumn.key] || "").trim();
@@ -461,51 +432,61 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
       setFormError(`Le champ « ${firstColumn.label} » est obligatoire.`);
       return;
     }
-    const values = config.columns.map((column, index) => {
-      const raw = formValues[column.key] ?? "";
-      if (column.type === "number") {
-        const numeric = Number(raw);
-        if (Number.isNaN(numeric)) {
-          throw new Error(column.label);
-        }
-        return numeric;
-      }
-      return raw.trim();
-    });
 
+    let values: Array<string | number>;
     try {
-      const reference = String(values[0] ?? "").trim();
+      values = config.columns.map((column) => {
+        const raw = formValues[column.key] ?? "";
+        if (column.type === "number") {
+          if (raw.trim() === "") return 0;
+          const numeric = Number(raw);
+          if (Number.isNaN(numeric)) throw new Error(column.label);
+          return numeric;
+        }
+        return raw.trim();
+      });
+    } catch (error) {
+      setFormError(
+        `Valeur numérique invalide pour « ${error instanceof Error ? error.message : "un champ"} ».`
+      );
+      return;
+    }
+
+    const reference = String(values[0] ?? "").trim();
+    const cap = config.entityLabel.charAt(0).toUpperCase() + config.entityLabel.slice(1);
+    try {
       if (editingId) {
-        setRows((prev) =>
-          prev.map((row) => (row.id === editingId ? { ...row, values } : row))
-        );
+        await updateRow(editingId, values);
         appendSuiteJournal(config.key, `Modification : ${reference}`);
-        setNotice(`${config.entityLabel.charAt(0).toUpperCase() + config.entityLabel.slice(1)} mis à jour`);
+        setNotice(`${cap} mis à jour`);
       } else {
-        const newRow: RowItem = {
-          id: `${config.key}-${Date.now()}`,
-          values,
-        };
-        setRows((prev) => [newRow, ...prev]);
+        await createRow(values);
         appendSuiteJournal(config.key, `Création : ${reference}`);
-        setNotice(`${config.entityLabel.charAt(0).toUpperCase() + config.entityLabel.slice(1)} ajouté`);
+        setNotice(`${cap} ajouté`);
       }
       setFormOpen(false);
       setFormError(null);
-    } catch (error) {
-      if (error instanceof Error) {
-        setFormError(`Valeur numérique invalide pour « ${error.message} ».`);
-      }
+    } catch {
+      setFormError(
+        "Enregistrement impossible : vérifiez votre connexion, vos droits ou l’état de l’abonnement, puis réessayez."
+      );
     }
   };
 
-  const confirmDelete = () => {
+  const confirmDelete = async () => {
     if (!deleteTarget) return;
-    const reference = String(deleteTarget.values[0] ?? "").trim();
-    setRows((prev) => prev.filter((row) => row.id !== deleteTarget.id));
-    appendSuiteJournal(config.key, `Suppression : ${reference}`);
-    setDeleteTarget(null);
-    setNotice(`${config.entityLabel.charAt(0).toUpperCase() + config.entityLabel.slice(1)} supprimé`);
+    const target = deleteTarget;
+    const reference = String(target.values[0] ?? "").trim();
+    const cap = config.entityLabel.charAt(0).toUpperCase() + config.entityLabel.slice(1);
+    try {
+      await removeRow(target.id);
+      appendSuiteJournal(config.key, `Suppression : ${reference}`);
+      setNotice(`${cap} supprimé`);
+    } catch {
+      setNotice("Suppression impossible : réessayez.");
+    } finally {
+      setDeleteTarget(null);
+    }
   };
 
   const exportCsv = () => {
@@ -537,6 +518,15 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
 
   return (
     <div className="space-y-6">
+      {syncBanner && (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-600" aria-hidden="true" />
+          <span>{syncBanner}</span>
+        </div>
+      )}
       {/* Hero */}
       <section className="relative min-h-[230px] overflow-hidden rounded-2xl border border-[#002934]/20 bg-[#002934]">
         <Image
@@ -584,7 +574,11 @@ function ModuleWorkspaceInner({ config }: { config: WorkspaceModuleConfig }) {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-              Enregistrement automatique dans ce navigateur
+              {source === "server"
+                ? "Synchronisé avec la base de données de l’organisation"
+                : source === "loading"
+                  ? "Chargement des données…"
+                  : "Enregistrement local (connexion requise pour synchroniser)"}
             </span>
           </div>
         </div>

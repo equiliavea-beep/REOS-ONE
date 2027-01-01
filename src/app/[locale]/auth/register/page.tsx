@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { Building2, Mail, Lock, User, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useOAuthProviders } from "@/hooks/use-oauth-providers";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function RegisterPage() {
   const locale = useLocale();
   const t = useTranslations("auth.register");
   const common = useTranslations("common");
+  const oauth = useOAuthProviders();
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -354,6 +356,8 @@ export default function RegisterPage() {
               </Button>
             </form>
 
+            {(oauth.google || oauth.azure) && (
+              <>
             <div className="relative my-6">
               <Separator />
               <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-3 text-sm text-obsidian/50">
@@ -362,6 +366,7 @@ export default function RegisterPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
+              {oauth.google && (
               <Button
                 variant="outline"
                 onClick={() => handleOAuthRegister("google")}
@@ -388,6 +393,8 @@ export default function RegisterPage() {
                 </svg>
                 {t("google")}
               </Button>
+              )}
+              {oauth.azure && (
               <Button
                 variant="outline"
                 onClick={() => handleOAuthRegister("azure")}
@@ -406,7 +413,10 @@ export default function RegisterPage() {
                 </svg>
                 {t("microsoft")}
               </Button>
+              )}
             </div>
+              </>
+            )}
           </CardContent>
 
           <CardFooter className="pt-4 text-center">

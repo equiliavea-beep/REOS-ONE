@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { Mail, Lock, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useOAuthProviders } from "@/hooks/use-oauth-providers";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function LoginPage() {
   const locale = useLocale();
   const t = useTranslations("auth.login");
   const common = useTranslations("common");
+  const oauth = useOAuthProviders();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -204,6 +206,8 @@ export default function LoginPage() {
               </Button>
             </form>
 
+            {(oauth.google || oauth.azure) && (
+              <>
             <div className="relative my-6">
               <Separator />
               <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-3 text-sm text-obsidian/50">
@@ -212,6 +216,7 @@ export default function LoginPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
+              {oauth.google && (
               <Button
                 variant="outline"
                 onClick={() => handleOAuthLogin("google")}
@@ -238,6 +243,8 @@ export default function LoginPage() {
                 </svg>
                 {t("google")}
               </Button>
+              )}
+              {oauth.azure && (
               <Button
                 variant="outline"
                 onClick={() => handleOAuthLogin("azure")}
@@ -256,7 +263,10 @@ export default function LoginPage() {
                 </svg>
                 {t("microsoft")}
               </Button>
+              )}
             </div>
+              </>
+            )}
           </CardContent>
 
           <CardFooter className="pt-4 text-center">
