@@ -14,6 +14,7 @@ import {
   Crosshair,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TechStackPanel } from "./TechStackPanel";
 
 const TIDE = "#002934";
 const EMBER = "#b75928";
@@ -129,7 +130,7 @@ export function ModuleMapView({ moduleKey, moduleTitle }: { moduleKey: string; m
   const toggleLayer = (key: string) =>
     setActive((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  const runAiAnalysis = () => {
+  const runAiAnalysis = (focus: "general" | "conformite" | "risques" | "valeur" = "general") => {
     setAnalyzing(true);
     setAiReport(null);
     window.setTimeout(() => {
@@ -143,6 +144,38 @@ export function ModuleMapView({ moduleKey, moduleTitle }: { moduleKey: string; m
           : target.risk === "Modéré"
             ? "Aléa modéré : prévoir une étude de sol et gestion des eaux pluviales."
             : "Aléa faible : contraintes géotechniques standards.";
+
+      const focusLines: string[] = [];
+      if (focus === "conformite") {
+        focusLines.push(
+          ``,
+          `⚖️ Focus conformité & autorisations`,
+          `• PLU/PLUi zone ${target.zone} : vérifier emprise, hauteur, retraits, stationnement et espaces verts.`,
+          `• Servitudes : réseau, voirie, éventuelles protections (ABF, environnement).`,
+          `• Dossier : PC / PA / DP selon surface et destination ; étude thermique RE2020 et étude de sol selon zone.`,
+          `• Prochaine étape : consultation du Géoportail de l'Urbanisme et dépôt du certificat d'urbanisme.`
+        );
+      } else if (focus === "risques") {
+        focusLines.push(
+          ``,
+          `⚠️ Focus risques & climat`,
+          `• ${riskNote}`,
+          `• Pente ${target.slope} % : ${target.slope > 12 ? "terrassements, soutènement et gestion des eaux à prévoir" : "terrain favorable"}.`,
+          `• Inondation : ${target.flood ? "secteur TRI / zone humide — calage des planchers et rétention" : "pas d'aléa inondation majeur identifié"}.`,
+          `• Recommandation climatique : îlot de fraîcheur, matériaux clairs, infiltration des pluies et ventilation naturelle.`
+        );
+      } else if (focus === "valeur") {
+        const priceM2 = Math.round(target.price / target.area);
+        focusLines.push(
+          ``,
+          `💰 Focus valorisation`,
+          `• Prix au m² estimé : ${priceM2.toLocaleString("fr-FR")} €/m².`,
+          `• Potentiel constructible ≈ ${buildable.toLocaleString("fr-FR")} m² SDP → valeur projet théorique ${(buildable * (priceM2 * 1.4)).toLocaleString("fr-FR")} € (hors coûts).`,
+          `• Leviers : division parcellaire, changement de destination, densification et phasage commercial.`,
+          `• À vérifier : marché local, coûts de viabilisation, réseaux et délais d'autorisation.`
+        );
+      }
+
       setAiReport(
         [
           `🛰️ Analyse IA — Parcelle ${target.ref} (${moduleTitle})`,
@@ -154,16 +187,18 @@ export function ModuleMapView({ moduleKey, moduleTitle }: { moduleKey: string; m
           `• Valeur vénale estimée : ${target.price.toLocaleString("fr-FR")} € (${Math.round(target.price / target.area)} €/m²)`,
           `• Propriétaire : ${target.owner}`,
           `• Risques : ${target.risk}${target.flood ? " + zone inondable (TRI)" : ""}`,
+          ...focusLines,
           ``,
           `Recommandation : ${riskNote}`,
           `Montage conseillé : ${ratio > 0.5 ? "opération multi-lots avec phasage" : "lot unique / petite opération"} — vérifier le PLU, les réseaux et l'accès voirie avant offre.`,
         ].join("\n")
       );
       setAnalyzing(false);
-    }, 900);
+    }, 700);
   };
 
   return (
+    <>
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-4">
       {/* Carte */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white xl:col-span-3">
@@ -374,7 +409,7 @@ export function ModuleMapView({ moduleKey, moduleTitle }: { moduleKey: string; m
           )}
           <button
             type="button"
-            onClick={runAiAnalysis}
+            onClick={() => runAiAnalysis("general")}
             disabled={analyzing}
             className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-60"
             style={{ backgroundColor: EMBER }}
@@ -382,6 +417,23 @@ export function ModuleMapView({ moduleKey, moduleTitle }: { moduleKey: string; m
             <Sparkles className={cn("h-4 w-4", analyzing && "animate-spin")} />
             {analyzing ? "Analyse satellite & PLU…" : "Analyser par IA"}
           </button>
+          <div className="mt-2 grid grid-cols-3 gap-1.5">
+            {([
+              { k: "conformite", label: "Conformité" },
+              { k: "risques", label: "Risques" },
+              { k: "valeur", label: "Valeur" },
+            ] as const).map((f) => (
+              <button
+                key={f.k}
+                type="button"
+                disabled={analyzing}
+                onClick={() => runAiAnalysis(f.k)}
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-[#002934]/40 hover:text-[#002934] disabled:opacity-60"
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {aiReport && (
@@ -391,5 +443,7 @@ export function ModuleMapView({ moduleKey, moduleTitle }: { moduleKey: string; m
         )}
       </aside>
     </div>
+    <TechStackPanel kind="map" moduleKey={moduleKey} />
+    </>
   );
 }

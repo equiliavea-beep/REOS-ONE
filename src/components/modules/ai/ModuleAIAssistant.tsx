@@ -11,9 +11,13 @@ import {
   FileText,
   RefreshCw,
   User,
+  Rocket,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getModuleByKey } from "@/config/modules";
+import { answerTech } from "./tech-answers";
+import { TechStackPanel } from "./TechStackPanel";
+import { getModuleAdvancedPrompts } from "@/config/intelligence-tech";
 
 type Cell = string | number;
 
@@ -191,6 +195,7 @@ export function ModuleAIAssistant({ moduleKey, moduleTitle, columns, rows }: Pro
   const insights = useModuleInsights(moduleKey, columns, rows);
   const moduleMeta = getModuleByKey(moduleKey);
   const aiFeatures = moduleMeta?.ai_features ?? [];
+  const advancedPrompts = getModuleAdvancedPrompts(moduleKey);
   const hasData = rows.length > 0;
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -233,7 +238,8 @@ export function ModuleAIAssistant({ moduleKey, moduleTitle, columns, rows }: Pro
     setTyping(true);
     const delay = 650 + Math.min(900, text.length * 8);
     timerRef.current = setTimeout(() => {
-      const reply = answerFor(text, moduleTitle, insights, rows.length, aiFeatures);
+      const techReply = answerTech(text, moduleKey, moduleTitle, rows.length);
+      const reply = techReply ?? answerFor(text, moduleTitle, insights, rows.length, aiFeatures);
       setMessages((m) => [...m, { id: `a-${Date.now()}`, role: "ai", content: reply, time: nowTime() }]);
       setTyping(false);
     }, delay);
@@ -338,6 +344,18 @@ export function ModuleAIAssistant({ moduleKey, moduleTitle, columns, rows }: Pro
                 {feature}
               </button>
             ))}
+            {advancedPrompts.slice(0, 4).map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                onClick={() => send(prompt)}
+                title="Capacité avancée actuelle / future"
+                className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-medium text-violet-800 transition-colors hover:border-violet-400 hover:bg-violet-100"
+              >
+                <Rocket className="h-3 w-3" aria-hidden="true" />
+                {prompt}
+              </button>
+            ))}
           </div>
           <form
             onSubmit={(e) => {
@@ -440,6 +458,8 @@ export function ModuleAIAssistant({ moduleKey, moduleTitle, columns, rows }: Pro
             Générer le rapport
           </button>
         </div>
+
+        <TechStackPanel kind="ai" moduleKey={moduleKey} compact />
       </aside>
     </div>
   );

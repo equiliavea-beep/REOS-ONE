@@ -16,6 +16,7 @@ import {
   Maximize,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TechStackPanel } from "./TechStackPanel";
 
 const TIDE = "#002934";
 const EMBER = "#b75928";
@@ -84,6 +85,7 @@ export function Module3DViewer({ moduleKey, moduleTitle }: { moduleKey: string; 
   const [autoRotate, setAutoRotate] = useState(false);
   const [selected, setSelected] = useState<string>("b-0");
   const [layers, setLayers] = useState<LayerState>({ structure: true, facades: true, mep: true, finishes: true });
+  const [renderMode, setRenderMode] = useState<"realiste" | "structure" | "blanc">("realiste");
   const [aiOpen, setAiOpen] = useState(false);
 
   const buildings = useMemo(() => makeBuildings(moduleKey), [moduleKey]);
@@ -198,23 +200,35 @@ export function Module3DViewer({ moduleKey, moduleTitle }: { moduleKey: string; 
       const depth = (b.gx + b.gy);
       const base = b.type === "tour" ? "#2f6b78" : b.type === "bloc" ? "#3d7d8a" : b.type === "villa" ? "#537179" : "#8a6a55";
 
-      // Face avant/arrière et côté : on ajoute les 3 faces (dessus + 2 côtés)
+      // Mode de rendu : réaliste (couches), structure (ossature) ou blanc (maquette).
+      const faceColor = (kind: "front" | "side" | "top"): string => {
+        if (renderMode === "blanc") {
+          return kind === "front" ? "#e7edef" : kind === "side" ? "#cdd7da" : "#f7faf9";
+        }
+        if (renderMode === "structure") {
+          return kind === "front" ? "#4a5559" : kind === "side" ? "#3c464a" : "#5a666b";
+        }
+        if (kind === "front") return layers.facades ? shade(base, -18) : layers.structure ? "#4a5559" : "transparent";
+        if (kind === "side") return layers.facades ? shade(base, -34) : layers.structure ? "#3c464a" : "transparent";
+        return layers.finishes ? shade(base, 18) : layers.structure ? "#5a666b" : "transparent";
+      };
+
       // Face y1 (avant)
       faces.push({
         pts: [v[2], v[3], v[7], v[6]],
-        color: layers.facades ? shade(base, -18) : layers.structure ? "#4a5559" : "transparent",
+        color: faceColor("front"),
         stroke: sel ? EMBER : "rgba(255,255,255,0.25)",
       });
       // Face x1 (côté)
       faces.push({
         pts: [v[1], v[2], v[6], v[5]],
-        color: layers.facades ? shade(base, -34) : layers.structure ? "#3c464a" : "transparent",
+        color: faceColor("side"),
         stroke: sel ? EMBER : "rgba(255,255,255,0.2)",
       });
       // Toit / plancher
       faces.push({
         pts: [v[4], v[5], v[6], v[7]],
-        color: layers.finishes ? shade(base, 18) : layers.structure ? "#5a666b" : "transparent",
+        color: faceColor("top"),
         stroke: sel ? EMBER : "rgba(255,255,255,0.3)",
       });
 
@@ -286,7 +300,7 @@ export function Module3DViewer({ moduleKey, moduleTitle }: { moduleKey: string; 
         ctx.stroke();
       }
     });
-  }, [buildings, yaw, zoom, layers, selected]);
+  }, [buildings, yaw, zoom, layers, selected, renderMode]);
 
   useEffect(() => {
     draw();
@@ -313,6 +327,7 @@ export function Module3DViewer({ moduleKey, moduleTitle }: { moduleKey: string; 
   const toggleLayer = (k: keyof LayerState) => setLayers((l) => ({ ...l, [k]: !l[k] }));
 
   return (
+    <>
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-4">
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white xl:col-span-3">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
@@ -339,6 +354,27 @@ export function Module3DViewer({ moduleKey, moduleTitle }: { moduleKey: string; 
               <RotateCw className={cn("h-4 w-4", autoRotate && "animate-spin")} />
               Rotation
             </button>
+            <div className="ml-1 hidden items-center rounded-lg border border-slate-200 p-0.5 sm:inline-flex" role="group" aria-label="Mode de rendu">
+              {([
+                { k: "realiste", label: "Réaliste" },
+                { k: "structure", label: "Structure" },
+                { k: "blanc", label: "Maquette" },
+              ] as const).map((mode) => (
+                <button
+                  key={mode.k}
+                  type="button"
+                  onClick={() => setRenderMode(mode.k)}
+                  aria-pressed={renderMode === mode.k}
+                  className={cn(
+                    "rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition-colors",
+                    renderMode === mode.k ? "text-white" : "text-slate-500 hover:bg-slate-50"
+                  )}
+                  style={renderMode === mode.k ? { backgroundColor: TIDE } : undefined}
+                >
+                  {mode.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -453,6 +489,8 @@ export function Module3DViewer({ moduleKey, moduleTitle }: { moduleKey: string; 
         </div>
       </aside>
     </div>
+    <TechStackPanel kind="bim" moduleKey={moduleKey} />
+    </>
   );
 }
 
