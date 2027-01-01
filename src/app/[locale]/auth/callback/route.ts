@@ -68,7 +68,10 @@ export async function GET(request: NextRequest) {
 
       // Redirection interne unique (l'hôte est celui de la requête, jamais
       // un en-tête x-forwarded-host contrôlable par le client).
-      return NextResponse.redirect(`${origin}/${locale}${next}`);
+      // `next` peut déjà être préfixé par la locale (/fr/dashboard) :
+      // ne pas dupliquer le préfixe.
+      const target = next.startsWith(`/${locale}/`) ? next : `/${locale}${next}`;
+      return NextResponse.redirect(`${origin}${target}`);
     }
   }
 
