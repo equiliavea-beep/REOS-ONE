@@ -1,5 +1,16 @@
 # REOS ONE - Agent Status Summary
 
+## 💳 2027-01-02 — Paiements SaSPay câblés de bout en bout (checkout + webhook + activation)
+
+- **SaSPay = seul PSP** : clé `SAASPAY_SECRET_KEY` (`sk_live_…`) utilisée par `src/lib/billing/saspay.ts` (checkout-sessions, statut, transactions). Aucun autre prestataire.
+- **Parcours** : `/subscribe` → `POST /api/billing/checkout` (auth + montant recalculé serveur via `engine.ts`, EUR) → page hébergée `checkout.saspay.me` → retour `/[locale]/subscribe/success?ref=…` qui interroge `POST /api/billing/checkout/confirm` (polling) ; activation idempotente.
+- **Commande tracée** dans `billing_events` action `checkout_created` (ref/session/plan/cycle/montant/customer/org). Paiement confirmé → `billing_subscriptions` active (+1 mois / +1 an), `billing_invoices` payée, `billing_payments` succeeded, `billing_transactions`, `billing_subscription_history`, essai `converted`. Claim atomique `pending→processing` + `webhook_processed` (idempotence).
+- **Webhook** `POST /api/billing/webhook` : signature SaSPay `X-Webhook-Signature` = HMAC-SHA256 de `` `${X-Webhook-Timestamp}.${rawBody}` ``, tolérance 300 s, secret `SAASPAY_WEBHOOK_SECRET` sinon `BILLING_WEBHOOK_SECRET` ; events `transaction.success/failed/cancelled` + `webhook.test`. Réconciliation via la description (ref `REOS-…`) ou scan des commandes < 48 h, avec **revérification du statut côté SaSPay** (le payload seul n'est jamais cru). Ancien format Stripe `t=,v1=` encore accepté.
+- **Prix DB alignés** par `supabase/migrations/004_saspay_checkout.sql` (9,50 / 29,50 / 89,50 / 124,75 € ; annuel = ×10 ; ancien 249,50 € barré pour Business Plus) — DB Supabase déjà mise à jour.
+- **Robustesse réseau** : fetch undici + Agent 30 s pour SaSPay et le client admin Supabase (`src/lib/supabase/admin.ts` ; `undici` passé en dépendance directe) ; retry Bearer dans `getRequestUser`.
+- **Vérifié réel** : création checkout LIVE SaSPay 201 + `checkout_url`, persistance événement (295 € annuel), confirm `pending` → annulation SaSPay → confirm `cancelled`, webhook `webhook.test` signé 200 / signature invalide 400 / timestamp périmé 400, et les 6 écritures d'activation validées contre la DB. Non testé : activation après **vrai** paiement (nécessite un règlement réel). Webhook SaSPay déjà configuré LIVE vers `https://reosone.cloud/api/billing/webhook` (4 events). Si 400 signature en prod : vérifier/rotater le signing secret SaSPay et mettre à jour `BILLING_WEBHOOK_SECRET` sur Vercel.
+- **Fichiers** : `src/lib/billing/saspay.ts`, `src/lib/billing/checkout.ts`, `src/app/api/billing/checkout/route.ts`, `src/app/api/billing/checkout/confirm/route.ts`, `src/app/api/billing/webhook/route.ts`, `src/app/[locale]/subscribe/page.tsx`, `src/app/[locale]/subscribe/success/page.tsx`, `src/lib/supabase/admin.ts`, `src/lib/auth/request-user.ts`, `supabase/migrations/004_saspay_checkout.sql`.
+
 ## 🆕 2027-01-01 — Mode démo retiré, modules 31/31, Google rétabli
 
 - **Avertissement Google LEVÉ** : Safe Browsing `sb.ssr` = `1,false` sur `reosone.cloud` et `www` ; GSC → Sécurité « Aucun problème détecté » (plus de « Pages trompeuses »).

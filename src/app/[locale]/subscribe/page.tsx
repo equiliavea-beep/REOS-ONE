@@ -6,7 +6,7 @@ import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { getPlan } from "@/lib/billing/catalog";
 import { getEffectiveMonthlyPrice, getEffectiveAnnualTotal, formatPrice, getOldPriceMonthly, getActivePromotionForPlan } from "@/lib/billing/engine";
-import { selectPlanAction, startTrialAction } from "@/lib/billing/actions";
+import { startTrialAction } from "@/lib/billing/actions";
 
 export default function SubscribePage() {
   const locale = useLocale();
@@ -26,17 +26,53 @@ export default function SubscribePage() {
   const promo = getActivePromotionForPlan(plan.code);
   const old = getOldPriceMonthly(plan);
   const price = cycle === "annual" ? annual : monthly;
+  const isCustom = plan.billingCycle === "custom";
+  const isTrialPlan = planCode === "trial";
 
   async function onConfirm() {
     setStatus("loading");
-    const res = planCode === "trial" ? await startTrialAction() : await selectPlanAction(planCode, cycle);
-    if (res.ok) {
-      setStatus("ok");
-      setMsg(planCode === "trial" ? "Essai activé (72 h). Redirection..." : "Demande enregistrée. La souscription sera activée après paiement (PSP).");
-      setTimeout(() => { window.location.href = `/${locale}/dashboard/my-subscription`; }, 1200);
-    } else {
+    setMsg("");
+    if (isTrialPlan) {
+      const res = await startTrialAction();
+      if (res.ok) {
+        setStatus("ok");
+        setMsg("Essai activé (72 h). Redirection...");
+        setTimeout(() => { window.location.href = `/${locale}/dashboard/my-subscription`; }, 1200);
+      } else {
+        setStatus("error");
+        setMsg(res.error === "not_authenticated" ? "Veuillez vous connecter pour continuer." : res.error);
+      }
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/billing/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planCode, cycle, locale }),
+      });
+      const res = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        checkoutUrl?: string;
+        error?: string;
+      };
+      if (response.ok && res.ok && res.checkoutUrl) {
+        setStatus("ok");
+        setMsg("Redirection vers la page de paiement sécurisée SaSPay...");
+        window.location.assign(res.checkoutUrl);
+      } else {
+        setStatus("error");
+        if (res.error === "not_authenticated") {
+          setMsg("Veuillez vous connecter pour continuer.");
+        } else if (res.error === "payment_not_configured" || res.error === "payment_provider_unavailable") {
+          setMsg("Le paiement SaSPay est momentanément indisponible. Veuillez réessayer dans quelques instants.");
+        } else {
+          setMsg(res.error ?? "Impossible de préparer le paiement. Veuillez réessayer.");
+        }
+      }
+    } catch {
       setStatus("error");
-      setMsg(res.error === "not_authenticated" ? "Veuillez vous connecter pour continuer." : res.error);
+      setMsg("Connexion au service de paiement impossible. Veuillez réessayer.");
     }
   }
 
@@ -56,22 +92,38 @@ export default function SubscribePage() {
           )}
         </div>
 
-        <p className="text-xs text-[#8d8d8d] mt-6">
-          Aucun numéro de carte n'est stocké par REOS ONE. Le paiement est traité par un prestataire de paiement sécurisé (à connecter). En confirmant, vous acceptez les conditions d'abonnement.
-        </p>
+        {!isCustom && (
+          <p className="text-xs text-[#8d8d8d] mt-6">
+            Paiement sécurisé par <strong>SaSPay</strong> (page de paiement hébergée, mobile money ou carte).
+            Aucun numéro de carte n&apos;est stocké par REOS ONE. Après paiement, vous êtes redirigé vers REOS ONE et votre abonnement est activé automatiquement.
+          </p>
+        )}
 
         {msg && <p className={`text-sm mt-4 ${status === "error" ? "text-red-600" : "text-green-700"}`}>{msg}</p>}
 
         <div className="mt-8 flex gap-3">
-          <button
-            onClick={onConfirm}
-            disabled={status === "loading"}
-            className="px-6 py-3 rounded-full bg-[#1c1c1c] text-white text-sm font-medium hover:bg-[#262626] disabled:opacity-60"
-          >
-            {status === "loading" ? "Traitement..." : planCode === "trial" ? "Démarrer l'essai (72 h)" : "Confirmer la sélection"}
-          </button>
-          {planCode !== "trial" && plan.code !== "enterprise" && (
-            <span className="self-center text-xs text-[#8d8d8d]">Activation après paiement</span>
+          {isCustom ? (
+            <Link
+              href={`/${locale}/contact`}
+              className="px-6 py-3 rounded-full bg-[#1c1c1c] text-white text-sm font-medium hover:bg-[#262626]"
+            >
+              Demander un devis
+            </Link>
+          ) : (
+            <button
+              onClick={onConfirm}
+              disabled={status === "loading" || status === "ok"}
+              className="px-6 py-3 rounded-full bg-[#1c1c1c] text-white text-sm font-medium hover:bg-[#262626] disabled:opacity-60"
+            >
+              {status === "loading"
+                ? "Préparation du paiement..."
+                : isTrialPlan
+                  ? "Démarrer l'essai (72 h)"
+                  : `Payer avec SaSPay${price !== null ? ` — ${formatPrice(price)}` : ""}`}
+            </button>
+          )}
+          {!isCustom && !isTrialPlan && (
+            <span className="self-center text-xs text-[#8d8d8d]">Activation automatique après paiement</span>
           )}
         </div>
 

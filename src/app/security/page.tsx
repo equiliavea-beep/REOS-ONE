@@ -35,7 +35,7 @@ const PILLARS: { title: string; body: string }[] = [
   },
   {
     title: "Paiements sécurisés",
-    body: "REOS ONE ne stocke aucun numéro de carte bancaire. Les paiements sont traités par un prestataire de paiement sécurisé (PSP) conforme PCI-DSS.",
+    body: "REOS ONE ne stocke aucun numéro de carte bancaire. Les paiements sont traités par SaSPay sur sa page de paiement hébergée (mobile money et carte) ; les données de paiement transitent directement chez SaSPay et ne sont jamais conservées par REOS ONE.",
   },
   {
     title: "Transparence et signalement",

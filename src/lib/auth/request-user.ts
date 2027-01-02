@@ -26,15 +26,24 @@ export async function getRequestUser(request?: Request): Promise<User | null> {
   const token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7).trim() : null;
   if (!token) return null;
 
-  try {
-    const admin = createAdminClient();
-    const {
-      data: { user },
-      error,
-    } = await admin.auth.getUser(token);
-    if (error || !user) return null;
-    return user;
-  } catch {
-    return null;
+  // Un premier appel peut échouer sur un timeout réseau à froid : on réessaie
+  // une fois, uniquement sur exception (pas sur un jeton invalide).
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const admin = createAdminClient();
+      const {
+        data: { user },
+        error,
+      } = await admin.auth.getUser(token);
+      if (error || !user) return null;
+      return user;
+    } catch {
+      if (attempt === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        continue;
+      }
+      return null;
+    }
   }
+  return null;
 }
